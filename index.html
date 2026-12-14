@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prépa ENA 2026</title>
+<meta name="claude:search" content="Site de révision pour l'écrit du concours de l'ENA : programme jour par jour à cocher, 22 fiches thèmes de culture générale avec définitions, repères, citations, chronologie et sujets corrigés, fiches méthode du résumé et de la dissertation, exercices corrigés et notés sur 20, quiz flash par thème et suivi des progrès. Onglets sur fond blanc avec bandeau vert, jaune et rouge, comme un carnet de préparation aux concours.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1411);--card:light-dark(#f3f5f2,#1a211c);--ink:light-dark(#111511,#eef2ee);--mut:light-dark(#4d574f,#a9b4ab);--line:light-dark(#d9dfda,#2c362f);--g:#00853f;--gd:light-dark(#00853f,#22b061);--y:#fdef42;--r:#e31b23}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.05;margin:0}
+.band{padding-block:clamp(24px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--g);color:#fff}
+header h1{font-size:clamp(32px,6vw,52px);font-weight:800}
+header p{margin:8px 0 0;max-width:62ch;color:#e6f4ec}
+.flag{display:flex;height:8px}.flag i{flex:1}.flag i:nth-child(1){background:var(--g)}.flag i:nth-child(2){background:var(--y)}.flag i:nth-child(3){background:var(--r)}
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:end;margin-top:20px}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+.big{display:flex;gap:28px;flex-wrap:wrap}
+.big div b{display:block;font:800 clamp(40px,8vw,72px)/1 Archivo,sans-serif}
+.big div span{font-size:14px;color:#d6efe0}
+.lvl{background:rgba(0,0,0,.22);border-radius:14px;padding:16px}
+.lvl h3{font-size:22px}
+.lvl small{display:block;color:#d6efe0;font-size:14px;margin-top:4px}
+.bar{height:14px;background:rgba(255,255,255,.25);border-radius:99px;overflow:hidden;margin-top:12px}
+.bar i{display:block;height:100%;background:var(--y);border-radius:99px;transition:width .4s}
+.steps{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.steps span{font-size:13px;padding:3px 9px;border-radius:99px;background:rgba(255,255,255,.15)}
+.steps span.on{background:var(--y);color:#111}
+nav.scroll{display:flex;gap:8px;overflow-x:auto;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
+nav.tabs{display:flex;gap:4px;overflow-x:auto;padding:0 max(5vw,16px);background:var(--bg);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:6}
+nav.tabs a{flex:none;font:700 15px Inter,sans-serif;color:var(--mut);text-decoration:none;padding:14px 12px;border-bottom:3px solid transparent;min-height:48px}
+nav.tabs a.on{color:var(--ink);border-bottom-color:var(--r)}
+nav.tabs a:focus-visible{outline:3px solid var(--r)}
+.view[hidden]{display:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px}
+.tcard{display:block;text-decoration:none;color:var(--ink);background:var(--card);border-radius:14px;padding:14px;border:2px solid transparent;min-height:120px}
+.tcard:hover{border-color:var(--line)}
+.tcard.ok{border-color:var(--gd)}
+.tcard small{display:block;font-size:13px;color:var(--mut);font-weight:600}
+.tcard b{display:block;font:700 19px/1.15 Archivo,sans-serif;margin:6px 0}
+.tcard .st{font-size:13px;font-weight:600;color:var(--mut)}.tcard.ok .st{color:var(--gd)}
+.vh{font-size:clamp(28px,4.5vw,44px);margin-bottom:6px}
+.lead2{color:var(--mut);margin:0 0 20px;max-width:70ch}
+.fiche section{margin-top:26px}
+.fiche h3{font-size:22px;padding-bottom:6px;border-bottom:2px solid var(--line);margin-bottom:12px}
+.fiche h3 span{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--g);color:#fff;font-size:15px;margin-right:8px;vertical-align:2px}
+.cards2{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:10px}
+.cards2 div{background:var(--card);border-radius:10px;padding:12px 14px}
+.cards2 b{display:block;font-family:Archivo,sans-serif;font-size:17px;margin-bottom:4px}
+blockquote{margin:0 0 10px;padding:12px 16px;background:var(--card);border-left:4px solid var(--y);border-radius:8px;font-style:italic}
+blockquote cite{display:block;font-style:normal;font-size:14px;color:var(--mut);margin-top:6px}
+.chrono{display:grid;gap:6px}
+.chrono div{display:grid;grid-template-columns:90px minmax(0,1fr);gap:12px;padding:6px 0;border-bottom:1px solid var(--line)}
+.chrono b{font-family:Archivo,sans-serif;color:var(--r)}
+.sujet{background:var(--card);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.sujet .sq{font:700 18px/1.3 Archivo,sans-serif}
+.sujet .pb{margin:8px 0;color:var(--mut)}
+.sujet ol{list-style:none;padding:0;margin:0}
+.sujet li.p1{font-weight:700;margin-top:6px}.sujet li.p2{padding-left:20px}
+.warn{font-size:14px;background:light-dark(#fff8d6,#2a2610);border-radius:10px;padding:10px 14px;margin-top:10px}
+.quiz .qq{background:var(--card);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.quiz .qq p{margin:0 0 8px;font-weight:600}
+.quiz button.ch{display:block;width:100%;text-align:left;font:15px Inter,sans-serif;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:6px;min-height:44px;cursor:pointer}
+.quiz button.ch.good{border-color:var(--gd);background:light-dark(#e3f5ea,#123a22)}
+.quiz button.ch.bad{border-color:var(--r);background:light-dark(#fde4e4,#3a1414)}
+.quiz .exp{font-size:14px;color:var(--mut);margin-top:6px}
+.qscore{font:800 32px Archivo,sans-serif}
+.meth h3{font-size:22px;margin:24px 0 10px}
+.meth ol,.meth ul{padding-left:22px}.meth li{margin-bottom:6px}
+.mast{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:6px;margin-top:12px}
+@media(max-width:600px){.mast{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.mast a{aspect-ratio:1;display:grid;place-items:center;border-radius:8px;background:var(--card);color:var(--mut);font:700 15px Archivo,sans-serif;text-decoration:none;border:1px solid var(--line)}
+.mast a.ok{background:var(--g);color:#fff;border-color:var(--g)}.mast a.mid{background:var(--y);color:#111;border-color:var(--y)}
+.bil{background:var(--card);border-radius:10px;padding:10px 14px;margin-bottom:8px;white-space:pre-wrap}
+.bil b{display:block;font-family:Archivo,sans-serif}
+nav button{flex:none;font:600 14px Inter,sans-serif;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:8px 12px;min-height:44px;cursor:pointer;text-align:left}
+nav button small{display:block;font-weight:500;color:var(--mut);font-size:13px}
+nav button.today{border-color:var(--g);box-shadow:inset 0 0 0 1px var(--g)}
+nav button.full{background:var(--g);color:#fff;border-color:var(--g)}nav button.full small{color:#d6efe0}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--r);outline-offset:2px}
+.day{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:clamp(16px,3vw,40px);padding-block:28px;border-bottom:1px solid var(--line)}
+@media(max-width:760px){.day{grid-template-columns:minmax(0,1fr)}}
+.day h2{font-size:clamp(26px,4vw,36px)}
+.day .tag{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--card);color:var(--mut);margin-bottom:8px}
+.day.is-today .tag{background:var(--r);color:#fff}
+.day .goal{color:var(--mut);margin:8px 0 12px}
+.ring{display:flex;align-items:center;gap:12px}
+.ring svg{width:64px;height:64px;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:8}
+.ring .bg{stroke:var(--line)}.ring .fg{stroke:var(--gd);stroke-linecap:round;transition:stroke-dashoffset .4s}
+.ring b{font:800 22px Archivo,sans-serif}
+.ring span{display:block;font-size:13px;color:var(--mut)}
+ul.tasks{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+ul.tasks li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:start;background:var(--card);border-radius:12px;padding:12px 14px;cursor:pointer;border:1px solid transparent}
+ul.tasks li.done{border-color:var(--gd)}
+ul.tasks li.done .t{text-decoration:line-through;text-decoration-color:var(--gd);color:var(--mut)}
+ul.tasks input{width:24px;height:24px;margin:2px 0 0;accent-color:var(--g);cursor:pointer}
+.t{font-weight:600}
+.d{font-size:14px;color:var(--mut);margin-top:2px}
+.d a{color:var(--gd)}
+.pts{font:700 13px Inter,sans-serif;color:var(--gd);white-space:nowrap;padding-top:3px}
+.cat{font-size:13px;font-weight:600;color:var(--r);margin-right:6px}
+.bilan{margin-top:12px}
+.bilan label{font-size:14px;font-weight:600;display:block;margin-bottom:4px}
+textarea{width:100%;font:16px/1.5 Inter,sans-serif;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);color:var(--ink);min-height:70px;resize:vertical}
+.copies{background:var(--card)}
+.copies h2,.rules h2{font-size:clamp(26px,4vw,36px)}
+.copies p.lead,.rules p.lead{color:var(--mut);margin:8px 0 20px;max-width:65ch}
+.rows{display:grid;gap:12px}
+.row{display:grid;grid-template-columns:minmax(0,220px) 110px minmax(0,1fr);gap:14px;align-items:center}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr) 100px}.row .track{grid-column:1/-1}}
+.row .n{font-weight:600}.row .n small{display:block;font-weight:400;color:var(--mut);font-size:13px}
+.row input{width:100%;font:16px Inter,sans-serif;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+.track{height:28px;background:var(--bg);border-radius:8px;position:relative;overflow:hidden;border:1px solid var(--line)}
+.track i{position:absolute;inset:0 auto 0 0;background:var(--g);border-radius:7px;transition:width .4s}
+.track i.low{background:var(--r)}.track i.mid{background:#d4a800}
+.track .mark{position:absolute;top:0;bottom:0;left:50%;border-left:2px dashed var(--mut)}
+.trend{margin-top:16px;font-weight:600}
+
+.meth u{text-decoration-color:var(--r);text-decoration-thickness:2px;text-underline-offset:3px}
+.meth mark{background:light-dark(#fff3a3,#4a4310);color:inherit;padding:0 3px;border-radius:3px}
+.meth mark.red{background:light-dark(#fde0e0,#4a1616)}
+.src-note{font-size:14px;color:var(--mut)}
+.key{background:var(--g);color:#fff;border-radius:14px;padding:16px 18px;margin:12px 0}
+.key b{display:block;font:700 18px Archivo,sans-serif;margin-bottom:4px}
+.key mark{background:var(--y)!important;color:#111!important}
+.key u{text-decoration-color:var(--y)!important}
+.cmp{display:grid;gap:8px}
+.cmp>div{display:grid;grid-template-columns:120px minmax(0,1fr) minmax(0,1.4fr);gap:10px;align-items:start;background:var(--card);border-radius:10px;padding:10px 12px}
+@media(max-width:600px){.cmp>div{grid-template-columns:minmax(0,1fr)}}
+.cmp .no{color:var(--mut);text-decoration:line-through;text-decoration-color:var(--r)}
+.cmp .yes{font-weight:500}
+.flow{display:grid;gap:0}
+.ph{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;border-radius:14px;padding:14px;border-left:6px solid}
+.ph p{margin:6px 0}
+.pn{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;color:#fff;font:800 20px Archivo,sans-serif}
+.ph b{font:700 18px Archivo,sans-serif}
+.p1{background:light-dark(#e8f4ff,#0f2233);border-color:#1f6fd1}.p1 .pn{background:#1f6fd1}
+.p2{background:light-dark(#eaf7ee,#10261a);border-color:var(--g)}.p2 .pn{background:var(--g)}
+.p3{background:light-dark(#fff6dc,#2c2610);border-color:#d49b00}.p3 .pn{background:#b88400}
+.p4{background:light-dark(#fdeaea,#2e1414);border-color:var(--r)}.p4 .pn{background:var(--r)}
+.p5{background:light-dark(#f1ebff,#1f1830);border-color:#6b46c1}.p5 .pn{background:#6b46c1}
+.down{text-align:center;color:var(--mut);font-size:22px;line-height:1.2;padding:2px 0}
+.ar{color:var(--r);font-weight:800;font-size:1.2em;padding:0 4px}
+.funnel{display:grid;justify-items:center;gap:4px;margin:10px 0}
+.funnel span{display:block;text-align:center;background:#1f6fd1;color:#fff;border-radius:6px;padding:6px 8px;font-size:14px}
+.funnel span:last-child{background:var(--r);font-weight:700}
+.ex{background:var(--bg);border:1px dashed var(--line);border-radius:10px;padding:10px 12px;font-size:15px}
+.ex i{color:var(--gd);font-style:normal;font-weight:700}
+.tip{font-weight:600;color:var(--r)}
+.steps2{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.steps2 span:not(.ar){background:var(--card);border-radius:8px;padding:6px 10px}
+.c1{background:light-dark(#e8f4ff,#0f2233)!important;box-shadow:inset 3px 0 #1f6fd1}.c2{background:light-dark(#eaf7ee,#10261a)!important;box-shadow:inset 3px 0 var(--g)}.c3{background:light-dark(#fff6dc,#2c2610)!important;box-shadow:inset 3px 0 #d49b00}
+.ex .c1,.ex .c2,.ex .c3{padding:1px 4px;border-radius:4px}
+.skel{border:2px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:6px;font-size:15px}
+.skel .lv1{font:700 18px Archivo,sans-serif;color:var(--r)}
+.skel .lv2{font-weight:700;padding-left:20px;color:#1f6fd1}
+.skel .chap{padding-left:20px;color:var(--mut);font-style:italic}
+.skel .note-ar{padding-left:40px;color:var(--gd);font-weight:600}
+.skel .trans{background:var(--y);color:#111;border-radius:8px;padding:6px 10px;font-weight:700;margin:4px 0}
+.types{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:10px}
+.ty{border-radius:12px;padding:12px 14px;border-top:5px solid}
+.ty b{font:700 18px Archivo,sans-serif}.ty p{margin:6px 0}
+.ty .pl{font-weight:600}
+.t1{background:light-dark(#e8f4ff,#0f2233);border-color:#1f6fd1}.t2{background:light-dark(#eaf7ee,#10261a);border-color:var(--g)}.t3{background:light-dark(#fff6dc,#2c2610);border-color:#d49b00}.t4{background:light-dark(#fdeaea,#2e1414);border-color:var(--r)}
+div.scroll{overflow-x:auto;max-width:100%}
+table.prog{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}
+.prog th,.prog td{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+.prog th{background:var(--card)}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px}
+.d1{background:var(--r)}.d2{background:#d49b00}.d3{background:#1f6fd1}.d4{background:var(--g)}
+.conn{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:10px}
+.conn div{border-radius:12px;padding:12px 14px;border-left:5px solid;background:var(--card)}
+.conn b{display:block;margin-bottom:4px}
+.k1{border-color:var(--g)!important}.k2{border-color:var(--r)!important}.k3{border-color:#1f6fd1!important}.k4{border-color:#d49b00!important}
+
+.boxed{border:2px solid #1f6fd1;border-radius:4px;padding:0 4px}
+.del{color:var(--r);font-weight:700;text-decoration:line-through}
+.keep{color:var(--gd);font-weight:700;text-decoration:underline;text-decoration-color:var(--gd)}
+.wc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:8px;margin:10px 0}
+.wc-grid div{background:var(--card);border-radius:10px;padding:8px 12px;display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+.wc-grid .w{font-family:ui-monospace,monospace;font-size:15px}
+.wc-grid b{font:800 22px Archivo,sans-serif;color:var(--r)}
+.wc-grid small{flex-basis:100%;color:var(--mut);font-size:13px}
+.calc{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:8px}
+.cs{border-radius:10px;padding:10px 12px}.cs small{display:block;font-weight:700;color:var(--mut);margin-bottom:4px}
+.cs b{color:var(--r)}
+.err12{display:flex;flex-wrap:wrap;gap:6px}
+.err12 span{background:light-dark(#fde0e0,#3a1414);border-radius:99px;padding:5px 12px;font-size:14px}
+.err12 span::before{content:"✗ ";color:var(--r);font-weight:800}
+.okl li::marker{content:"✓  ";color:var(--gd);font-weight:800}
+.errs li::marker{content:"✗  ";color:var(--r);font-weight:800}
+.meth h4{font:700 17px Inter,sans-serif;margin:16px 0 6px}
+.rules ol{margin:0;padding-left:20px;display:grid;gap:8px;max-width:75ch}
+.badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.badge{border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--card);opacity:.45}
+.badge.got{opacity:1;border-color:var(--gd)}
+.badge b{display:block;font-family:Archivo,sans-serif}
+.badge span{font-size:13px;color:var(--mut)}
+footer{font-size:13px;color:var(--mut);padding:20px max(5vw,16px) 40px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .3s;max-width:90vw;text-align:center;z-index:9}
+.toast.on{opacity:1}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.btn{font:600 14px Inter,sans-serif;border-radius:10px;padding:8px 14px;min-height:44px;cursor:pointer;border:1px solid var(--g);background:var(--g);color:#fff;text-decoration:none;display:inline-flex;align-items:center}
+.btn.alt{background:transparent;color:var(--gd)}
+.btn:disabled{opacity:.5;cursor:wait}
+.badge-n{font:700 13px Inter,sans-serif;background:var(--y);color:#111;border-radius:99px;padding:2px 9px;margin-left:6px}
+li.exo{display:block!important;cursor:auto!important;background:var(--bg)!important;border:2px solid var(--g)!important}
+.exo h4{font:700 18px Archivo,sans-serif;margin:0 0 6px}
+.exo .cons{background:var(--card);border-left:4px solid var(--y);padding:10px 12px;border-radius:8px;margin:8px 0;white-space:pre-wrap}
+.exo .src{white-space:pre-wrap;background:var(--card);padding:12px;border-radius:8px;max-height:380px;overflow:auto;font-size:15px}
+.exo textarea{min-height:200px;margin-top:8px}
+.exo .meta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-size:14px;color:var(--mut);margin-top:6px}
+.exo .wc.ok{color:var(--gd);font-weight:700}.exo .wc.ko{color:var(--r);font-weight:700}
+.exo .timer{font:800 20px Archivo,sans-serif;color:var(--ink)}
+.exo input[type=file]{font-size:14px;max-width:100%}
+.corr{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.corr .note{font:800 40px/1 Archivo,sans-serif;color:var(--gd)}.corr .note.low{color:var(--r)}
+.corr h5{font:700 15px Inter,sans-serif;margin:12px 0 4px}
+.corr ul{margin:0;padding-left:20px}
+.corr .model{white-space:pre-wrap;background:var(--card);padding:10px 12px;border-radius:8px}
+.err{color:var(--r);font-weight:600;margin-top:8px}
+.reset{font:600 14px Inter,sans-serif;background:none;border:1px solid var(--line);color:var(--mut);border-radius:10px;padding:10px 14px;min-height:44px;cursor:pointer}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Version sobre des méthodes : une seule couleur d'accent, pas de surlignage */
+.meth .key{background:var(--card);color:inherit;border-left:4px solid var(--g)}
+.meth .ph,.meth .ty,.meth .conn div,.meth .cmp>div,.meth .c1,.meth .c2,.meth .c3,.meth .steps2 span,.meth .calc>div,.meth .err12 span{background:var(--card)!important;border-color:var(--line)!important;box-shadow:none!important;color:inherit}
+.meth .ph{border-left-width:4px}
+.meth .pn{background:var(--g)!important;width:32px;height:32px;font-size:16px}
+.meth .ty{border-top-width:3px}
+.meth .ex{background:transparent;border:0;border-left:3px solid var(--line);border-radius:0;padding:4px 12px}
+.meth .ex i{color:inherit}
+.meth .tip,.meth .skel .lv1,.meth .skel .lv2,.meth .skel .note-ar,.meth .del,.meth .keep{color:inherit}
+.meth .keep{text-decoration:none}
+.meth .del{text-decoration:none}
+.meth .skel .trans{background:var(--card);color:inherit;font-weight:600}
+.meth .funnel span{background:var(--card)!important;color:inherit;font-weight:400}
+.meth .boxed{border:1px solid var(--line)}
+.meth .cmp .no{text-decoration:none;font-style:italic}
+.meth .steps2{display:block}.meth .steps2 span{display:block;margin:4px 0}
+.meth .err12 span::before,.meth .errs li::marker{color:inherit}
+.meth .okl li::marker{color:inherit}
+.meth .wc-grid b::before{content:"= ";font-weight:400}
+.meth .wc-grid b::after{content:" mot(s)";font-weight:400}
+.meth .warn{background:var(--card)}
+.meth .wc-grid b,.meth .calc b,.meth .calc .r,.meth .calc span{color:inherit!important;font-size:inherit}
+.meth .tip{font-weight:600}
+.meth .copie{border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:8px 0 14px;background:var(--bg)}
+.meth .copie p{text-indent:1.5em;margin:8px 0}.meth .copie p:has(small),.meth .copie p:has(b:only-child){text-indent:0}
+.meth .copie small{color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.meth .brouillon{border-style:dashed;color:var(--mut)}
+.meth [data-v] h3,.meth h3[id^="x-"]{margin-top:36px;padding-top:12px;border-top:1px solid var(--line)}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr))}
+.badge{opacity:1}.badge:not(.got){color:var(--mut)}.badge:not(.got) b{color:var(--ink)}
+.badge small{display:block;font-size:12px;margin-top:4px}
+.bbar{height:6px;background:var(--line);border-radius:99px;margin-top:8px;overflow:hidden}.bbar i{display:block;height:100%;background:var(--g)}
+.bcount{grid-column:1/-1;margin:0;font-weight:700}
+.selfg label{display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-bottom:1px solid var(--line)}
+.selfg input{margin-top:4px;width:20px;height:20px;flex:none}
+</style>
+</head>
+<body>
+<header>
+<div class="flag"><i></i><i></i><i></i></div>
+<div class="band wrap">
+<h1>Objectif admissible</h1>
+<p>Six jours de travail jusqu'à l'écrit du dimanche 20 décembre : résumé de texte et dissertation de culture générale. Coche chaque tâche faite, gagne des points et monte de niveau. Chaque case cochée te rapproche de l'admissibilité, in shā' Allāh.</p>
+<div class="hero">
+<div class="big">
+<div><b id="jx">J-6</b><span>avant l'écrit</span></div>
+<div><b id="pct">0%</b><span>du plan accompli</span></div>
+<div><b id="streak">0</b><span>jours complets</span></div>
+</div>
+<div class="lvl">
+<h3 id="lvlName">Niveau 1 · Débutant motivé</h3>
+<small id="lvlNext">0 points, encore 40 pour le niveau suivant</small>
+<div class="bar"><i id="xpBar" style="width:0%"></i></div>
+<div class="steps" id="lvlSteps"></div>
+</div>
+</div>
+</div>
+</header>
+
+<nav class="tabs" id="tabs" aria-label="Sections">
+<a href="#programme" data-t="programme">Mon programme</a>
+<a href="#fiches" data-t="fiches">Fiches thèmes</a>
+<a href="#methodes" data-t="methodes">Méthodes</a>
+<a href="#exemples" data-t="exemples">Exemples pratiques</a>
+<a href="#entrainement" data-t="entrainement">Entraînement</a>
+<a href="#progres" data-t="progres">Mes progrès</a>
+</nav>
+
+<div class="view" data-v="programme">
+<nav class="scroll" id="nav" aria-label="Jours"></nav>
+<main class="band wrap" id="days" style="padding-top:0"></main>
+<section class="band rules" id="regles">
+<div class="wrap">
+<h2>Les règles du jeu</h2>
+<p class="lead">Cinq règles pour tenir le rythme jusqu'à dimanche.</p>
+<ol>
+<li>Commence chaque journée par la tâche la plus difficile, quand ton esprit est frais.</li>
+<li>Travaille par blocs de 50 minutes, puis 10 minutes de pause loin de l'écran.</li>
+<li>Une copie d'entraînement non corrigée ne compte pas : la correction fait progresser.</li>
+<li>Remplis le bilan du soir, même en deux lignes. Ce que tu écris, tu le retiens.</li>
+<li>Dors au moins 7 heures. Le cerveau range ce qu'il a appris pendant le sommeil.</li>
+</ol>
+</div>
+</section>
+</div>
+
+<div class="view band wrap" data-v="fiches" hidden>
+<h2 class="vh">Les 22 fiches thèmes</h2>
+<p class="lead2">Chaque fiche suit le modèle de tes cours : définitions, repères, citations, enjeux, chronologie, sigles, puis 2 sujets probables avec leur plan. Un thème est « maîtrisé » quand tu obtiens au moins 8/10 à son quiz.</p>
+<div class="grid" id="tgrid"><p>Chargement des fiches…</p></div>
+</div>
+
+<div class="view band wrap fiche" data-v="fiche" hidden id="fiche"></div>
+
+<div class="view band wrap meth" data-v="methodes" hidden>
+<h2 class="vh">Méthodes</h2>
+<p class="lead2">Les deux épreuves de l'écrit. Relis la méthode juste avant chaque exercice.</p>
+<nav class="scroll" style="padding-inline:0;border:0"><a class="btn alt" href="#m-resume" style="flex:none">Résumé de texte</a> <a class="btn alt" href="#m-dissert" style="flex:none">Dissertation</a></nav>
+
+<h3 id="m-resume">Le résumé de texte</h3>
+<p class="src-note">D'après la méthodologie de M. Malick Sall (élève-contrôleur des Impôts et Domaines, ENA) et les pages 100 à 118 de ton fascicule, illustrées par des exemples tirés des 22 thèmes. Selon M. Sall, l'épreuve dure 4 heures, coefficient 4.</p>
+
+<div class="key"><b>À retenir en une phrase</b> « Résumer, c'est resserrer en peu de paroles ce qui a été dit ou écrit plus longuement » (Littré). Imagine que l'auteur réécrive lui-même son texte dans un espace limité : mêmes idées, même ordre, même ton, sans rien ajouter. Trois compétences : comprendre, puis sélectionner, puis reformuler.</div>
+
+<h4>1. Ce que le résumé n'est pas, et ce qu'il doit être</h4>
+<div class="cmp">
+<div><b>Commentaire</b><span class="no">À éviter : Juger, expliquer, préciser le texte</span><span class="yes">Une image fidèle : ni explication, ni ajout, ni jugement</span></div>
+<div><b>Dissertation</b><span class="no">À éviter : Donner son avis, développer ses idées</span><span class="yes">Restituer le point de vue de l'auteur, même si tu n'es pas d'accord</span></div>
+<div><b>Mosaïque</b><span class="no">À éviter : Coller des phrases du texte bout à bout (au mieux la moitié des points)</span><span class="yes">Condenser, et non couper : rendre compte de tout le texte</span></div>
+<div><b>Énumération</b><span class="no">À éviter : Liste, notes, style télégraphique</span><span class="yes">Un texte rédigé, en phrases complètes, avec des liens logiques</span></div>
+<div><b>Réduction mécanique</b><span class="no">À éviter : Réduire chaque paragraphe de la même façon</span><span class="yes">Un équivalent économique du texte qui fait ressortir sa structure</span></div>
+<div><b>Version simplifiée</b><span class="no">À éviter : Supprimer un passage parce qu'il est difficile</span><span class="yes">Garder les arguments complexes s'ils sont essentiels</span></div>
+</div>
+<p class="tip">Le résumé doit être un document autonome : on doit le comprendre sans avoir lu le texte d'origine.</p>
+
+<h4>2. Les 4 étapes de la méthode</h4>
+<p>Le fascicule insiste : aucune étape ne peut être sautée (« étape sautée, erreur assurée »). Proposition de minutage sur 4 heures :</p>
+<div class="flow">
+<div class="ph p1"><span class="pn">1</span><div><b>Lire et étudier le texte (1 h)</b>
+<p>Première lecture, globale : saisir le thème, la thèse et le mouvement d'ensemble, sans analyser en profondeur.</p>
+<p>Seconde lecture, approfondie, ligne à ligne :</p>
+<ul><li>Souligner les mots-clés : ils portent une idée centrale à reprendre obligatoirement.</li>
+<li><span class="boxed">Encadrer les mots-outils</span> qui marquent les liaisons (mais, donc, en effet, cependant).</li>
+<li>Avancer paragraphe par paragraphe : c'est le paragraphe, et non la phrase, qui forme l'unité de pensée.</li></ul>
+<p class="steps2"><span class="c1">Exposé</span><span class="c2">Argumentation</span><span class="c3">Conclusion du paragraphe</span></p></div></div>
+<div class="ph p2"><span class="pn">2</span><div><b>Retrouver le plan de l'auteur (45 min)</b>
+<p>Repérer les moments clés, séparer les arguments des exemples, puis écrire le plan détaillé noir sur blanc sur une feuille à part.</p>
+<p>Le plan est un itinéraire de pensée : départ, puis développement, puis conclusion. Il faut le reproduire tel quel, sans le réorganiser.</p></div></div>
+<div class="ph p3"><span class="pn">3</span><div><b>Condenser chaque partie (1 h 15)</b>
+<p>Transformer chaque partie du plan en un seul paragraphe, sans chercher encore le bon nombre de mots ni l'élégance. C'est l'étape cruciale :</p>
+<ul><li><span class="del">Supprimer</span> : anecdotes, détails, citations, expressions entre parenthèses, répétitions.</li>
+<li><span class="keep">Garder</span> : les idées directrices, et les exemples qui servent de preuve importante.</li>
+<li><span class="keep">Généraliser</span> : remplacer une liste d'exemples par l'idée qu'ils illustrent.</li></ul>
+<p class="ex"><i>Thème 1 :</i> « Le riz, le blé, l'huile et le lait importés pèsent sur la balance commerciale » devient « Les importations alimentaires grèvent les finances du pays. »</p></div></div>
+<div class="ph p4"><span class="pn">4</span><div><b>Réécrire, compter, relire (1 h)</b>
+<p>Réécrire entièrement en surveillant le nombre de mots et la qualité de la langue : phrases claires et équilibrées, vocabulaire précis, liens logiques explicites, ponctuation soignée.</p>
+<p>Relire pour vérifier : le nombre de mots, l'orthographe et les accents, la syntaxe, la cohérence. Indiquer le total à la fin.</p></div></div>
+</div>
+
+<h4>3. Reconnaître le plan du texte</h4>
+<p>Identifier le type de plan aide à rester fidèle. Le résumé reprend la même progression.</p>
+<div class="types">
+<div class="ty t1"><b>Analytique</b><p class="pl">Constat, puis causes, puis conséquences ou solutions.</p><p class="ex"><i>Thème 21 :</i> l'émigration irrégulière augmente à cause du chômage et de la crise de la pêche ; il faut donc créer des perspectives sur place.</p></div>
+<div class="ty t4"><b>Dialectique</b><p class="pl">Thèse, puis antithèse, puis synthèse.</p><p class="ex"><i>Thème 18 :</i> le pétrole est une chance, mais il expose à la malédiction des ressources ; en réalité, tout dépend de la gouvernance.</p></div>
+<div class="ty t2"><b>Thématique</b><p class="pl">Plusieurs aspects d'un même sujet, sans opposition forte.</p><p class="ex"><i>Thème 22 :</i> le numérique transforme l'économie, l'administration et la vie sociale. Ne privilégier aucun aspect.</p></div>
+<div class="ty t3"><b>Chronologique</b><p class="pl">Une évolution dans le temps, à garder dans l'ordre.</p><p class="ex"><i>Thème 8 :</i> communautés rurales (1972), puis régionalisation (1996), puis Acte III (2013).</p></div>
+<div class="ty t1"><b>Comparatif</b><p class="pl">Deux réalités mises en parallèle : ressemblances et différences.</p><p class="ex"><i>Thème 6 :</i> laïcité de séparation (France) et laïcité de coopération (Sénégal).</p></div>
+</div>
+
+<h4>4. Écrire comme l'auteur</h4>
+<ul>
+<li>Reprendre le même ton : ne pas transformer un texte passionné en rapport administratif.</li>
+<li>Pas de distance : jamais « selon l'auteur » ni « le texte dit que ».</li>
+<li>Utiliser « je » si, et seulement si, l'auteur écrit « je ».</li>
+<li>Style sobre, clair, précis, impersonnel : aucun jugement personnel.</li>
+<li>Titre : M. Sall conseille d'en donner un, car il résume l'idée principale. Vérifie que la consigne ne l'interdit pas ; s'il y en a un, ne le compte pas sans savoir si le jury le compte.</li>
+</ul>
+
+<h4>5. Compter les mots sans se tromper</h4>
+<p>Principe : tout ce qui est isolable et a un sens seul compte pour un mot. La ponctuation, les apostrophes, les traits d'union et les guillemets ne comptent pas.</p>
+<div class="wc-grid">
+<div><span class="w">la maison bleue</span><b>3</b></div>
+<div><span class="w">c'est ainsi</span><b>3</b><small>c' compte pour un mot</small></div>
+<div><span class="w">c'est-à-dire</span><b>4</b></div>
+<div><span class="w">peut-être · après-midi</span><b>2</b></div>
+<div><span class="w">socio-économique</span><b>1</b><small>« socio » n'existe pas seul</small></div>
+<div><span class="w">a-t-il</span><b>2</b><small>le « t » ne compte pas</small></div>
+<div><span class="w">ENA · CEDEAO</span><b>1</b><small>un sigle = 1 mot</small></div>
+<div><span class="w">2026</span><b>1</b></div>
+<div><span class="w">deux cent vingt</span><b>3</b></div>
+</div>
+<p><b>Technique rapide :</b> trace un repère dans la marge tous les 50 mots : <span class="boxed">|</span> 50, <span class="boxed">||</span> 100, <span class="boxed">|||</span> 150. Puis écris « Total : … mots » à la fin. Un comptage faux ou mensonger peut coûter très cher, jusqu'au zéro.</p>
+<h4>Calculer l'objectif et la marge</h4>
+<div class="calc">
+<div class="cs c1"><small>Étape 1 · Taux souvent demandé : ¼</small>Texte de 220 mots : 220 ÷ 4 = <b>55 mots</b></div>
+<div class="cs c2"><small>Étape 2 · Marge habituelle : ±10 %</small>10 % de 55 = 5,5, arrondi à <b>6 mots</b></div>
+<div class="cs c3"><small>Étape 3 · Intervalle autorisé</small>de <b>49</b> à <b>61 mots</b> (55 − 6 et 55 + 6)</div>
+</div>
+<p class="tip">Trop long : mauvaise sélection des idées. Trop court : idées essentielles oubliées. Lis toujours la consigne, qui peut fixer un autre nombre.</p>
+
+<h4>6. Un exemple corrigé (fascicule, page 102)</h4>
+<p>Consigne : résumer en 60 mots un texte de Plas de Verdier sur la publicité.</p>
+<div class="skel">
+<div class="lv1">Idée 1. La publicité est un signe de prospérité</div>
+<div class="lv2">Active quand l'économie est saine</div>
+<div class="lv2">Disparaît en temps de guerre, sauf dans les pays épargnés</div>
+<div class="trans">⟶ Lien logique : mais elle n'est pas qu'un effet</div>
+<div class="lv1">Idée 2. La publicité entretient la prospérité</div>
+<div class="lv2">Elle ne crée pas l'euphorie mais y participe</div>
+<div class="lv2">Elle répand le progrès et nourrit l'optimisme</div>
+</div>
+<p class="ex"><i>Résumé proposé (61 mots) :</i> « Partout présente en période de prospérité, la publicité disparaît en temps de guerre, sauf dans les pays restés en dehors du conflit ou dans ceux qui ont des possibilités exceptionnelles. La publicité ne peut suffire à créer la prospérité dont elle est un effet visible, mais elle entretient celle-ci, favorise la confiance et contribue à l'expansion du progrès matériel. »</p>
+<p>Observe : <span class="c1">2 paragraphes = 2 idées</span>, <span class="c2">les exemples historiques sont généralisés</span>, <span class="c3">le lien « mais » conserve la logique</span>.</p>
+
+<h4>7. Les 12 erreurs à ne pas commettre</h4>
+<div class="err12">
+<span>Idées juxtaposées sans logique</span><span>Absence de liens logiques</span><span>Mauvaise syntaxe</span><span>Vocabulaire vague</span><span>Faux sens</span><span>Phrases trop longues</span><span>Répétitions inutiles</span><span>Mauvaise mise en page</span><span>Fautes d'orthographe</span><span>Texte déséquilibré</span><span>Jugements personnels</span><span>Ton du texte non respecté</span>
+</div>
+
+<h4>8. Grille d'auto-correction</h4>
+<ul class="okl">
+<li>J'ai écrit à la place de l'auteur, avec son ton, sans « selon l'auteur ».</li>
+<li>Toutes les idées principales sont là, dans l'ordre du texte.</li>
+<li>J'ai supprimé l'accessoire et gardé seulement les exemples qui servent de preuve.</li>
+<li>Je n'ai rien recopié mot pour mot et rien ajouté.</li>
+<li>Mes paragraphes suivent le plan de l'auteur, reliés par des connecteurs.</li>
+<li>Mon nombre de mots est dans la marge et le total est écrit à la fin.</li>
+<li>J'ai relu l'orthographe, les accents et la ponctuation.</li>
+</ul>
+
+<h3 id="m-dissert">La dissertation de culture générale</h3>
+<p class="src-note">D'après la partie méthodologie de ton fascicule « ENA Cycle B, anciens sujets corrigés » (pages 6 à 21), illustrée par des exemples tirés des 22 thèmes.</p>
+
+<div class="key"><b>À retenir en une phrase</b> Un devoir structuré (parties et sous-parties titrées), impersonnel et déductif : on part d'une idée générale pour aller vers les faits. Le jury te juge sur ta rigueur, ta cohérence et la pertinence de tes solutions, plus que sur la quantité de faits récités.</div>
+
+<h4>1. Ce qui la distingue d'une dissertation littéraire</h4>
+<div class="cmp">
+<div><b>Architecture</b><span class="no">Littéraire : texte continu</span><span class="yes">Culture générale : parties I, II et sous-parties A, B avec des titres soulignés</span></div>
+<div><b>Introduction</b><span class="no">Littéraire : la réponse arrive à la fin</span><span class="yes">Culture générale : on connaît ta réponse dès la fin de l'introduction</span></div>
+<div><b>Style</b><span class="no">Littéraire : ! ? … et parenthèses autorisés</span><span class="yes">Culture générale : texte froid et objectif, sans points d'exclamation, de suspension ni parenthèses</span></div>
+<div><b>Ton</b><span class="no">Littéraire : « je », « nous »</span><span class="yes">Culture générale : impersonnel, « je » et « nous » sont interdits « il convient de », « on observe que »</span></div>
+<div><b>Raisonnement</b><span class="no">Littéraire : inductif (des faits vers l'idée)</span><span class="yes">Culture générale : déductif (de l'idée générale vers les faits)</span></div>
+</div>
+
+<h4>2. L'introduction : le devoir en miniature, en 5 phases</h4>
+<p>Le fascicule insiste : c'est la partie la plus importante, environ le tiers du travail. Chaque phase commence à la ligne, avec un alinéa.</p>
+<div class="flow">
+<div class="ph p1"><span class="pn">1</span><div><b>L'annonce (amener le sujet)</b>
+<p>Par contextualisation : méthode de l'entonnoir, du contexte général vers la question précise.</p>
+<div class="funnel"><span style="width:100%">Contexte mondial : ruée vers les ressources fossiles</span><span style="width:78%">Afrique : nouvelles découvertes de pétrole et de gaz</span><span style="width:56%">Sénégal : premier baril de Sangomar (2024)</span><span style="width:36%">La question à étudier</span></div>
+<p>Par actualisation : partir d'un fait d'actualité. <i>Thème 18 :</i> « Le premier baril de pétrole extrait du champ de Sangomar en juin 2024 a fait entrer le Sénégal dans le cercle des pays producteurs… »</p>
+<p class="tip">Toujours terminer l'annonce par la question à étudier.</p></div></div>
+<div class="ph p2"><span class="pn">2</span><div><b>La définition des termes</b>
+<p>Définir chaque terme, ou le rapport entre les termes. Sujet à deux termes : le second se définit à la ligne avec « Quant à… ».</p>
+<p class="ex"><i>Thème 16, « Industrialisation et emploi des jeunes » :</i> « L'industrialisation désigne le processus de développement des activités de transformation… <br>Quant à l'emploi des jeunes, il renvoie à… »</p></div></div>
+<div class="ph p3"><span class="pn">3</span><div><b>La délimitation</b>
+<p>Théorique : quels aspects traiter, et pourquoi ? On ne peut pas tout dire en 4 heures.</p>
+<p>Géopolitique : choisir un échantillon pertinent (un pays, une région, un secteur).</p>
+<p class="ex"><i>Thème 4 :</i> « L'étude de cette question ne serait pas pertinente si l'on faisait fi de l'Afrique de l'Ouest, où le départ du Mali, du Burkina Faso et du Niger de la CEDEAO en 2025 la rend plus que jamais d'actualité. »</p></div></div>
+<div class="ph p4"><span class="pn">4</span><div><b>L'intérêt et la problématique</b>
+<p>Intérêt : montrer en quelques lignes, sans développer, que le sujet fait débat (les « pour » et les « contre »).</p>
+<p>Problématique : c'est la moelle épinière du devoir. Pour un sujet à deux termes :</p>
+<p class="steps2"><span>Implicite : « Quels rapports entre X et Y ? »</span><span>Explicite : « X rime-t-il avec Y ? », « X induit-il Y ? », « X et Y sont-ils complémentaires ou antinomiques ? »</span></p>
+<p class="ex"><i>Thème 9 :</i> « Dès lors, la question fondamentale qui se pose a trait au rapport entre consommer local et développement. Autrement dit, le consommer local rime-t-il avec développement ? »</p></div></div>
+<div class="ph p5"><span class="pn">5</span><div><b>La justification et l'annonce du plan</b>
+<p>D'abord, esquisser le plan au brouillon. La justification reprend les sous-parties A et B ; l'annonce donne les titres des parties I et II en phrases courtes et percutantes.</p>
+<p class="ex"><i>Thème 5 (exemple du fascicule) :</i> « À l'analyse, il s'avère que les raisons politiques et professionnelles militent en faveur de la parité, malgré les résistances socioculturelles et physiologiques qui en entament la pertinence. <br>De telles considérations justifient que l'on montre que la parité est une égalité juridique acquise (I), avant de montrer qu'elle reste non effective en pratique (II). »</p></div></div>
+</div>
+
+<h4>3. Le développement : un squelette visible</h4>
+<div class="skel">
+<div class="lv1">I. Titre de la première partie</div>
+<div class="chap">Chapeau introductif (2 lignes) qui annonce A et B</div>
+<div class="lv2">A. Titre de la sous-partie</div>
+<div class="note-ar">↳ la fin du A annonce le B</div>
+<div class="lv2">B. Titre de la sous-partie</div>
+<div class="trans">⟶ Transition : bilan du I et passage vers le II</div>
+<div class="lv1">II. Titre de la deuxième partie</div>
+<div class="chap">Chapeau introductif (2 lignes) qui annonce A et B</div>
+<div class="lv2">A. Titre de la sous-partie</div>
+<div class="note-ar">↳ la fin du A annonce le B</div>
+<div class="lv2">B. Titre de la sous-partie</div>
+</div>
+<p><b>Chaque paragraphe, sobre, en 3 temps :</b></p>
+<p class="steps2"><span class="c1">1. L'idée</span><span class="c2">2. Son explication</span><span class="c3">3. Une illustration précise</span></p>
+<p class="ex"><i>Thème 13 :</i> <span class="c1">Les dispositifs publics d'insertion se sont multipliés.</span> <span class="c2">L'État cherche à répondre à l'arrivée massive des jeunes sur le marché du travail.</span> <span class="c3">Ainsi, la DER/FJ créée en 2018 finance des projets de jeunes et de femmes.</span></p>
+
+<h4>4. La conclusion en 3 temps</h4>
+<p class="steps2"><span class="c1">Bilan du raisonnement</span><span class="c2">Réponse claire, ton avis définitif</span><span class="c3">Ouverture sur une question voisine</span></p>
+<p class="ex"><i>Thème 22 :</i> « …Le numérique constitue donc une chance réelle pour l'Afrique, à condition de réduire la fracture numérique et de protéger les données. Reste à savoir si le continent saura bâtir sa propre souveraineté face aux géants technologiques. »</p>
+
+<h4>5. Reconnaître le type de sujet pour choisir le plan</h4>
+<div class="types">
+<div class="ty t1"><b>Sujet-notion</b><p>Un seul concept à analyser.</p><p class="pl">Plan « bouée de sauvetage » : I. Le contenu II. La portée (acquis et insuffisances, de façon nuancée).</p><p class="ex"><i>Thème 10, « La citoyenneté au Sénégal » :</i> I. Contenu (droits et devoirs consacrés par la Constitution) II. Portée (vote et alternances réussis, mais incivisme persistant).</p></div>
+<div class="ty t2"><b>Comparaison d'idées</b><p>Deux notions à rapprocher.</p><p class="pl">Ressemblances et différences, ou complémentarité / antinomie.</p><p class="ex"><i>Thème 2, « Croissance et environnement » :</i> I. Deux logiques qui s'opposent II. Deux exigences conciliables grâce au développement durable.</p></div>
+<div class="ty t3"><b>Commentaire d'idée ou de citation</b><p>« Partagez-vous… ? », « Peut-on dire… ? », « Que pensez-vous… ? »</p><p class="pl">D'abord expliquer clairement la position de l'auteur, puis la discuter (nuancer, corriger).<br>Citation longue : I. Explication II. Commentaire, ou en trois parties avec III. Discussion.</p><p class="ex"><i>Thème 1, Sankara : « Produisons ce dont nous avons besoin… »</i> I. Le sens de l'appel II. Sa portée et ses limites aujourd'hui.</p></div>
+<div class="ty t4"><b>Sujet dialectique</b><p>Toute idée contient sa contradiction.</p><p class="pl">Thèse Antithèse vérité qui résulte de leur conciliation.</p><p class="ex"><i>Thème 20, exemple du fascicule :</i> « Libertés publiques et sécurité publique » : I. Deux notions antinomiques II. Deux notions conciliables, indispensables à la démocratie.</p></div>
+</div>
+
+<h4>6. Lire la consigne : quelle progression ?</h4>
+<div class="scroll"><table class="prog">
+<thead><tr><th>Progression</th><th>Consigne</th><th>Variantes</th><th>Ce qu'on attend</th></tr></thead>
+<tbody>
+<tr><td><span class="dot d1"></span>Dialectique</td><td><b>Discuter</b></td><td>Que pensez-vous ? Jugez-vous ? Partagez-vous ?</td><td>Arguments pour et contre, sans se perdre dans les explications</td></tr>
+<tr><td><span class="dot d2"></span>Essentiellement explicative</td><td><b>Commenter</b></td><td>Expliquer et discuter</td><td>Apporter des éléments personnels d'appréciation</td></tr>
+<tr><td><span class="dot d3"></span>Partiellement explicative</td><td><b>Expliquer</b></td><td>Comment comprenez-vous ? Analysez</td><td>Rendre clair, sans donner son opinion</td></tr>
+<tr><td><span class="dot d4"></span>Totalement explicative</td><td><b>Montrer</b></td><td>Démontrer, justifier, donner des preuves</td><td>Trouver des justifications</td></tr>
+</tbody></table></div>
+
+<h4>7. Les connecteurs logiques</h4>
+<div class="conn">
+<div class="k1"><b>Renforcer une idée</b>D'ailleurs · De même · De plus · Également · En outre · Et surtout</div>
+<div class="k2"><b>S'opposer</b>Fort : Au contraire · En revanche · À l'inverse<br>Faible : Mais · Cependant · Toutefois · Pourtant · Or<br>Nuancé : En réalité · En fait · Certes</div>
+<div class="k3"><b>Exprimer une conséquence</b>C'est pourquoi · Si bien que · Par conséquent · De ce fait · Dès lors · Donc</div>
+<div class="k4"><b>Compléter, illustrer</b>Par exemple · C'est-à-dire · En effet</div>
+</div>
+
+<h4>8. Erreurs qui coûtent cher</h4>
+<ul class="errs">
+<li>Réciter une fiche sans répondre à la question posée (hors-sujet).</li>
+<li>Oublier la problématique, ou annoncer un plan qui n'y répond pas.</li>
+<li>Écrire « je » ou « nous », ou utiliser ! et … : le ton doit rester impersonnel.</li>
+<li>Oublier de souligner les titres des parties et sous-parties.</li>
+<li>Des affirmations sans illustration précise (loi, date, chiffre, fait sénégalais).</li>
+<li>Pas de transition entre I et II, ou une conclusion bâclée par manque de temps.</li>
+</ul>
+</div>
+
+
+<div class="view band wrap meth" data-v="exemples" hidden>
+<h2 class="vh">Exemples pratiques</h2>
+<p class="lead2">Quatre sujets traités de A à Z, comme le jour de l'épreuve : deux dissertations et deux résumés. Lis-les après la méthode, puis refais l'exercice seul sans regarder.</p>
+<nav class="scroll" style="padding-inline:0;border:0"><a class="btn alt" href="#x-d1" style="flex:none">Dissertation 1</a> <a class="btn alt" href="#x-d2" style="flex:none">Dissertation 2</a> <a class="btn alt" href="#x-r1" style="flex:none">Résumé 1</a> <a class="btn alt" href="#x-r2" style="flex:none">Résumé 2</a></nav>
+<h3 id="x-d1">Dissertation 1 : la souveraineté alimentaire</h3>
+<p class="src-note">Thème 1. Sujet type ENA, traité comme le jour de l'épreuve, étape par étape.</p>
+<div class="sujet"><div class="sq">« La souveraineté alimentaire est-elle un objectif réaliste pour le Sénégal ? »</div></div>
+
+<h4>Étape 1. Lire et analyser le sujet (15 min)</h4>
+<p>On repère les mots-clés et on les définit au brouillon :</p>
+<ul>
+<li><b>Souveraineté alimentaire</b> : le droit d'un peuple à définir lui-même sa politique agricole et à produire en priorité ce qu'il consomme. À ne pas confondre avec la <b>sécurité alimentaire</b>, qui veut seulement que chacun mange à sa faim, même avec des produits importés.</li>
+<li><b>Objectif réaliste</b> : un but qu'on peut vraiment atteindre avec les moyens disponibles. Le sujet ne demande pas si c'est souhaitable (tout le monde est d'accord), mais si c'est <b>possible</b>.</li>
+<li><b>Le Sénégal</b> : le cadre est national. On peut citer la région (CEDEAO) en ouverture, pas plus.</li>
+</ul>
+<p><b>Type de sujet :</b> question fermée (on peut répondre oui ou non). Il appelle un plan dialectique en deux parties : « oui, c'est possible » puis « mais à certaines conditions ».</p>
+
+<h4>Étape 2. Trouver la problématique (10 min)</h4>
+<p>On reformule la question cachée derrière le sujet :</p>
+<div class="copie"><p>Le Sénégal, qui importe une grande partie de ce qu'il consomme, peut-il réellement produire lui-même l'essentiel de son alimentation, et à quelles conditions ?</p></div>
+
+<h4>Étape 3. Chercher les idées au brouillon (25 min)</h4>
+<p>On note tout en vrac, en deux colonnes, puis on trie.</p>
+<div class="cmp">
+<div><b>Pour (atouts)</b><span>Vallée du fleuve Sénégal et Anambé (riz irrigué), Niayes (maraîchage), bassin arachidier, côte poissonneuse, population jeune et rurale.</span><span>Volonté politique : GOANA (2008), PRACAS dans le Plan Sénégal émergent (2014), gel des importations d'oignons pendant la récolte locale, référentiel Sénégal 2050.</span></div>
+<div><b>Contre (obstacles)</b><span>Plus d'un million de tonnes de riz importées par an, plus le blé, l'huile et le lait. Agriculture surtout pluviale, donc soumise au climat.</span><span>Peu de mécanisation, problèmes fonciers, pertes après récolte, goût des consommateurs pour le riz importé, surpêche.</span></div>
+</div>
+
+<h4>Étape 4. Faire le plan détaillé (20 min)</h4>
+<div class="skel">
+<div class="lv1">I. Un objectif à la portée du Sénégal</div>
+<div class="lv2">A. Des atouts naturels et humains réels</div>
+<div class="lv2">B. Une volonté politique affirmée et des premiers résultats</div>
+<div class="trans">Transition : ces atouts ne suffisent pas encore à effacer la dépendance.</div>
+<div class="lv1">II. Un objectif encore lointain, qui exige des réformes profondes</div>
+<div class="lv2">A. Des obstacles structurels persistants</div>
+<div class="lv2">B. Les conditions de la réussite</div>
+</div>
+<p>Chaque sous-partie suit le même schéma : une idée, son explication, puis un exemple précis.</p>
+
+<h4>Étape 5. Rédiger l'introduction (30 min)</h4>
+<p>Cinq paragraphes, chacun commence à la ligne avec un alinéa. Le nom de chaque phase est indiqué ici pour t'aider ; ne l'écris pas sur ta copie.</p>
+<div class="copie">
+<p><small>Amener le sujet</small><br>Les émeutes de la faim de 2008, puis la flambée des prix du blé et des engrais provoquée par la guerre en Ukraine en 2022, ont rappelé aux pays africains une vérité simple : un pays qui ne produit pas ce qu'il mange dépend des marchés mondiaux et de décisions prises ailleurs. Le Sénégal, qui importe chaque année plus d'un million de tonnes de riz, n'a pas échappé à cette leçon.</p>
+<p><small>Définir les termes</small><br>La souveraineté alimentaire désigne le droit d'un peuple à définir lui-même ses politiques agricoles et à produire en priorité ce qu'il consomme. Elle va plus loin que la sécurité alimentaire, qui exige seulement que chacun ait accès à une nourriture suffisante, fût-elle importée. Quant à l'adjectif « réaliste », il qualifie un objectif que les moyens disponibles permettent d'atteindre.</p>
+<p><small>Délimiter</small><br>L'étude portera sur le Sénégal depuis la crise de 2008, et principalement sur les produits de base : riz, céréales, oignon, lait, huile et poisson.</p>
+<p><small>Intérêt et problématique</small><br>Le sujet fait débat. Pour les uns, le pays dispose des terres, de l'eau et des bras nécessaires ; pour les autres, la dépendance est trop ancienne et les contraintes trop lourdes. Dès lors, une question se pose : le Sénégal peut-il réellement produire lui-même l'essentiel de ce qu'il consomme, et à quelles conditions ?</p>
+<p><small>Justifier et annoncer le plan</small><br>À l'analyse, il apparaît que des atouts réels et une volonté politique affirmée rendent cet objectif accessible, mais que des obstacles structurels en font une ambition de long terme. Il conviendra donc de montrer d'abord que la souveraineté alimentaire est à la portée du Sénégal (I), avant d'établir qu'elle exige encore des réformes profondes (II).</p>
+</div>
+
+<h4>Étape 6. Rédiger le développement (1 h 30)</h4>
+<p>Sur ta copie, les titres des parties et des sous-parties sont écrits en entier et soulignés.</p>
+<div class="copie">
+<p><b>I. Un objectif à la portée du Sénégal</b></p>
+<p>Le Sénégal n'aborde pas cet objectif les mains vides : il dispose d'atouts naturels et humains (A) et d'une volonté politique qui commence à produire des résultats (B).</p>
+<p><b>A. Des atouts naturels et humains réels</b></p>
+<p>Le pays possède d'abord des terres et de l'eau. La vallée du fleuve Sénégal et le bassin de l'Anambé se prêtent à la riziculture irriguée, qui permet deux récoltes par an. Les Niayes, entre Dakar et Saint-Louis, fournissent l'essentiel des légumes consommés dans les villes, et le bassin arachidier reste une grande zone de cultures vivrières. À cela s'ajoute une façade maritime parmi les plus poissonneuses d'Afrique de l'Ouest.</p>
+<p>Le pays dispose ensuite d'une main-d'œuvre abondante. Sa population est jeune et une part importante vit encore de l'agriculture, de l'élevage ou de la pêche. Ces ressources humaines constituent un potentiel considérable pour peu qu'elles soient formées et équipées.</p>
+<p><b>B. Une volonté politique affirmée et des premiers résultats</b></p>
+<p>Depuis la crise de 2008, l'État a fait de l'autosuffisance une priorité. La Grande offensive agricole pour la nourriture et l'abondance (GOANA), lancée en 2008, puis le Programme d'accélération de la cadence de l'agriculture sénégalaise (PRACAS), intégré au Plan Sénégal émergent en 2014, ont soutenu la production de riz, d'oignon et d'arachide. Le référentiel Sénégal 2050 place lui aussi la souveraineté alimentaire au cœur de la politique de développement.</p>
+<p>Ces efforts portent des fruits. La production de riz local a nettement progressé dans la vallée du fleuve, et le gel des importations d'oignons pendant la période de récolte a permis aux producteurs nationaux d'écouler leur production. L'exemple de l'oignon montre qu'une filière protégée et organisée peut couvrir une grande partie des besoins du marché.</p>
+<p><i>Transition.</i> Ces atouts et ces progrès sont réels. Ils ne suffisent pourtant pas encore à effacer une dépendance ancienne, que seules des réformes profondes permettront de réduire.</p>
+<p><b>II. Un objectif encore lointain, qui exige des réformes profondes</b></p>
+<p>La souveraineté alimentaire se heurte à des obstacles structurels (A), qui dessinent en creux les conditions de sa réussite (B).</p>
+<p><b>A. Des obstacles structurels persistants</b></p>
+<p>La dépendance reste d'abord massive. Le Sénégal importe encore plus d'un million de tonnes de riz par an, ainsi que la quasi-totalité de son blé et une grande partie de son lait et de son huile. Les habitudes de consommation aggravent cette situation : le riz brisé importé, moins cher et plus facile à trouver, reste souvent préféré au riz local.</p>
+<p>L'agriculture demeure ensuite fragile. Elle dépend surtout des pluies, de plus en plus irrégulières avec le dérèglement climatique. La mécanisation est faible, l'accès au crédit difficile, les conflits fonciers fréquents, et une part importante des récoltes se perd faute de stockage et de transformation. Enfin, la surexploitation des ressources halieutiques menace le poisson, première source de protéines des ménages.</p>
+<p><b>B. Les conditions de la réussite</b></p>
+<p>Pour devenir réaliste, l'objectif suppose d'abord la maîtrise de l'eau. Développer l'irrigation, les bassins de rétention et le pompage solaire libérerait l'agriculture de la seule saison des pluies. Il faut ensuite moderniser les exploitations : faciliter le crédit, sécuriser le foncier, mécaniser et former les jeunes agriculteurs.</p>
+<p>Il convient aussi d'organiser les filières, de la récolte à l'assiette. Le stockage, la transformation locale et la promotion du « consommer local », notamment dans les cantines et les administrations, permettraient au riz sénégalais de concurrencer le riz importé. Enfin, la souveraineté alimentaire ne signifie pas l'autarcie : elle peut s'appuyer sur un marché régional, celui de la CEDEAO, où les pays voisins se complètent.</p>
+</div>
+
+<h4>Étape 7. Rédiger la conclusion (15 min)</h4>
+<p>Trois temps : le bilan, la réponse claire, puis l'ouverture.</p>
+<div class="copie">
+<p>En définitive, le Sénégal dispose de terres, d'eau, d'une population jeune et d'une volonté politique qui ont déjà permis des progrès, notamment pour le riz et l'oignon. Mais la dépendance aux importations, la fragilité d'une agriculture pluviale et la désorganisation des filières montrent que le chemin reste long.</p>
+<p>La souveraineté alimentaire est donc un objectif réaliste, à condition de la concevoir comme une ambition de long terme, fondée sur la maîtrise de l'eau, la modernisation des exploitations et l'organisation des filières.</p>
+<p>Reste à savoir si le Sénégal peut l'atteindre seul, ou si la souveraineté alimentaire ne deviendra effective qu'à l'échelle d'une Afrique de l'Ouest intégrée.</p>
+</div>
+
+<h4>Étape 8. Se relire (15 min)</h4>
+<ul>
+<li>L'introduction contient bien les cinq phases, et la problématique est une vraie question.</li>
+<li>Chaque partie a un titre, une courte annonce et deux sous-parties.</li>
+<li>Il y a une transition entre I et II.</li>
+<li>Aucun « je », aucun point d'exclamation, aucune parenthèse inutile.</li>
+<li>Orthographe, accords et accents vérifiés.</li>
+</ul>
+<p class="warn">Les données citées (dates, programmes) sont à actualiser avec tes cours et l'actualité avant l'épreuve.</p>
+
+<h3 id="x-d2">Dissertation 2 : l'intégration africaine</h3>
+<p class="src-note">Thème 4. Sujet à deux termes, très fréquent à l'ENA.</p>
+<div class="sujet"><div class="sq">« L'intégration africaine : utopie ou nécessité ? »</div></div>
+
+<h4>Étape 1. Lire et analyser le sujet (15 min)</h4>
+<ul>
+<li><b>Intégration africaine</b> : le processus par lequel les États africains mettent en commun leurs marchés, leurs règles et parfois leurs institutions, à l'échelle régionale (CEDEAO, UEMOA) ou continentale (Union africaine, ZLECAf).</li>
+<li><b>Utopie</b> : un idéal séduisant mais irréalisable.</li>
+<li><b>Nécessité</b> : ce dont on ne peut pas se passer.</li>
+</ul>
+<p><b>Type de sujet :</b> une alternative entre deux termes opposés. Le piège serait de choisir l'un et d'oublier l'autre. On étudie les deux, puis on tranche en conclusion.</p>
+
+<h4>Étape 2. Trouver la problématique (10 min)</h4>
+<div class="copie"><p>L'intégration africaine, proclamée depuis les indépendances, est-elle un rêve hors d'atteinte ou une exigence vitale que les difficultés actuelles ne remettent pas en cause ?</p></div>
+
+<h4>Étape 3. Chercher les idées au brouillon (25 min)</h4>
+<div class="cmp">
+<div><b>Nécessité</b><span>Marchés nationaux trop étroits ; ZLECAf (accord signé à Kigali en 2018, en vigueur depuis 2019) ; peser face aux grandes puissances ; menaces communes (terrorisme au Sahel, migrations, climat).</span><span>Idéal ancien : Nkrumah, « L'Afrique doit s'unir » ; Cheikh Anta Diop et l'État fédéral ; OUA (1963), Union africaine (2002), CEDEAO (1975).</span></div>
+<div><b>Utopie</b><span>États attachés à leur souveraineté ; retrait du Mali, du Burkina Faso et du Niger de la CEDEAO, effectif en 2025 ; crises politiques.</span><span>Commerce entre pays africains faible (autour de 15 % de leurs échanges) ; routes et chemins de fer insuffisants ; organisations régionales qui se chevauchent.</span></div>
+</div>
+
+<h4>Étape 4. Faire le plan détaillé (20 min)</h4>
+<div class="skel">
+<div class="lv1">I. L'intégration africaine, une nécessité</div>
+<div class="lv2">A. Une nécessité économique</div>
+<div class="lv2">B. Une nécessité politique et sécuritaire</div>
+<div class="trans">Transition : pourtant, soixante ans après l'OUA, l'unité reste inachevée.</div>
+<div class="lv1">II. Des obstacles qui lui donnent l'allure d'une utopie</div>
+<div class="lv2">A. Des souverainetés nationales jalouses</div>
+<div class="lv2">B. Des faiblesses matérielles et institutionnelles</div>
+</div>
+
+<h4>Étape 5. Rédiger l'introduction (30 min)</h4>
+<div class="copie">
+<p><small>Amener le sujet</small><br>En 1963, Kwame Nkrumah lançait un appel resté célèbre : « L'Afrique doit s'unir ». La même année naissait l'Organisation de l'unité africaine, remplacée en 2002 par l'Union africaine. Plus de soixante ans plus tard, la Zone de libre-échange continentale africaine (ZLECAf) relance ce rêve, au moment même où le retrait du Mali, du Burkina Faso et du Niger de la CEDEAO semble le contredire.</p>
+<p><small>Définir les termes</small><br>L'intégration africaine désigne le processus par lequel les États du continent mettent en commun leurs marchés, leurs règles et leurs institutions. Une utopie est un idéal séduisant mais irréalisable. Une nécessité, au contraire, est ce dont on ne peut se passer.</p>
+<p><small>Délimiter</small><br>La réflexion portera sur l'Afrique subsaharienne, et particulièrement sur l'Afrique de l'Ouest, depuis les indépendances.</p>
+<p><small>Intérêt et problématique</small><br>Le débat est vif : les uns voient dans l'unité la seule voie du développement, les autres un slogan démenti par soixante ans de divisions. Dès lors, l'intégration africaine est-elle un rêve hors d'atteinte ou une exigence vitale que les difficultés actuelles ne remettent pas en cause ?</p>
+<p><small>Justifier et annoncer le plan</small><br>À l'analyse, il apparaît que des raisons économiques, politiques et sécuritaires rendent l'intégration indispensable, mais que des obstacles profonds la font souvent paraître inaccessible. Il s'agira donc de montrer qu'elle constitue une nécessité (I), avant d'examiner les obstacles qui lui donnent l'allure d'une utopie (II).</p>
+</div>
+
+<h4>Étape 6. Rédiger le développement (1 h 30)</h4>
+<div class="copie">
+<p><b>I. L'intégration africaine, une nécessité</b></p>
+<p>L'intégration s'impose d'abord pour des raisons économiques (A), puis pour des raisons politiques et sécuritaires (B).</p>
+<p><b>A. Une nécessité économique</b></p>
+<p>Pris isolément, la plupart des marchés africains sont trop étroits pour attirer de grands investissements ou faire naître des industries compétitives. Réunis, ils forment un ensemble de plus d'un milliard de consommateurs. C'est tout le sens de la ZLECAf, dont l'accord a été signé à Kigali en 2018 et qui est entrée en vigueur en 2019 : supprimer progressivement les droits de douane entre pays africains pour qu'ils commercent davantage entre eux.</p>
+<p>L'intégration permet aussi de mutualiser les grands projets. Des barrages, des routes ou des réseaux électriques communs, comme ceux de l'Organisation pour la mise en valeur du fleuve Sénégal (OMVS), coûtent moins cher à plusieurs et profitent à tous.</p>
+<p><b>B. Une nécessité politique et sécuritaire</b></p>
+<p>Divisés, les États africains pèsent peu dans les négociations internationales sur le commerce, la dette ou le climat. Unis, ils peuvent parler d'une seule voix, comme l'a montré l'entrée de l'Union africaine au G20 en 2023.</p>
+<p>Les menaces, enfin, ignorent les frontières. Le terrorisme au Sahel, les trafics, les migrations irrégulières ou les effets du dérèglement climatique ne peuvent être traités par un seul pays. La coopération militaire, policière et sanitaire est donc une condition de la sécurité de chacun.</p>
+<p><i>Transition.</i> L'intégration apparaît ainsi comme une nécessité. Pourtant, plus de soixante ans après la création de l'OUA, l'unité reste largement inachevée.</p>
+<p><b>II. Des obstacles qui lui donnent l'allure d'une utopie</b></p>
+<p>Les États restent attachés à leur souveraineté (A), et l'intégration souffre de faiblesses matérielles et institutionnelles (B).</p>
+<p><b>A. Des souverainetés nationales jalouses</b></p>
+<p>Les gouvernements acceptent mal de transférer leurs pouvoirs à des institutions communes. Les décisions des organisations régionales sont souvent appliquées avec retard, voire ignorées. Le retrait du Mali, du Burkina Faso et du Niger de la CEDEAO, devenu effectif en 2025, montre qu'une crise politique peut briser en quelques mois un acquis de cinquante ans.</p>
+<p><b>B. Des faiblesses matérielles et institutionnelles</b></p>
+<p>Le commerce entre pays africains ne représente qu'environ 15 % de leurs échanges, car les économies produisent souvent les mêmes matières premières et les infrastructures qui les relient sont insuffisantes. Il est parfois plus simple d'exporter vers l'Europe que vers le pays voisin.</p>
+<p>De plus, les organisations régionales se chevauchent : un même pays peut appartenir à plusieurs communautés aux règles différentes. Ce désordre institutionnel, ajouté au manque de financements propres, ralentit la mise en œuvre des décisions.</p>
+</div>
+
+<h4>Étape 7. Rédiger la conclusion (15 min)</h4>
+<div class="copie">
+<p>En définitive, l'intégration africaine répond à des besoins économiques, politiques et sécuritaires que nul État ne peut satisfaire seul. Mais l'attachement des gouvernements à leur souveraineté, la faiblesse des échanges et la multiplication des institutions freinent sa réalisation.</p>
+<p>L'intégration n'est donc pas une utopie, mais une nécessité dont la réalisation sera progressive : elle avancera par étapes, en commençant par le commerce et les infrastructures, plutôt que par un État fédéral décrété d'en haut.</p>
+<p>Reste à savoir si les peuples, plus que les États, ne seront pas finalement les véritables artisans de cette unité.</p>
+</div>
+
+<h4>Étape 8. Se relire (15 min)</h4>
+<ul>
+<li>Les deux termes du sujet (utopie et nécessité) sont traités, et la conclusion tranche.</li>
+<li>Chaque sous-partie contient au moins un exemple daté.</li>
+<li>Transition présente entre I et II.</li>
+<li>Style impersonnel, orthographe vérifiée.</li>
+</ul>
+<p class="warn">Vérifie l'actualité de la CEDEAO et de l'AES avant l'épreuve : la situation évolue vite.</p>
+
+<h3 id="x-r1">Résumé 1 : le Sahel face au climat</h3>
+<p class="src-note">Thème 3. Texte d'entraînement écrit pour cet exemple (365 mots).</p>
+<div class="sujet"><div class="sq">Consigne : résumez ce texte au quart de sa longueur. Une marge de 10 % en plus ou en moins est tolérée. Indiquez le nombre de mots à la fin.</div></div>
+<h4>Le texte</h4>
+<div class="copie texte"><p><small>§ 1</small><br>Le Sahel est souvent présenté comme l'une des régions du monde les plus exposées au dérèglement climatique. Les températures y augmentent plus vite que la moyenne mondiale, les pluies deviennent irrégulières et les saisons sèches s'allongent. Au Sénégal, le paysan qui sème après les premières pluies ne sait plus si elles annoncent vraiment l'hivernage ou si elles seront suivies de plusieurs semaines sans eau. Cette incertitude, plus encore que la baisse des précipitations, ruine les récoltes et décourage les jeunes de rester à la terre.</p><p><small>§ 2</small><br>Les conséquences dépassent pourtant largement le monde agricole. Sur le littoral, l'avancée de la mer grignote les plages de Saint-Louis, de Rufisque ou de Saly, détruit des habitations et menace le tourisme. Dans les villes, les inondations de la saison des pluies révèlent l'insuffisance des réseaux d'assainissement. Partout, la raréfaction de l'eau et des pâturages aggrave les tensions entre agriculteurs et éleveurs. Le climat devient ainsi un facteur d'exode rural, de pauvreté et parfois de conflit.</p><p><small>§ 3</small><br>Or l'Afrique n'est responsable que d'une faible part des émissions mondiales de gaz à effet de serre. Il serait injuste qu'elle paie seule le prix d'une pollution produite ailleurs. C'est pourquoi les pays africains réclament, dans les négociations internationales, que les pays industrialisés respectent leurs promesses de financement et aident le continent à s'adapter.</p><p><small>§ 4</small><br>Attendre cette aide ne suffit cependant pas. Le Sahel dispose de solutions qui ont fait leurs preuves : la régénération naturelle des arbres dans les champs, les cordons pierreux qui retiennent l'eau de pluie, les variétés de mil et d'arachide à cycle court, ou encore la Grande Muraille verte, qui veut restaurer les terres dégradées d'un bout à l'autre du continent. L'énergie solaire, abondante, peut aussi alimenter le pompage de l'eau et l'irrigation.</p><p><small>§ 5</small><br>Le dérèglement climatique n'est donc pas une fatalité. Il oblige les États sahéliens à repenser leur développement : protéger les côtes, aménager les villes, moderniser l'agriculture et associer les populations aux décisions. S'il s'y prépare sérieusement, le Sahel peut transformer cette menace en occasion de bâtir une économie plus sobre et plus résistante.</p></div>
+<h4>Étape 1. Calculer l'objectif (2 min)</h4>
+<p>Le texte compte 365 mots. Le quart : 365 ÷ 4 = 91 mots environ. La marge de 10 % : 9 mots. Le résumé doit donc faire <b>entre 82 et 100 mots</b>, idéalement autour de 91.</p>
+<h4>Étape 2. Lire et comprendre (1 h)</h4>
+<p><b>Première lecture :</b> de quoi parle le texte, et que pense l'auteur ?</p>
+<ul><li><b>Thème :</b> le dérèglement climatique au Sahel.</li>
+<li><b>Thèse :</b> la menace est grave et injuste, mais elle n'est pas une fatalité ; bien préparé, le Sahel peut en faire une occasion.</li>
+<li><b>Ton :</b> sérieux, engagé, optimiste à la fin. Le résumé doit garder ce ton.</li></ul>
+<p><b>Seconde lecture :</b> on repère dans chaque paragraphe les mots qui portent l'idée et les mots de liaison.</p>
+<ul><li>§ 1 : « les plus exposées », « pluies irrégulières », « incertitude », « ruine les récoltes », « décourage les jeunes ».</li>
+<li>§ 2 : « dépassent pourtant » (élargissement), « avancée de la mer », « inondations », « tensions », « exode », « conflit ».</li>
+<li>§ 3 : « Or » (rupture), « faible part des émissions », « injuste », « promesses de financement ».</li>
+<li>§ 4 : « cependant » (nuance), « solutions qui ont fait leurs preuves », « Grande Muraille verte », « énergie solaire ».</li>
+<li>§ 5 : « donc » (conclusion), « pas une fatalité », « transformer cette menace en occasion ».</li></ul>
+<h4>Étape 3. Retrouver le plan de l'auteur (45 min)</h4>
+<div class="skel">
+<div class="lv2">§ 1. Constat : le Sahel est très exposé ; l'irrégularité des pluies ruine l'agriculture.</div>
+<div class="lv2">§ 2. Les conséquences touchent aussi les côtes, les villes et la paix sociale.</div>
+<div class="lv2">§ 3. L'Afrique, peu responsable, réclame l'aide promise par les pays industrialisés.</div>
+<div class="lv2">§ 4. Mais elle a déjà ses propres solutions.</div>
+<div class="lv2">§ 5. Conclusion : bien préparé, le Sahel peut faire de la menace une chance.</div>
+</div>
+<p>Le plan est <b>analytique</b> : constat, conséquences, puis solutions. Le résumé suivra exactement cet ordre.</p>
+<h4>Étape 4. Condenser chaque paragraphe (1 h 15)</h4>
+<ul>
+<li><b>On supprime</b> les détails et les exemples secondaires : Saint-Louis, Rufisque et Saly deviennent « les côtes » ; mil, arachide et cordons pierreux deviennent « techniques agricoles éprouvées ».</li>
+<li><b>On garde</b> les idées directrices et les liens logiques : « mais », « or », « cependant », « donc ».</li>
+<li><b>On reformule</b> avec ses propres mots : « ruine les récoltes et décourage les jeunes de rester à la terre » devient « poussent les jeunes à quitter la terre ».</li>
+</ul>
+<h4>Étape 5. Premier jet, puis correction (1 h)</h4>
+<p><b>Premier jet (105 mots) :</b> trop long, car il dépasse 100 mots.</p>
+<div class="copie brouillon"><p>Le Sahel compte parmi les régions les plus menacées par le dérèglement climatique : la chaleur augmente et des pluies imprévisibles ruinent les récoltes, poussant les jeunes à quitter la terre. Mais la crise frappe aussi les côtes rongées par la mer, les villes inondées et les relations entre agriculteurs et éleveurs, nourrissant pauvreté, exode et conflits. Peu responsable de la pollution mondiale, l'Afrique exige l'aide promise par les pays riches. Elle ne doit pourtant pas l'attendre passivement : techniques agricoles éprouvées, reboisement et énergie solaire permettent de s'adapter. Bien préparé, le Sahel peut faire de cette menace une chance de développement durable.</p></div>
+<p><b>Ce qu'on corrige :</b> « la chaleur augmente et des pluies imprévisibles » devient « chaleur croissante et pluies imprévisibles » ; les phrases 3 et 4 sont fusionnées avec « sans l'attendre passivement » ; « une chance de développement durable » devient « une chance ».</p>
+<p><b>Résumé final :</b></p>
+<div class="copie"><p>Le Sahel compte parmi les régions les plus menacées par le dérèglement climatique : chaleur croissante et pluies imprévisibles ruinent les récoltes et poussent les jeunes à quitter la terre. La crise frappe aussi les côtes rongées par la mer, les villes inondées et les relations entre agriculteurs et éleveurs, nourrissant pauvreté, exode et conflits. Peu responsable de la pollution mondiale, l'Afrique exige l'aide promise par les pays riches, sans l'attendre passivement : techniques agricoles éprouvées, reboisement et énergie solaire permettent de s'adapter. Bien préparé, le Sahel peut faire de cette menace une chance.</p><p><b>Total : 96 mots</b></p></div>
+<p>96 mots : c'est bien entre 82 et 100. L'ordre des idées est respecté, aucun avis personnel n'est ajouté, et on n'écrit jamais « l'auteur dit que ».</p>
+
+<h3 id="x-r2">Résumé 2 : le numérique dans l'administration</h3>
+<p class="src-note">Thème 22, avec un lien direct avec ta filière Impôts et Domaines. Texte d'entraînement écrit pour cet exemple (329 mots).</p>
+<div class="sujet"><div class="sq">Consigne : résumez ce texte en 80 mots. Une marge de 10 % est tolérée. Indiquez le nombre de mots à la fin.</div></div>
+<h4>Le texte</h4>
+<div class="copie texte"><p><small>§ 1</small><br>Il y a encore quelques années, obtenir un extrait de naissance, déclarer une entreprise ou payer ses impôts exigeait de longues files d'attente, plusieurs déplacements et parfois l'intervention d'un intermédiaire. Aujourd'hui, de plus en plus de démarches peuvent être accomplies en ligne, depuis un ordinateur ou un simple téléphone. Le paiement par téléphone mobile s'est répandu jusque dans les villages, et l'usager attend désormais de l'administration la même rapidité que celle des services privés.</p><p><small>§ 2</small><br>Pour l'État, les avantages sont considérables. La déclaration et le paiement des impôts en ligne réduisent les erreurs de saisie, limitent les contacts directs propices à la corruption et facilitent le contrôle. En croisant des données jusque-là dispersées, l'administration fiscale peut mieux connaître l'activité économique, repérer les contribuables qui lui échappent et élargir l'assiette de l'impôt sans en augmenter les taux.</p><p><small>§ 3</small><br>Cette modernisation comporte cependant un danger : celui de laisser une partie de la population au bord du chemin. La couverture internet reste inégale entre les villes et les campagnes, les équipements coûtent cher et beaucoup de citoyens ne savent pas utiliser les outils numériques. Un service public accessible uniquement en ligne exclurait donc les plus vulnérables, ce qui serait contraire au principe d'égalité des usagers devant le service public.</p><p><small>§ 4</small><br>À cela s'ajoutent de nouveaux risques. Une administration connectée devient une cible pour les pirates informatiques, et une seule attaque peut paralyser des services entiers ou exposer les données personnelles de millions de citoyens. Lorsque ces données sont hébergées à l'étranger par des entreprises privées, l'État perd en outre une part de sa souveraineté.</p><p><small>§ 5</small><br>Le numérique n'est donc qu'un outil, et non une fin en soi. Pour qu'il rapproche réellement l'administration du citoyen, il faut maintenir des guichets physiques, former les agents comme les usagers, protéger les données et investir dans des infrastructures nationales. À ces conditions seulement, la transformation numérique servira l'intérêt général.</p></div>
+<h4>Étape 1. Calculer l'objectif (2 min)</h4>
+<p>Ici, le nombre est imposé : 80 mots. La marge de 10 % donne 8 mots. Le résumé doit faire <b>entre 72 et 88 mots</b>.</p>
+<h4>Étape 2. Lire et comprendre (1 h)</h4>
+<ul><li><b>Thème :</b> la numérisation de l'administration, surtout fiscale.</li>
+<li><b>Thèse :</b> le numérique apporte beaucoup à l'État, mais il présente des dangers ; il n'est qu'un outil, utile seulement à certaines conditions.</li>
+<li><b>Ton :</b> mesuré, équilibré.</li></ul>
+<p>Mots de liaison qui structurent le texte : « Aujourd'hui » (§ 1), « Pour l'État » (§ 2), « cependant » (§ 3), « À cela s'ajoutent » (§ 4), « donc » et « À ces conditions seulement » (§ 5).</p>
+<h4>Étape 3. Retrouver le plan de l'auteur (45 min)</h4>
+<div class="skel">
+<div class="lv2">§ 1. Constat : les démarches passent en ligne et les usagers veulent de la rapidité.</div>
+<div class="lv2">§ 2. Avantages pour l'État : moins d'erreurs et de corruption, meilleur contrôle, impôt plus large.</div>
+<div class="lv2">§ 3. Premier danger : la fracture numérique, contraire à l'égalité devant le service public.</div>
+<div class="lv2">§ 4. Second danger : les cyberattaques et la perte de souveraineté sur les données.</div>
+<div class="lv2">§ 5. Conclusion : un outil utile à quatre conditions.</div>
+</div>
+<p>Le plan est <b>dialectique</b> : avantages, puis dangers, puis conditions. On garde cet équilibre dans le résumé.</p>
+<h4>Étape 4. Condenser chaque paragraphe (1 h 15)</h4>
+<ul>
+<li>§ 1 : extrait de naissance, entreprise, files d'attente, téléphone mobile deviennent « Démarches et impôts se règlent désormais en ligne ».</li>
+<li>§ 2 : on garde les quatre avantages, mais en une seule phrase.</li>
+<li>§ 3 et 4 : on regroupe les deux dangers en une phrase, reliée par « Mais ».</li>
+<li>§ 5 : on garde les quatre conditions, car ce sont les idées principales de la conclusion.</li>
+</ul>
+<h4>Étape 5. Premier jet, puis correction (1 h)</h4>
+<p><b>Premier jet (119 mots) :</b> beaucoup trop long, car il dépasse 88 mots. C'est l'erreur la plus fréquente : on garde trop de détails du premier paragraphe.</p>
+<div class="copie brouillon"><p>Démarches administratives et paiement des impôts se font de plus en plus en ligne ou par téléphone, et les usagers exigent désormais un service rapide. L'État y gagne : moins d'erreurs et de corruption, un meilleur contrôle et, grâce au croisement des données, un impôt plus large sans hausse des taux. Mais cette modernisation menace d'exclure les citoyens mal connectés ou peu formés, au mépris de l'égalité devant le service public. Elle expose aussi aux cyberattaques et, si les données sont hébergées à l'étranger, affaiblit la souveraineté. Outil et non fin, le numérique ne servira l'intérêt général qu'avec des guichets maintenus, des agents et usagers formés, des données protégées et des infrastructures nationales.</p></div>
+<p><b>Ce qu'on corrige :</b> le premier paragraphe est réduit à une phrase ; « grâce au croisement des données » devient « grâce aux données croisées » ; les deux dangers sont réunis ; « des agents et usagers formés » devient « des usagers formés ».</p>
+<p><b>Résumé final :</b></p>
+<div class="copie"><p>Démarches et impôts se règlent désormais en ligne. L'État y gagne : moins d'erreurs et de corruption, un meilleur contrôle et un impôt plus large grâce aux données croisées. Mais cette modernisation risque d'exclure les citoyens mal connectés, au mépris de l'égalité devant le service public, et expose aux cyberattaques comme à une perte de souveraineté. Simple outil, le numérique ne servira l'intérêt général qu'avec des guichets maintenus, des usagers formés, des données protégées et des infrastructures nationales.</p><p><b>Total : 83 mots</b></p></div>
+<p>83 mots : c'est bien entre 72 et 88. Le résumé est compréhensible sans avoir lu le texte, et il garde le même équilibre que lui.</p>
+
+</div>
+
+<div class="view band wrap" data-v="entrainement" hidden>
+<h2 class="vh">Entraînement</h2>
+<p class="lead2">Tes exercices de rédaction, corrigés et notés sur 20, et un quiz flash de 10 questions par thème.</p>
+<h3 style="font-size:22px;margin:10px 0">Exercices de rédaction</h3>
+<div class="grid" id="exgrid"></div>
+<h3 style="font-size:22px;margin:28px 0 10px">Quiz flash par thème</h3>
+<div class="grid" id="qgrid"></div>
+</div>
+
+<div class="view" data-v="progres" hidden>
+<section class="band copies" id="copies">
+<div class="wrap">
+<h2>Mes copies d'entraînement</h2>
+<p class="lead">La note de chaque copie corrigée s'affiche ici. Tu peux aussi la saisir toi-même. La ligne pointillée marque 10/20.</p>
+<div class="rows" id="rows"></div>
+<p class="trend" id="trend"></p>
+</div>
+</section>
+<section class="band wrap">
+<h2 style="font-size:clamp(26px,4vw,36px)">Thèmes maîtrisés : <span id="mastN">0</span>/22</h2>
+<p class="lead2" style="margin-top:8px">Vert : quiz réussi (8/10 ou plus). Jaune : quiz fait, à retravailler.</p>
+<div class="mast" id="mast"></div>
+<h2 style="font-size:clamp(24px,3.5vw,32px);margin-top:32px">Badges</h2>
+<div class="badges" id="badges"></div>
+<h2 style="font-size:clamp(24px,3.5vw,32px);margin-top:32px">Mes bilans du soir</h2>
+<div id="bilans" style="margin-top:12px"></div>
+</section>
+</div>
+
+<footer class="wrap">
+<p>Ta progression est enregistrée automatiquement. <button class="reset" id="reset" type="button">Tout remettre à zéro</button></p>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const V='https://youtu.be/qSS-QkogdCY';
+const P='https://youtube.com/playlist?list=PLiFNjihwq8_Khal3eeER0W7aClz0jApLR';
+const DAYS=[
+{id:'d14',date:'2026-12-14',name:'Lundi 14',title:'Méthode du résumé',goal:'Comprendre ce que le jury attend dans un résumé de texte, l\'épreuve au plus gros coefficient.',tasks:[
+['m1','Méthode','Regarder la vidéo de méthode et prendre des notes','Note chaque étape et chaque erreur à éviter. <a href="'+V+'">Ouvrir la vidéo</a>',15],
+['m2','Méthode','Lire la fiche méthode du résumé préparée par Claude','La relire deux fois. Souligner les 3 règles qui te surprennent.',10],
+['m3','Pratique','Faire un premier résumé d\'un texte court','Un texte d\'une page. Repérer l\'idée principale de chaque paragraphe, puis reformuler sans recopier.',20],
+['m4','Thèmes','Lire le PDF Thème 1 : Souveraineté alimentaire','Noter 5 idées clés, 3 chiffres sur le Sénégal et 2 citations.',15],
+['m5','Bilan','Remplir le bilan du soir','3 choses apprises aujourd\'hui.',5]]},
+{id:'d15',date:'2026-12-15',name:'Mardi 15',title:'Méthode de la dissertation',goal:'Savoir transformer un sujet en problématique et en plan en deux parties.',tasks:[
+['t1','Méthode','Regarder les vidéos de méthode de la dissertation dans ta playlist','<a href="'+P+'">Ouvrir la playlist</a>',15],
+['t2','Méthode','Lire la fiche méthode de la dissertation préparée par Claude','Accroche, définition des termes, problématique, annonce du plan, transitions, conclusion.',10],
+['t3','Pratique','Analyser 3 sujets sans rédiger','Pour chacun : mots-clés, problématique, plan détaillé en deux parties. Envoie-les à Claude.',20],
+['t4','Pratique','Rédiger une introduction complète','Sur l\'un des 3 sujets. Elle doit tenir en 10 à 15 lignes.',15],
+['t5','Thèmes','Lire les PDF Thème 2 et Thème 3','Environnement et développement durable, Adaptation aux changements climatiques. Même grille : 5 idées, 3 chiffres, 2 citations.',20],
+['t6','Bilan','Remplir le bilan du soir','',5]]},
+{id:'d16',date:'2026-12-16',name:'Mercredi 16',title:'Premier résumé chronométré',goal:'Faire un vrai résumé dans les conditions de l\'épreuve, puis apprendre de ses erreurs.',tasks:[
+['w1','Épreuve','Résumé de texte en temps réel','Téléphone éteint, chronomètre lancé. Envoie la photo de ta copie à Claude.',30],
+['w2','Correction','Lire la correction et lister tes erreurs','Recopier tes 3 erreurs principales sur une feuille « À ne plus faire ».',10],
+['w3','Thèmes','Lire les PDF Thème 4, 5 et 6','Intégration africaine, Genre et développement, Laïcité.',20],
+['w4','Mémoire','Réciter de mémoire les fiches des thèmes 1 à 3','Sans regarder, puis vérifier. Ce qui manque, le relire.',10],
+['w5','Bilan','Remplir le bilan du soir','',5]]},
+{id:'d17',date:'2026-12-17',name:'Jeudi 17',title:'Première dissertation chronométrée',goal:'Rédiger une dissertation complète et élargir ses connaissances au reste du programme.',tasks:[
+['h1','Épreuve','Dissertation en temps réel','Brouillon court (plan détaillé), puis rédaction. Garde 15 minutes pour relire. Envoie ta copie à Claude.',30],
+['h2','Correction','Lire la correction et compléter la feuille « À ne plus faire »','',10],
+['h3','Thèmes','Lire les mini-fiches des thèmes 7 à 14','Sport et violence, développement territorial, consommer local, citoyenneté, gouvernance publique, modernisation de l\'administration, emploi, ONG.',20],
+['h4','Mémoire','Réciter de mémoire les fiches des thèmes 4 à 6','',10],
+['h5','Bilan','Remplir le bilan du soir','',5]]},
+{id:'d18',date:'2026-12-18',name:'Vendredi 18',title:'Deuxième résumé et fin du programme',goal:'Battre ta note du premier résumé et couvrir les 22 thèmes.',tasks:[
+['f1','Épreuve','Deuxième résumé de texte en temps réel','Relis ta feuille « À ne plus faire » juste avant de commencer.',30],
+['f2','Thèmes','Lire les mini-fiches des thèmes 15 à 22','Tourisme, industrialisation, RSE, hydrocarbures et mines, formation, sécurité, migrations, numérique.',20],
+['f3','Pratique','Préparer 3 plans types réutilisables','Exemples : « Atouts et limites », « Constat puis solutions », « État des lieux puis perspectives ».',15],
+['f4','Mémoire','Quiz flash sur au moins 5 thèmes','Onglet Entraînement : vise 8/10 ou plus pour marquer le thème comme maîtrisé.',10],
+['f5','Bilan','Remplir le bilan du soir','',5]]},
+{id:'d19',date:'2026-12-19',name:'Samedi 19',title:'Veille de l\'épreuve',goal:'Consolider sans s\'épuiser. Arriver dimanche reposé et confiant.',tasks:[
+['s1','Pratique','Mini-dissertation en 2 heures','Seulement le plan détaillé, l\'introduction et la conclusion. Envoie-la à Claude.',20],
+['s2','Mémoire','Relire toutes tes fiches une dernière fois','Avec un surligneur : les chiffres et citations à placer.',10],
+['s3','Mémoire','Relire ta feuille « À ne plus faire »','',5],
+['s4','Logistique','Préparer ton sac','Convocation, pièce d\'identité, plusieurs stylos, montre, eau, en-cas.',5],
+['s5','Repos','Dormir tôt','Pas de révision après 21 h.',10]]},
+{id:'d20',date:'2026-12-20',name:'Dimanche 20',title:'Jour J',goal:'Appliquer la méthode, gérer le temps, rester calme.',tasks:[
+['j1','Logistique','Petit-déjeuner et arriver en avance','',5],
+['j2','Épreuve','Lire le sujet deux fois et souligner les mots-clés','',5],
+['j3','Épreuve','Plan détaillé au brouillon avant de rédiger','',5],
+['j4','Épreuve','Relire ta copie pendant les 15 dernières minutes','Orthographe, accords, phrases trop longues.',5],
+['j5','Repos','Te féliciter : tu as tout donné','',10]]}
+];
+let FI=[];
+const DOC='https://claude.ai/artifact/6vmjpV8kWa1rrEmogMtJCT';
+const THEMES=['Souveraineté alimentaire','Environnement et développement durable','Adaptation aux changements climatiques','Intégration africaine','Genre et développement','Laïcité','Sport et violence','Promotion du développement territorial','Promotion du consommer local','Citoyenneté','Gouvernance publique et performance','Modernisation de l\'Administration','Politique de l\'emploi','ONG et développement','Tourisme et développement','Industrialisation et emploi des jeunes','Responsabilité sociétale des entreprises','Hydrocarbures et mines au Sénégal et dans le monde','Formation et employabilité','Enjeux sécuritaires','Questions migratoires','Enjeux du numérique'];
+const TXT1="Depuis l'indépendance, le Sénégal n'a jamais réussi à nourrir seul sa population. Chaque année, le pays importe une grande partie du riz qu'il consomme, alors même que la vallée du fleuve Sénégal et la Casamance offrent des terres fertiles. Cette dépendance n'est pas seulement une question de chiffres : elle expose les ménages aux caprices des marchés mondiaux. Lorsque les prix flambent à l'autre bout du monde, c'est le panier de la ménagère dakaroise qui se vide.\n\nOn aurait tort, pourtant, d'accuser le seul climat. Certes, la sécheresse et l'irrégularité des pluies fragilisent les récoltes. Mais le véritable obstacle est ailleurs : les petits producteurs manquent de crédit, de semences de qualité et de routes pour écouler leurs produits. Beaucoup de jeunes quittent les campagnes, persuadés que la terre ne nourrit plus son homme. Les habitudes alimentaires, enfin, ont tourné le dos aux céréales locales comme le mil ou le fonio, jugées moins modernes que le riz importé.\n\nLa souveraineté alimentaire suppose donc un changement de cap. Il ne s'agit pas de fermer les frontières, mais de donner aux paysans les moyens de produire et de vendre. L'État doit investir dans l'irrigation, la transformation et le stockage, afin que les récoltes ne pourrissent plus faute d'acheteurs. Les consommateurs, eux aussi, ont un rôle : acheter local, c'est soutenir l'emploi rural et réduire la facture des importations.\n\nNourrir le Sénégal par le Sénégal n'est pas un rêve nationaliste. C'est la condition d'une indépendance réelle, car un peuple qui dépend des autres pour manger ne décide jamais pleinement de son destin.";
+const SUJ3="1. « La souveraineté alimentaire est-elle un objectif réaliste pour le Sénégal ? »\n2. « Le développement durable est-il compatible avec la croissance économique en Afrique ? »\n3. « L'intégration africaine : utopie ou nécessité ? »";
+const EXO={
+m3:{kind:'resume',title:'Premier résumé',min:45,fixed:{titre:'Souveraineté alimentaire',texte:TXT1,mots:70,consigne:'Résume ce texte en 70 mots, avec une marge de 10 % (de 63 à 77 mots). Écris à la place de l\'auteur, dans l\'ordre du texte, sans recopier ni ajouter d\'idée.'}},
+t3:{kind:'analyse',title:'Analyse de 3 sujets',min:60,fixed:{sujet:SUJ3,consigne:'Pour chacun des 3 sujets : les mots-clés et leur définition, la problématique (une question), puis un plan détaillé en deux parties avec deux sous-parties chacune. Ne rédige pas.'}},
+t4:{kind:'intro',title:'Introduction de dissertation',min:40,fixed:{sujet:SUJ3,consigne:'Choisis un des 3 sujets (indique lequel) et rédige son introduction complète en 10 à 15 lignes : accroche, définition des termes, problématique, annonce du plan.'}},
+w1:{kind:'resume',title:'Résumé chronométré n°1',min:240,gen:1,copy:'c1'},
+h1:{kind:'dissertation',title:'Dissertation chronométrée n°1',min:240,gen:1,copy:'c2'},
+f1:{kind:'resume',title:'Résumé chronométré n°2',min:240,gen:1,copy:'c3'},
+s1:{kind:'mini',title:'Mini-dissertation',min:120,gen:1,copy:'c4'}};
+const LINK={m2:[['Ouvrir la méthode','#m-resume']],t2:[['Ouvrir la méthode','#m-dissert']],w2:[['Revoir la méthode','#m-resume']],h2:[['Revoir la méthode','#m-dissert']],m4:[['Fiche 1','#fiche-1']],t5:[['Fiche 2','#fiche-2'],['Fiche 3','#fiche-3']],w3:[['Fiche 4','#fiche-4'],['Fiche 5','#fiche-5'],['Fiche 6','#fiche-6']],w4:[['Fiches 1 à 3','#fiches']],h3:[['Fiches 7 à 14','#fiches']],h4:[['Fiches 4 à 6','#fiches']],f2:[['Fiches 15 à 22','#fiches']],f3:[['Méthode dissertation','#m-dissert']],f4:[['Quiz flash','#entrainement']],s2:[['Toutes les fiches','#fiches']]};
+function acts(id){const e=EXO[id],x=(st.ex||{})[id]||{};let h='';
+if(e)h+=`<button type="button" class="btn" data-exo="${id}">${x.corr?'Voir ma correction':'Faire l\'exercice'}</button>`+(x.corr?`<span class="badge-n">${esc(x.corr.note)}/20</span>`:'');
+if(LINK[id])h+=LINK[id].map(l=>`<a class="btn alt" href="${l[1]}">${l[0]}</a>`).join('');
+return h?`<div class="acts">${h}</div>`:''}
+const COPIES=[['c1','Résumé n°1','mercredi 16'],['c2','Dissertation n°1','jeudi 17'],['c3','Résumé n°2','vendredi 18'],['c4','Mini-dissertation','samedi 19']];
+const LV=[[0,'Débutant motivé'],[40,'Apprenti méthodique'],[110,'Rédacteur en progrès'],[200,'Candidat solide'],[290,'Prêt pour l\'admissibilité']];
+const KEY='ena-checklist-v1';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let st={done:{},notes:{},scores:{},ex:{},quiz:{}};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)st=Object.assign(st,s)}catch(e){}
+const ALL=DAYS.flatMap(d=>d.tasks);
+const MAX=ALL.reduce((a,t)=>a+t[4],0)+22*5;
+const mastered=()=>Object.keys(st.quiz||{}).filter(k=>(st.quiz[k].best||0)>=8);
+const pad=n=>String(n).padStart(2,'0');
+const now=new Date();
+const today=now.getFullYear()+'-'+pad(now.getMonth()+1)+'-'+pad(now.getDate());
+const dayDone=d=>d.tasks.every(t=>st.done[t[0]]);
+const pts=()=>ALL.reduce((a,t)=>a+(st.done[t[0]]?t[4]:0),0)+mastered().length*5;
+
+function renderDays(){
+$('#days').innerHTML=DAYS.map(d=>`<section class="day${d.date===today?' is-today':''}" id="${d.id}">
+<div><span class="tag">${d.date===today?'Aujourd\'hui · ':''}${d.name}</span><h2>${d.title}</h2><p class="goal">${d.goal}</p>
+<div class="ring"><svg viewBox="0 0 64 64"><circle class="bg" cx="32" cy="32" r="26"/><circle class="fg" cx="32" cy="32" r="26" stroke-dasharray="163.4" stroke-dashoffset="163.4" data-ring="${d.id}"/></svg><div><b data-c="${d.id}">0/${d.tasks.length}</b><span>tâches faites</span></div></div></div>
+<div><ul class="tasks">${d.tasks.map(t=>`<li data-id="${t[0]}"><input type="checkbox" id="cb-${t[0]}" aria-label="${esc(t[2])}"><div><div class="t"><span class="cat">${t[1]}</span>${t[2]}</div>${t[3]?`<div class="d">${t[3]}</div>`:''}${acts(t[0])}</div><span class="pts">+${t[4]} pts</span></li>${EXO[t[0]]?`<li class="exo" id="exo-${t[0]}" hidden></li>`:''}`).join('')}</ul>
+<div class="bilan"><label for="n-${d.id}">Bilan du soir : ce que j'ai appris, ce qui reste difficile</label><textarea id="n-${d.id}" data-note="${d.id}" placeholder="Ex. : je sais maintenant formuler une problématique, mais je dépasse encore le temps."></textarea></div></div></section>`).join('');
+$('#rows').innerHTML=COPIES.map(c=>`<div class="row"><div class="n">${c[1]}<small>${c[2]}</small></div><input id="s-${c[0]}" data-score="${c[0]}" type="number" min="0" max="20" step="0.5" inputmode="decimal" placeholder="/20" aria-label="Note ${c[1]} sur 20"><div class="track"><i data-bar="${c[0]}" style="width:0%"></i><span class="mark"></span></div></div>`).join('');
+}
+function update(){
+for(const id in EXO){const a=document.querySelector(`li[data-id="${id}"] .acts`);if(a)a.outerHTML=acts(id)}
+for(const t of ALL){const li=document.querySelector(`li[data-id="${t[0]}"]`);const on=!!st.done[t[0]];li.classList.toggle('done',on);li.querySelector('input').checked=on}
+for(const d of DAYS){const n=d.tasks.filter(t=>st.done[t[0]]).length;document.querySelector(`[data-c="${d.id}"]`).textContent=n+'/'+d.tasks.length;document.querySelector(`[data-ring="${d.id}"]`).setAttribute('stroke-dashoffset',163.4*(1-n/d.tasks.length));const ta=document.querySelector(`[data-note="${d.id}"]`);if(document.activeElement!==ta)ta.value=st.notes[d.id]||''}
+const p=pts();
+$('#pct').textContent=Math.round(p/MAX*100)+'%';
+$('#streak').textContent=DAYS.filter(dayDone).length;
+const jd=Math.round((new Date(2026,11,20)-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5);
+$('#jx').textContent=jd>0?'J-'+jd:jd===0?'Jour J':'Fini';
+let li=0;LV.forEach((l,i)=>{if(p>=l[0])li=i});
+const nx=LV[li+1];
+$('#lvlName').textContent='Niveau '+(li+1)+' · '+LV[li][1];
+$('#lvlNext').textContent=nx?`${p} points, encore ${nx[0]-p} pour devenir « ${nx[1]} »`:`${p} points : niveau maximum atteint`;
+$('#xpBar').style.width=(nx?(p-LV[li][0])/(nx[0]-LV[li][0])*100:100)+'%';
+$('#lvlSteps').innerHTML=LV.map((l,i)=>`<span class="${i<=li?'on':''}">${i+1}</span>`).join('');
+$('#nav').innerHTML=DAYS.map(d=>{const n=d.tasks.filter(t=>st.done[t[0]]).length;return `<button type="button" data-go="${d.id}" class="${d.date===today?'today ':''}${dayDone(d)?'full':''}">${d.name}<small>${n}/${d.tasks.length}${d.date===today?' · aujourd\'hui':''}</small></button>`}).join('');
+const vals=[];
+for(const c of COPIES){const v=st.scores[c[0]];const inp=document.querySelector(`[data-score="${c[0]}"]`);if(document.activeElement!==inp)inp.value=v??'';const b=document.querySelector(`[data-bar="${c[0]}"]`);const x=typeof v==='number'?v:0;b.style.width=(x/20*100)+'%';b.className=x<8?'low':x<10?'mid':'';if(typeof v==='number')vals.push(v)}
+let tr='Note ta première copie pour voir ta progression.';
+if(vals.length===1)tr=`Première note : ${vals[0]}/20. La suivante doit la dépasser.`;
+if(vals.length>1){const df=vals[vals.length-1]-vals[0];tr=df>0?`+${df} points depuis ta première copie. Continue, ça monte.`:df===0?'Même note qu\'au départ : relis ta feuille « À ne plus faire » avant la prochaine copie.':`${df} points depuis ta première copie : demande à Claude de revoir avec toi les erreurs qui reviennent.`}
+$('#trend').textContent=tr;
+const dn=d=>d.tasks.filter(t=>st.done[t[0]]).length;
+const best=vals.length?Math.max(...vals):0;
+const B=[['Premier pas','Coche ta première tâche',Math.min(1,ALL.filter(t=>st.done[t[0]]).length),1],
+['Méthode acquise','Termine lundi et mardi',(dayDone(DAYS[0])?1:0)+(dayDone(DAYS[1])?1:0),2],
+['Dans les conditions','Fais 2 copies chronométrées',(st.done.w1?1:0)+(st.done.h1?1:0),2],
+['22 thèmes couverts','Lis toutes les mini-fiches',(st.done.h3?1:0)+(st.done.f2?1:0),2],
+['La barre des 10','Obtiens 10/20 à une copie',Math.min(10,best),10],
+['En progrès','Dépasse ta première note',vals.length>1&&vals[vals.length-1]>vals[0]?1:0,1],
+['Prêt pour dimanche','Termine le samedi',dn(DAYS[5]),DAYS[5].tasks.length],
+['5 thèmes maîtrisés','8/10 au quiz de 5 thèmes',Math.min(5,mastered().length),5],
+['Les 22 thèmes','8/10 au quiz des 22 thèmes',mastered().length,22]];
+renderExtra();
+const got=B.filter(b=>b[2]>=b[3]);
+$('#badges').innerHTML=`<p class="bcount">${got.length} badge${got.length>1?'s':''} sur ${B.length}</p>`+B.map(b=>{const ok=b[2]>=b[3];return `<div class="badge${ok?' got':''}"><b>${ok?'✓ ':''}${b[0]}</b><span>${b[1]}</span><div class="bbar"><i style="width:${Math.round(Math.min(1,b[2]/b[3])*100)}%"></i></div><small>${ok?'Obtenu':b[2]+' / '+b[3]}</small></div>`}).join('');
+let seen=null;try{seen=JSON.parse(localStorage.getItem(KEY+'-badges')||'null')}catch(e){}
+const names=got.map(b=>b[0]);
+if(seen){const nw=names.filter(n=>!seen.includes(n));if(nw.length)toast('Nouveau badge : '+nw.join(', ')+' !')}
+try{localStorage.setItem(KEY+'-badges',JSON.stringify(names))}catch(e){}
+}
+
+const OPEN=new Set();
+const words=s=>(s.replace(/c['’]est-à-dire/gi,"c' est à dire").replace(/-t-/g,' ').match(/[^\s'’:,.;!?«»()–—]+/g)||[]).filter(w=>/[\p{L}\d]/u.test(w)).length;
+let sample=null;
+const kindName={resume:'résumé de texte',analyse:'analyse de sujets de dissertation',intro:'introduction de dissertation',dissertation:'dissertation de culture générale',mini:'mini-dissertation (plan détaillé, introduction et conclusion)'};
+function subj(id){const e=EXO[id],x=st.ex[id]||{};return e.fixed||x.subj||null}
+function openExo(id){const el=document.getElementById('exo-'+id);if(OPEN.has(id)){OPEN.delete(id);el.hidden=true;return}OPEN.add(id);el.hidden=false;drawExo(id);el.scrollIntoView({block:'nearest'})}
+function wc(id){const e=EXO[id],x=st.ex[id]||{},s=subj(id),el=document.querySelector(`#exo-${id} .wc`);if(!el)return;const n=words(x.ans||'');el.textContent=n+' mots';el.className='wc';if(e.kind==='resume'&&s&&s.mots){el.textContent+=` (objectif ${s.mots}, de ${Math.round(s.mots*.9)} à ${Math.round(s.mots*1.1)})`;el.classList.add(n>=Math.round(s.mots*.9)&&n<=Math.round(s.mots*1.1)?'ok':'ko')}}
+function tick(){for(const id of OPEN){const x=st.ex[id]||{},el=document.querySelector(`#exo-${id} .timer`);if(!el||!x.start)continue;const left=Math.round((x.start+EXO[id].min*60000-Date.now())/60000);el.textContent=left>0?`${Math.floor(left/60)} h ${String(left%60).padStart(2,'0')} restantes`:'Temps écoulé : termine et rends ta copie'}}
+setInterval(tick,20000);
+function drawExo(id){const el=document.getElementById('exo-'+id);if(!el||el.hidden)return;const e=EXO[id],x=st.ex[id]||{},s=subj(id);
+let h=`<h4>${e.title}</h4>`;
+if(!s){h+=`<p>Claude va te préparer un ${e.kind==='resume'?'texte à résumer':'sujet de dissertation'} sur l'un des 22 thèmes du programme.</p><div class="acts"><button type="button" class="btn" data-act="gen" data-id="${id}">Générer mon sujet</button></div><p class="err" data-err="${id}"></p>`;el.innerHTML=h;return}
+h+=`<div class="cons">${esc(s.consigne)}</div>`;
+if(s.sujet)h+=`<div class="src"><b>${esc(s.sujet)}</b></div>`;
+if(s.texte)h+=`<p><b>${esc(s.titre||'Texte')}</b></p><div class="src">${esc(s.texte)}</div>`;
+h+=`<div class="meta"><span>Temps conseillé : ${e.min>=60?Math.floor(e.min/60)+' h'+(e.min%60?' '+e.min%60:''):e.min+' min'}</span>${x.start?'<span class="timer"></span>':`<button type="button" class="btn alt" data-act="start" data-id="${id}">Lancer le chrono</button>`}</div>`;
+h+=`<label for="ans-${id}" style="display:block;font-weight:600;margin-top:12px">Ta réponse</label><textarea id="ans-${id}" data-ans="${id}" placeholder="Écris ta copie ici…"></textarea><div class="meta"><span class="wc"></span></div>`;
+h+=`<div class="meta"><label for="img-${id}">Ou joins une photo de ta copie manuscrite :</label><input type="file" id="img-${id}" accept="image/*" multiple></div>`;
+h+=`<div class="acts"><button type="button" class="btn" data-act="corr" data-id="${id}">${x.corr?'Corriger à nouveau':'Envoyer pour correction'}</button></div><p class="err" data-err="${id}"></p>`;
+if(x.corr){const c=x.corr,li=a=>(a||[]).map(t=>`<li>${esc(t)}</li>`).join('');h+=`<div class="corr"><div class="note${c.note<10?' low':''}">${esc(c.note)}/20</div><p>${esc(c.appreciation||'')}</p>${c.points_forts&&c.points_forts.length?`<h5>Points forts</h5><ul>${li(c.points_forts)}</ul>`:''}${c.erreurs&&c.erreurs.length?`<h5>Erreurs à corriger</h5><ul>${li(c.erreurs)}</ul>`:''}${c.conseils&&c.conseils.length?`<h5>Pour la prochaine copie</h5><ul>${li(c.conseils)}</ul>`:''}${c.modele?`<h5>${e.kind==='resume'?'Résumé modèle':'Modèle'}</h5><div class="model">${esc(c.modele)}</div>`:''}</div>`}
+el.innerHTML=h;el.querySelector('textarea').value=x.ans||'';wc(id);tick()}
+const err=(id,m)=>{const p=document.querySelector(`[data-err="${id}"]`);if(p)p.textContent=m};
+
+const OFF_TEXTS=[{theme:'Adaptation aux changements climatiques',titre:'Le Sahel face au dérèglement climatique',texte:"Le Sahel est souvent présenté comme l'une des régions du monde les plus exposées au dérèglement climatique. Les températures y augmentent plus vite que la moyenne mondiale, les pluies deviennent irrégulières et les saisons sèches s'allongent. Au Sénégal, le paysan qui sème après les premières pluies ne sait plus si elles annoncent vraiment l'hivernage ou si elles seront suivies de plusieurs semaines sans eau. Cette incertitude, plus encore que la baisse des précipitations, ruine les récoltes et décourage les jeunes de rester à la terre.\n\nLes conséquences dépassent pourtant largement le monde agricole. Sur le littoral, l'avancée de la mer grignote les plages de Saint-Louis, de Rufisque ou de Saly, détruit des habitations et menace le tourisme. Dans les villes, les inondations de la saison des pluies révèlent l'insuffisance des réseaux d'assainissement. Partout, la raréfaction de l'eau et des pâturages aggrave les tensions entre agriculteurs et éleveurs. Le climat devient ainsi un facteur d'exode rural, de pauvreté et parfois de conflit.\n\nOr l'Afrique n'est responsable que d'une faible part des émissions mondiales de gaz à effet de serre. Il serait injuste qu'elle paie seule le prix d'une pollution produite ailleurs. C'est pourquoi les pays africains réclament, dans les négociations internationales, que les pays industrialisés respectent leurs promesses de financement et aident le continent à s'adapter.\n\nAttendre cette aide ne suffit cependant pas. Le Sahel dispose de solutions qui ont fait leurs preuves : la régénération naturelle des arbres dans les champs, les cordons pierreux qui retiennent l'eau de pluie, les variétés de mil et d'arachide à cycle court, ou encore la Grande Muraille verte, qui veut restaurer les terres dégradées d'un bout à l'autre du continent. L'énergie solaire, abondante, peut aussi alimenter le pompage de l'eau et l'irrigation.\n\nLe dérèglement climatique n'est donc pas une fatalité. Il oblige les États sahéliens à repenser leur développement : protéger les côtes, aménager les villes, moderniser l'agriculture et associer les populations aux décisions. S'il s'y prépare sérieusement, le Sahel peut transformer cette menace en occasion de bâtir une économie plus sobre et plus résistante."},{theme:'Modernisation de l\'Administration',titre:'Le numérique au service de l\'État',texte:"Il y a encore quelques années, obtenir un extrait de naissance, déclarer une entreprise ou payer ses impôts exigeait de longues files d'attente, plusieurs déplacements et parfois l'intervention d'un intermédiaire. Aujourd'hui, de plus en plus de démarches peuvent être accomplies en ligne, depuis un ordinateur ou un simple téléphone. Le paiement par téléphone mobile s'est répandu jusque dans les villages, et l'usager attend désormais de l'administration la même rapidité que celle des services privés.\n\nPour l'État, les avantages sont considérables. La déclaration et le paiement des impôts en ligne réduisent les erreurs de saisie, limitent les contacts directs propices à la corruption et facilitent le contrôle. En croisant des données jusque-là dispersées, l'administration fiscale peut mieux connaître l'activité économique, repérer les contribuables qui lui échappent et élargir l'assiette de l'impôt sans en augmenter les taux.\n\nCette modernisation comporte cependant un danger : celui de laisser une partie de la population au bord du chemin. La couverture internet reste inégale entre les villes et les campagnes, les équipements coûtent cher et beaucoup de citoyens ne savent pas utiliser les outils numériques. Un service public accessible uniquement en ligne exclurait donc les plus vulnérables, ce qui serait contraire au principe d'égalité des usagers devant le service public.\n\nÀ cela s'ajoutent de nouveaux risques. Une administration connectée devient une cible pour les pirates informatiques, et une seule attaque peut paralyser des services entiers ou exposer les données personnelles de millions de citoyens. Lorsque ces données sont hébergées à l'étranger par des entreprises privées, l'État perd en outre une part de sa souveraineté.\n\nLe numérique n'est donc qu'un outil, et non une fin en soi. Pour qu'il rapproche réellement l'administration du citoyen, il faut maintenir des guichets physiques, former les agents comme les usagers, protéger les données et investir dans des infrastructures nationales. À ces conditions seulement, la transformation numérique servira l'intérêt général."}];
+function consigneFor(kind){return kind==='mini'?'Rédige seulement : le plan détaillé (deux parties, deux sous-parties chacune, avec idées et exemples), l\'introduction complète et la conclusion.':kind==='analyse'?'Pour ce sujet : mots-clés et définitions, problématique, plan détaillé en deux parties.':kind==='intro'?'Rédige seulement l\'introduction complète en 5 phases.':'Rédige une dissertation complète : introduction en 5 phases, développement en deux parties et deux sous-parties titrées, transitions, conclusion.'}
+function offlineSubject(id){const e=EXO[id];let v;
+if(e.kind==='resume'){const t=OFF_TEXTS[Math.floor(Math.random()*OFF_TEXTS.length)];const n=words(t.texte);const m=Math.round(n/4);v={theme:t.theme,titre:t.titre,texte:t.texte,mots:m,consigne:`Résume ce texte (${n} mots) au quart, soit environ ${m} mots, avec une marge de 10 % (de ${Math.round(m*.9)} à ${Math.round(m*1.1)} mots). Indique le nombre de mots à la fin. (Ce texte est corrigé dans l'onglet Exemples pratiques : ne le regarde qu'après.)`}}
+else{const pool=(FI||[]).flatMap(f=>(f.q||[]).map(q=>({theme:f.t,sujet:q.s})));const q=pool[Math.floor(Math.random()*pool.length)];if(!q){err(id,'Les fiches ne sont pas encore chargées. Réessaie.');return}v={theme:q.theme,sujet:q.sujet,consigne:consigneFor(e.kind)}}
+st.ex[id]=Object.assign({},st.ex[id],{subj:v});save();drawExo(id)}
+const GRID={resume:[['Le nombre de mots est dans la marge demandée',4],['Toutes les idées essentielles du texte sont présentes',4],['L\'ordre des idées du texte est respecté',3],['Aucun avis personnel, jamais « l\'auteur dit que »',3],['Reformulé avec mes mots, sans recopier de phrases',3],['Orthographe, accords et liens logiques corrects',3]],
+diss:[['L\'introduction contient les 5 phases',4],['La problématique est une vraie question, claire',3],['Plan en deux parties et deux sous-parties, avec titres',4],['Chaque sous-partie a au moins un exemple précis',3],['Transition entre I et II, et conclusion qui répond',3],['Style impersonnel, orthographe correcte',3]]};
+function selfGrid(id){const e=EXO[id],g=GRID[e.kind==='resume'?'resume':'diss'],x=st.ex[id]||{};
+const el=document.getElementById('exo-'+id);let box=el.querySelector('.selfg');if(box){box.scrollIntoView({block:'center'});return}
+if(!(x.ans||'').trim()&&!document.getElementById('img-'+id)?.files?.length){err(id,'Écris ta réponse ou joins une photo avant de te corriger.');return}
+let auto=-1;if(e.kind==='resume'&&(x.ans||'').trim()&&subj(id)&&subj(id).mots){const n=words(x.ans),m=subj(id).mots;auto=(n>=Math.round(m*.9)&&n<=Math.round(m*1.1))?1:0}
+box=document.createElement('div');box.className='corr selfg';
+box.innerHTML=`<h5>Corrige-toi avec la grille</h5><p>La correction par Claude n'est pas disponible sur cette version du site. Relis ta copie à côté de la méthode et de l'onglet Exemples pratiques, puis coche honnêtement ce qui est réussi.</p>`+g.map((c,i)=>`<label><input type="checkbox" data-crit="${i}" ${i===0&&auto===1?'checked':''}> <span>${esc(c[0])} <small>(${c[1]} pts)</small>${i===0&&auto>=0?` <small>· compté automatiquement : ${words(x.ans)} mots</small>`:''}</span></label>`).join('')+`<div class="acts"><button type="button" class="btn" data-act="self" data-id="${id}">Valider ma note</button></div><p class="small">Pour une vraie correction, envoie aussi ta copie à Claude dans la conversation.</p>`;
+el.appendChild(box);box.scrollIntoView({block:'center'})}
+function selfDone(id){const e=EXO[id],g=GRID[e.kind==='resume'?'resume':'diss'],el=document.getElementById('exo-'+id);
+const ok=[...el.querySelectorAll('[data-crit]')].filter(c=>c.checked).map(c=>+c.dataset.crit);
+const note=ok.reduce((a,i)=>a+g[i][1],0);
+const miss=g.filter((c,i)=>!ok.includes(i)).map(c=>c[0]);
+const c={note,appreciation:'Auto-évaluation avec la grille de correction.',points_forts:g.filter((c,i)=>ok.includes(i)).map(c=>c[0]),erreurs:miss,conseils:miss.length?['Relis la partie de la méthode qui correspond à chaque point manqué.','Compare ta copie avec l\'onglet Exemples pratiques.','Refais l\'exercice en visant ces points en priorité.']:['Excellent : envoie ta copie à Claude pour une correction détaillée.']};
+st.ex[id]=Object.assign({},st.ex[id],{corr:c});st.done[id]=true;if(e.copy)st.scores[e.copy]=note;
+save();update();drawExo(id);toast(`Auto-évaluation : ${note}/20. Tâche cochée !`)}
+function offlineQuiz(n){const f=FI.find(x=>x.n===n);if(!f)return null;const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const allD=FI.flatMap(x=>x.d||[]),allS=FI.flatMap(x=>x.s||[]),allH=FI.flatMap(x=>x.h||[]),allC=FI.flatMap(x=>x.c||[]);
+const mk=(q,good,pool)=>{const others=shuffle([...new Set(pool.filter(v=>v&&v!==good))]).slice(0,3);if(others.length<2)return null;const ch=shuffle([good,...others]);return{q,choix:ch,r:ch.indexOf(good)}};
+const cands=[];
+for(const d of f.d||[])cands.push(mk(`Quel terme correspond à cette définition : « ${d[1]} » ?`,d[0],allD.map(x=>x[0])));
+for(const x of f.s||[])cands.push(mk(`Que signifie le sigle ${x[0]} ?`,x[1],allS.map(y=>y[1])));
+for(const h of f.h||[])cands.push(mk(`À quelle date ou période : « ${h[1]} » ?`,h[0],allH.map(y=>y[0])));
+for(const c of f.c||[])cands.push(mk(`Qui a dit : « ${c[0]} » ?`,c[1],allC.map(y=>y[1])));
+const qs=shuffle(cands.filter(Boolean)).slice(0,10);return qs.length>=5?qs:null}
+
+async function getSample(){if(!sample)sample=await window.claude?.use?.('sample');return sample}
+async function exoAct(a,id){const e=EXO[id];
+if(a==='start'){st.ex[id]=Object.assign({},st.ex[id],{start:Date.now()});save();drawExo(id);return}
+const b=document.querySelector(`[data-act="${a}"][data-id="${id}"]`);
+if(a==='self'){selfDone(id);return}
+const s=await getSample();
+if(!s&&a==='gen'){offlineSubject(id);return}
+if(!s&&a==='corr'){selfGrid(id);return}
+if(!s){err(id,'Cette fonction n\'est pas disponible ici.');return}
+b.disabled=true;const old=b.textContent;
+try{
+if(a==='gen'){b.textContent='Préparation du sujet…';
+const used=Object.values(st.ex).map(v=>v&&v.subj&&v.subj.theme).filter(Boolean);
+const pool=THEMES.filter(t=>!used.includes(t));const th=pool[Math.floor(Math.random()*pool.length)]||THEMES[0];
+let subjv;
+if(e.kind==='resume'){const v=await s.json(`Tu prépares un candidat débutant au concours d'entrée à l'ENA du Sénégal (cycle B, filière Impôts et Domaines), épreuve de résumé de texte de culture générale. Écris un texte argumentatif original en français, d'environ 650 mots, sur le thème « ${th} », dans le style d'un article d'analyse ou d'un essai : une thèse claire, 5 ou 6 paragraphes, des connecteurs logiques, quelques exemples et chiffres liés au Sénégal ou à l'Afrique (ne donne que des faits sûrs, sinon des formulations prudentes). Réponds uniquement en JSON : {"titre": string, "texte": string (paragraphes séparés par \\n\\n)}.`,{modelTier:'default'});
+const n=words(v.texte||'');const m=Math.max(60,Math.round(n/4/10)*10);subjv={theme:th,titre:v.titre,texte:v.texte,mots:m,consigne:`Résume ce texte (${n} mots) en ${m} mots, avec une marge de 10 % (de ${Math.round(m*.9)} à ${Math.round(m*1.1)} mots). Indique le nombre de mots à la fin.`}}
+else{const v=await s.json(`Tu prépares un candidat au concours d'entrée à l'ENA du Sénégal (cycle B, filière Impôts et Domaines). Propose un sujet de dissertation de culture générale dans le style des concours administratifs sénégalais, sur le thème « ${th} » : une citation à commenter ou une question ouverte, formulée clairement. Réponds uniquement en JSON : {"sujet": string}.`,{modelTier:'default'});
+subjv={theme:th,sujet:v.sujet,consigne:e.kind==='mini'?'Rédige seulement : le plan détaillé (deux parties, deux sous-parties chacune, avec idées et exemples), l\'introduction complète et la conclusion.':'Rédige une dissertation complète : introduction (accroche, définitions, problématique, annonce du plan), développement en deux parties avec transitions, conclusion (bilan et ouverture).'}}
+st.ex[id]=Object.assign({},st.ex[id],{subj:subjv});save();drawExo(id);return}
+if(a==='corr'){const x=st.ex[id]||{},sj=subj(id);const files=[...(document.getElementById('img-'+id)?.files||[])];
+if(!(x.ans||'').trim()&&!files.length){err(id,'Écris ta réponse ou joins une photo avant d\'envoyer.');b.disabled=false;return}
+b.textContent='Correction en cours…';err(id,'');
+let imgs=[];if(files.length){let lim=null;try{lim=s.limits?await s.limits():null}catch(q){}if(lim&&lim.images)imgs=files.slice(0,4)}
+const n=words(x.ans||'');
+const prompt=`Tu es correcteur au concours d'entrée à l'ENA du Sénégal (cycle B). Corrige la copie d'un candidat débutant, de façon exigeante mais bienveillante, comme un vrai jury, en français simple et direct (tutoiement).
+Épreuve : ${kindName[e.kind]}.
+Consigne : ${sj.consigne}
+${sj.sujet?'Sujet(s) :\n'+sj.sujet:''}
+${sj.texte?'Texte source :\n"""'+sj.texte+'"""':''}
+Copie du candidat${imgs.length?' (texte tapé ci-dessous et/ou photo(s) jointe(s) de sa copie manuscrite : lis-les)':''} :
+"""${x.ans||'(voir photo)'}"""
+${e.kind==='resume'&&(x.ans||'').trim()?`Nombre de mots compté dans le texte tapé : ${n}.`:''}
+Critères : ${e.kind==='resume'?'fidélité aux idées essentielles et à leur ordre, énonciation à la place de l\'auteur, reformulation sans recopie, absence d\'exemples et d\'ajouts, respect du nombre de mots, enchaînements logiques, langue (orthographe, syntaxe).':'compréhension du sujet, définition des termes, problématique, pertinence et équilibre du plan, qualité des arguments et des exemples, transitions, introduction et conclusion, langue.'}
+Note sur 20 (demi-points permis), sans complaisance. Cite des passages précis de la copie dans les erreurs.
+Réponds uniquement en JSON : {"note": number, "appreciation": string (2 ou 3 phrases), "points_forts": string[] (2 à 4), "erreurs": string[] (3 à 6, précises), "conseils": string[] (3 actions concrètes pour la prochaine copie), "modele": string (${e.kind==='resume'?'un résumé modèle complet respectant la consigne':e.kind==='analyse'?'pour chaque sujet, une problématique et un plan modèles':e.kind==='intro'?'une introduction modèle sur le même sujet':'un plan détaillé modèle avec problématique'})}`;
+const c=await s.json(prompt,{modelTier:'complex',...(imgs.length?{images:imgs}:{})});
+const note=Math.max(0,Math.min(20,Math.round(Number(c.note)*2)/2));c.note=isNaN(note)?0:note;
+st.ex[id]=Object.assign({},st.ex[id],{corr:c});st.done[id]=true;if(e.copy)st.scores[e.copy]=c.note;
+save();update();drawExo(id);toast(`Copie corrigée : ${c.note}/20. Tâche cochée !`);return}
+}catch(z){err(id,z&&z.code==='rate_limited'?'Trop de demandes pour le moment. Réessaie dans quelques minutes.':z&&z.code==='not_granted'?'Autorise Claude à répondre depuis cette page pour avoir ta correction.':'La demande n\'a pas abouti. Réessaie.')}
+finally{b.disabled=false;b.textContent=old}}
+
+const VIEWS=['programme','fiches','fiche','methodes','exemples','entrainement','progres'];
+function route(){const hs=decodeURIComponent(location.hash.slice(1));let v=hs||'programme',target=null;
+let m=hs.match(/^(fiche|quiz)-(\d+)$/);if(m){v='fiche';renderFiche(+m[2]);if(m[1]==='quiz')target='quizbox'}
+if(/^m-/.test(hs)){v='methodes';target=hs}
+if(/^x-/.test(hs)){v='exemples';target=hs}
+if(/^d\d\d$/.test(hs)){v='programme';target=hs}
+if(!VIEWS.includes(v))v='programme';
+for(const el of document.querySelectorAll('.view'))el.hidden=el.dataset.v!==v;
+for(const a of document.querySelectorAll('#tabs a'))a.classList.toggle('on',a.dataset.t===v||(v==='fiche'&&a.dataset.t==='fiches'));
+const t=target&&document.getElementById(target);
+if(t)setTimeout(()=>t.scrollIntoView(),30);else if(hs)document.getElementById('tabs').scrollIntoView();}
+addEventListener('hashchange',route);
+function qstate(n){const q=(st.quiz||{})[n];if(!q)return{cls:'',txt:'Quiz à faire'};return(q.best||0)>=8?{cls:'ok',txt:`Maîtrisé · meilleur score ${q.best}/10`}:{cls:'mid',txt:`Quiz : ${q.best||0}/10, à retravailler`}}
+function renderExtra(){
+if(FI.length){
+$('#tgrid').innerHTML=FI.map(f=>{const s=qstate(f.n);return `<a class="tcard ${s.cls==='ok'?'ok':''}" href="#fiche-${f.n}"><small>Thème ${f.n} / 22${f.pdf?' · ton PDF':''}</small><b>${esc(f.t)}</b><span class="st">${s.txt}</span></a>`}).join('');
+$('#qgrid').innerHTML=FI.map(f=>{const s=qstate(f.n);return `<a class="tcard ${s.cls==='ok'?'ok':''}" href="#quiz-${f.n}"><small>Thème ${f.n}</small><b>${esc(f.t)}</b><span class="st">${s.txt}</span></a>`}).join('');
+$('#mast').innerHTML=FI.map(f=>{const s=qstate(f.n);return `<a class="${s.cls}" href="#fiche-${f.n}" title="${esc(f.t)}" aria-label="Thème ${f.n} : ${esc(f.t)}, ${s.txt}">${f.n}</a>`}).join('');}
+$('#mastN').textContent=mastered().length;
+$('#exgrid').innerHTML=Object.keys(EXO).map(id=>{const e=EXO[id],x=st.ex[id]||{},d=DAYS.find(d=>d.tasks.some(t=>t[0]===id));return `<button type="button" class="tcard ${x.corr?'ok':''}" data-goexo="${id}" style="text-align:left;font:inherit;cursor:pointer;width:100%"><small>${d.name}</small><b>${e.title}</b><span class="st">${x.corr?'Corrigé : '+esc(x.corr.note)+'/20':'À faire'}</span></button>`}).join('');
+const bl=DAYS.filter(d=>(st.notes[d.id]||'').trim());
+$('#bilans').innerHTML=bl.length?bl.map(d=>`<div class="bil"><b>${d.name}</b>${esc(st.notes[d.id])}</div>`).join(''):'<p class="lead2">Tes bilans du soir apparaîtront ici.</p>';
+const fm=location.hash.match(/^#(?:fiche|quiz)-(\d+)$/);if(fm&&!document.getElementById('fiche').contains(document.activeElement))drawQuiz(+fm[1]);
+}
+function renderFiche(n){const f=FI.find(x=>x.n===n),el=$('#fiche');if(!f){el.innerHTML='<p>Chargement de la fiche…</p>';return}
+const pr=FI.find(x=>x.n===n-1),nx=FI.find(x=>x.n===n+1);
+el.innerHTML=`<p><a class="btn alt" href="#fiches">Toutes les fiches</a></p><small style="font-weight:700;color:var(--r)">THÈME ${n} / 22</small><h2 class="vh">${esc(f.t)}</h2>
+${f.pdf?`<p class="warn">Version condensée de ton PDF « Thème ${n} - ${esc(f.t)} ». Le PDF complet contient en plus un développement approfondi.</p>`:`<p class="warn">Fiche rédigée par Claude sur le modèle de tes cours. Vérifie les chiffres, dates et citations marqués « à vérifier » avant de les utiliser dans une copie.</p>`}
+<section><h3><span>1</span>Définitions et concepts clés</h3><div class="cards2">${f.d.map(x=>`<div><b>${esc(x[0])}</b>${esc(x[1])}</div>`).join('')}</div></section>
+<section><h3><span>2</span>Repères juridiques et factuels</h3><div class="cards2">${f.r.map(x=>`<div><b>${esc(x[0])}</b>${esc(x[1])}</div>`).join('')}</div></section>
+<section><h3><span>3</span>Citations à retenir</h3>${f.c.map(x=>`<blockquote>« ${esc(x[0])} »<cite>${esc(x[1])}</cite></blockquote>`).join('')}</section>
+<section><h3><span>4</span>Grands enjeux</h3><div class="cards2">${f.e.map(x=>`<div><b>${esc(x[0])}</b>${esc(x[1])}</div>`).join('')}</div></section>
+<section><h3><span>5</span>Chronologie</h3><div class="chrono">${f.h.map(x=>`<div><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join('')}</div></section>
+<section><h3><span>6</span>Sigles</h3><div class="chrono">${f.s.map(x=>`<div><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join('')}</div></section>
+<section><h3><span>7</span>Sujets probables et plans</h3>${f.q.map(q=>`<div class="sujet"><div class="sq">${esc(q.s)}</div><p class="pb"><b>Problématique :</b> ${esc(q.p)}</p><ol>${q.plan.map(p=>`<li class="${/^(I|II|III)\./.test(p)?'p1':'p2'}">${esc(p)}</li>`).join('')}</ol></div>`).join('')}</section>
+<section id="quizbox" class="quiz"><h3><span>8</span>Quiz flash</h3><div id="qz"></div></section>
+<p class="acts" style="margin-top:24px">${pr?`<a class="btn alt" href="#fiche-${pr.n}">← Thème ${pr.n}</a>`:''}${nx?`<a class="btn alt" href="#fiche-${nx.n}">Thème ${nx.n} →</a>`:''}</p>`;
+drawQuiz(n)}
+function drawQuiz(n){const box=document.getElementById('qz');if(!box)return;const q=(st.quiz||{})[n];
+if(!q||!q.qs){box.innerHTML=`<p>10 questions générées à partir de cette fiche, corrigées tout de suite. 8/10 ou plus : thème maîtrisé (+5 points).</p><div class="acts"><button type="button" class="btn" data-quiz="${n}">Lancer le quiz</button></div><p class="err" data-qerr="${n}"></p>`;return}
+const a=q.a||{};const done=Object.keys(a).length;const good=q.qs.filter((x,i)=>a[i]===x.r).length;
+box.innerHTML=`${done===q.qs.length?`<p class="qscore">${good}/10 ${good>=8?'· thème maîtrisé':''}</p><p>${good>=8?'Excellent, passe au thème suivant.':'Relis la fiche, puis relance un nouveau quiz.'} Meilleur score : ${q.best||good}/10.</p>`:`<p>${done}/10 réponses · ${good} bonnes</p>`}
+${q.qs.map((x,i)=>`<div class="qq"><p>${i+1}. ${esc(x.q)}</p>${x.choix.map((c,j)=>{const cls=a[i]===undefined?'':j===x.r?'good':j===a[i]?'bad':'';return `<button type="button" class="ch ${cls}" data-qa="${n}:${i}:${j}" ${a[i]!==undefined?'disabled':''}>${esc(c)}</button>`}).join('')}${a[i]!==undefined&&x.exp?`<div class="exp">${esc(x.exp)}</div>`:''}</div>`).join('')}
+<div class="acts"><button type="button" class="btn alt" data-quiz="${n}">Nouveau quiz</button></div><p class="err" data-qerr="${n}"></p>`}
+async function newQuiz(n,b){const f=FI.find(x=>x.n===n);const s=await getSample();const pe=document.querySelector(`[data-qerr="${n}"]`);
+if(!s){const qs=offlineQuiz(n);if(!qs){if(pe)pe.textContent='Pas assez de données dans cette fiche pour un quiz.';return}const old=(st.quiz||{})[n]||{};st.quiz[n]={qs,a:{},best:old.best||0};save();drawQuiz(n);return}
+b.disabled=true;b.textContent='Préparation du quiz…';
+try{const v=await s.json(`Tu prépares un candidat au concours de l'ENA du Sénégal (culture générale). À partir UNIQUEMENT de la fiche ci-dessous, écris 10 questions à choix multiple variées (définitions, dates, textes juridiques, sigles, enjeux, citations), de difficulté progressive, en français simple. 4 choix par question, une seule bonne réponse, placée à une position différente selon les questions. Ajoute une explication courte d'une phrase.\nFiche :\n${JSON.stringify(f)}\nRéponds uniquement en JSON : {"questions":[{"q":string,"choix":[string,string,string,string],"r":number (index 0-3 de la bonne réponse),"exp":string}]}`,{modelTier:'default'});
+const qs=(v.questions||[]).filter(x=>x&&x.q&&Array.isArray(x.choix)&&x.choix.length>=2&&Number.isInteger(x.r)).slice(0,10);
+if(qs.length<5)throw new Error('peu');
+const old=(st.quiz||{})[n]||{};st.quiz[n]={qs,a:{},best:old.best||0};save();drawQuiz(n)}
+catch(z){if(pe)pe.textContent=z&&z.code==='rate_limited'?'Trop de demandes. Réessaie dans quelques minutes.':'Le quiz n\'a pas pu être préparé. Réessaie.';b.disabled=false;b.textContent='Lancer le quiz'}}
+function answer(n,i,j){const q=st.quiz[n];if(!q||q.a[i]!==undefined)return;q.a={...q.a,[i]:j};
+const done=Object.keys(q.a).length;if(done===q.qs.length){const good=q.qs.filter((x,k)=>q.a[k]===x.r).length;const was=(q.best||0)>=8;q.best=Math.max(q.best||0,good);
+if(good>=8&&!was)toast(`Thème ${n} maîtrisé ! +5 points`);else toast(`Quiz terminé : ${good}/${q.qs.length}`)}
+save();update();drawQuiz(n)}
+fetch('fiches.json').then(r=>r.json()).then(d=>{FI=d;update();route()}).catch(()=>{$('#tgrid').innerHTML='<p class="err">Les fiches n\'ont pas pu être chargées. Recharge la page.</p>'});
+let db=null,ref=null,loaded=false,tm=null;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}if(!ref||!loaded)return;clearTimeout(tm);tm=setTimeout(()=>{ref.set(JSON.parse(JSON.stringify(st))).catch(()=>{})},600)}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2600)}
+const CHEER=['Bien joué !','Une de plus, continue.','Tu avances, Khalilou.','Chaque case compte.','Excellent, garde le rythme.'];
+function toggle(id){
+const before=pts();let lb=0;LV.forEach((l,i)=>{if(before>=l[0])lb=i});
+st.done[id]=!st.done[id];if(!st.done[id])delete st.done[id];
+save();update();
+if(st.done[id]){const d=DAYS.find(d=>d.tasks.some(t=>t[0]===id));let la=0;LV.forEach((l,i)=>{if(pts()>=l[0])la=i});
+if(la>lb)toast('Nouveau niveau : '+LV[la][1]+' !');else if(dayDone(d))toast(d.name+' terminé à 100 %. Bravo !');else toast(CHEER[Math.floor(Math.random()*CHEER.length)])}
+}
+renderDays();update();
+document.body.addEventListener('click',e=>{
+const qa=e.target.closest('[data-qa]');if(qa){const [n,i,j]=qa.dataset.qa.split(':').map(Number);answer(n,i,j);return}
+const qb=e.target.closest('[data-quiz]');if(qb){newQuiz(+qb.dataset.quiz,qb);return}
+const ge=e.target.closest('[data-goexo]');if(ge){location.hash='programme';const id=ge.dataset.goexo;setTimeout(()=>{if(!OPEN.has(id))openExo(id);document.getElementById('exo-'+id).scrollIntoView()},60);return}
+const xb=e.target.closest('[data-exo]');if(xb){openExo(xb.dataset.exo);return}
+const ab=e.target.closest('[data-act]');if(ab){exoAct(ab.dataset.act,ab.dataset.id);return}
+const li=e.target.closest('li[data-id]');if(li&&!e.target.closest('a')){if(e.target.tagName==='INPUT')e.preventDefault();toggle(li.dataset.id);return}
+const g=e.target.closest('[data-go]');if(g){document.getElementById(g.dataset.go).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+});
+document.body.addEventListener('keydown',e=>{if(e.target.matches('li[data-id] input')&&(e.key===' '||e.key==='Enter')){e.preventDefault();toggle(e.target.closest('li').dataset.id)}});
+document.body.addEventListener('input',e=>{
+const an=e.target.dataset.ans;if(an){st.ex[an]=Object.assign({},st.ex[an],{ans:e.target.value});save();wc(an);return}
+const n=e.target.dataset.note;if(n){st.notes[n]=e.target.value;save();return}
+const s=e.target.dataset.score;if(s){const v=parseFloat(e.target.value.replace(',','.'));if(isNaN(v))delete st.scores[s];else st.scores[s]=Math.max(0,Math.min(20,v));save();update()}
+});
+$('#reset').addEventListener('click',()=>{const b=$('#reset');if(b.dataset.c){st={done:{},notes:{},scores:{},ex:{},quiz:{}};save();update();for(const id of OPEN)drawExo(id);b.textContent='Tout remettre à zéro';delete b.dataset.c;toast('Progression remise à zéro.')}else{b.dataset.c='1';b.textContent='Confirmer : tout effacer ?';setTimeout(()=>{if(b.dataset.c){delete b.dataset.c;b.textContent='Tout remettre à zéro'}},4000)}});
+const cur=DAYS.find(d=>d.date===today);
+route();
+if(cur&&location.hash==='')setTimeout(()=>document.getElementById(cur.id).scrollIntoView(),50);
+(async()=>{try{
+db=await window.claude?.use?.('db');if(!db)return;
+const usr=await window.claude.use('user');const uid=usr&&await usr.id().catch(()=>null);if(!uid)return;
+ref=db.doc('data/users/'+uid+'/progression');
+try{const mine=await ref.get();if(!mine.exists&&!(mine.metadata&&mine.metadata.fromCache)&&await usr.isOwner()){const oldRef=db.doc('suivi/progression');const o=await oldRef.get();if(o.exists){await ref.set(JSON.parse(JSON.stringify(o.data())));await oldRef.delete().catch(()=>{})}}}catch(e){}
+ref.onSnapshot(s=>{if(s.metadata&&s.metadata.fromCache&&!s.exists)return;
+if(s.exists){const d=s.data();st={done:{...(d.done||{})},notes:{...(d.notes||{})},scores:{...(d.scores||{})},ex:{...(d.ex||{})},quiz:{...(d.quiz||{})}};for(const id of OPEN){const el=document.getElementById('exo-'+id);if(!el||!el.contains(document.activeElement))drawExo(id)}try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}update()}
+else if(!loaded&&(Object.keys(st.done).length||Object.keys(st.notes).length||Object.keys(st.scores).length||Object.keys(st.ex).length||Object.keys(st.quiz).length)){loaded=true;save()}
+loaded=true},()=>{});
+}catch(e){}})();
+}
+</script>
+</body>
+</html>
