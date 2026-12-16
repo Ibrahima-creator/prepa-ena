@@ -27,7 +27,9 @@ La progression de chaque visiteur reste dans son navigateur : rien n'est envoyé
 
 ## Décisions déjà prises
 
-- Les quiz sont générés à partir des fiches, sans appel à Claude.
+- Sur GitHub Pages, les quiz sont générés à partir des fiches, sans appel à Claude. Sur la version Claude du site (claude.ai), ils sont préparés par Claude, et un quiz tiré des fiches prend le relais si Claude ne répond pas.
+- Le site de GitHub doit rester identique aux fichiers source du projet Claude (`index.html`, `fiches.json`).
+- Modifications du dépôt par le Claude du projet : une branche `claude/…`, une pull request, puis fusion sur `main` après l'accord de l'utilisateur.
 - Un quiz de secours fonctionne hors ligne, avec un délai d'attente (correction fusionnée dans `main`).
 
 ## À faire
@@ -36,6 +38,21 @@ La progression de chaque visiteur reste dans son navigateur : rien n'est envoyé
 - [ ] Décider si `mobile-preview.html` (petite page qui affiche le site dans un cadre de téléphone, pour tester) doit être envoyé sur GitHub ou rester seulement sur le PC.
 
 ## Journal
+
+### 2026-12-16 (nuit) — Claude du projet (Claude Desktop)
+- Les 22 fiches ont maintenant un « Cours complet » (champ `x` dans `fiches.json`).
+- Onglets « Méthodes » et « Exemples pratiques » remplacés par deux onglets : « Dissertation » (méthode puis 2 exemples) et « Résumé » (méthode puis 2 exemples). Les anciens liens `#methodes`, `#exemples`, `#m-…` et `#x-…` mènent toujours au bon endroit.
+- Entraînement : « Grand quiz » (100 questions mélangeant les thèmes et 30 questions de logique, ou 30 questions de logique seules) et « QCM de résumé » (4 textes, un QCM par paragraphe puis un QCM sur le texte entier). Données dans `qcm/logique.json` et `qcm/resume.json`.
+
+### 2026-12-16 (soir) — Claude du projet (Claude Desktop)
+- Fiche 1 (souveraineté alimentaire) : ajout d'un « Cours complet » détaillé, à partir d'une fiche trouvée par l'utilisateur (définitions, Nyéléni, chiffres mondiaux et sénégalais, politiques publiques, obstacles, solutions, rôle de l'administration, sujet type, dates, organismes, sources).
+- `fiches.json` : nouveau champ facultatif `x` (liste de parties `{h, b}` ; blocs `p` paragraphe, `l` liste, `t` tableau, `k` à retenir, `a` sources). `index.html` l'affiche en parties dépliables, en style sobre. Les autres fiches ne changent pas tant qu'elles n'ont pas de `x`.
+- Chiffres vérifiés : importations de riz 2024 (ANSD), objectifs de la DPG du 8 sept. 2026, SOFI 2026 (645 millions), PASS (150 milliards FCFA). Les autres sont marqués « à vérifier ».
+
+### 2026-12-16 — Claude du projet (Claude Desktop)
+- `git pull` fait et carnet lu.
+- Vérifié : `index.html` et `fiches.json` du dépôt sont identiques aux fichiers source du projet. Aucun changement au site.
+- Corrigé dans « Décisions » la phrase sur les quiz, qui était inexacte, et noté la façon de travailler sur le dépôt.
 
 ### 2026-12-16 — Claude Code (VS Code)
 - La conversation commencée sur l'app mobile continue maintenant dans VS Code.
