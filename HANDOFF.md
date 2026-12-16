@@ -36,8 +36,17 @@ La progression de chaque visiteur reste dans son navigateur : rien n'est envoyé
 
 - [ ] Décider quoi faire du sous-dossier `prepa-ena/` sur le PC : c'est une ancienne copie du dépôt (sans la correction du quiz). Il peut sans doute être supprimé, mais seulement avec l'accord de l'utilisateur.
 - [ ] Décider si `mobile-preview.html` (petite page qui affiche le site dans un cadre de téléphone, pour tester) doit être envoyé sur GitHub ou rester seulement sur le PC.
+- [ ] Après la fusion de la branche `claude/style-ludique` : mettre le nouvel `index.html` dans les fichiers source du projet Claude, pour que les deux versions restent identiques (voir « Décisions »).
 
 ## Journal
+
+### 2026-12-16 — Claude Code (VS Code) : style ludique
+- À la demande de l'utilisateur, nouveau look « appli d'apprentissage » inspiré des applis comme Duolingo, mais avec une identité propre aux couleurs du drapeau sénégalais : boutons en relief, cartes arrondies, onglets avec icônes, compteurs avec ⏳ 🎯 🔥, badges 🏅 / 🔒, réponses de quiz en vert ✓ ou rouge ✗.
+- Titres et boutons en police Nunito (plus ronde). Le texte courant reste en Inter, pour la lecture des cours.
+- Seul le style a changé : un bloc « Style ludique » ajouté à la fin de la feuille de style dans `index.html`, plus les icônes des onglets. Le JavaScript et les données n'ont pas été touchés.
+- Corrigé au passage : un cadre vert vide s'affichait sous chaque tâche « Faire l'exercice » (règle `li.exo[hidden]`).
+- Vérifié par captures d'écran sur ordinateur (1280 px) et sur téléphone (390 px). Mode sombre non vérifié.
+- Travail sur la branche `claude/style-ludique`, à fusionner après l'accord de l'utilisateur.
 
 ### 2026-12-16 (nuit) — Claude du projet (Claude Desktop)
 - Les 22 fiches ont maintenant un « Cours complet » (champ `x` dans `fiches.json`).
