@@ -27,7 +27,9 @@ La progression de chaque visiteur reste dans son navigateur : rien n'est envoyé
 
 ## Décisions déjà prises
 
-- Les quiz sont générés à partir des fiches, sans appel à Claude.
+- Sur GitHub Pages, les quiz sont générés à partir des fiches, sans appel à Claude. Sur la version Claude du site (claude.ai), ils sont préparés par Claude, et un quiz tiré des fiches prend le relais si Claude ne répond pas.
+- Le site de GitHub doit rester identique aux fichiers source du projet Claude (`index.html`, `fiches.json`).
+- Modifications du dépôt par le Claude du projet : une branche `claude/…`, une pull request, puis fusion sur `main` après l'accord de l'utilisateur.
 - Un quiz de secours fonctionne hors ligne, avec un délai d'attente (correction fusionnée dans `main`).
 
 ## À faire
@@ -36,6 +38,11 @@ La progression de chaque visiteur reste dans son navigateur : rien n'est envoyé
 - [ ] Décider si `mobile-preview.html` (petite page qui affiche le site dans un cadre de téléphone, pour tester) doit être envoyé sur GitHub ou rester seulement sur le PC.
 
 ## Journal
+
+### 2026-12-16 — Claude du projet (Claude Desktop)
+- `git pull` fait et carnet lu.
+- Vérifié : `index.html` et `fiches.json` du dépôt sont identiques aux fichiers source du projet. Aucun changement au site.
+- Corrigé dans « Décisions » la phrase sur les quiz, qui était inexacte, et noté la façon de travailler sur le dépôt.
 
 ### 2026-12-16 — Claude Code (VS Code)
 - La conversation commencée sur l'app mobile continue maintenant dans VS Code.
