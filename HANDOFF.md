@@ -32,9 +32,17 @@ La progression de chaque visiteur reste dans son navigateur : rien n'est envoyé
 
 ## À faire
 
-- [ ] (à compléter par l'utilisateur ou le prochain Claude)
+- [ ] Décider quoi faire du sous-dossier `prepa-ena/` sur le PC : c'est une ancienne copie du dépôt (sans la correction du quiz). Il peut sans doute être supprimé, mais seulement avec l'accord de l'utilisateur.
+- [ ] Décider si `mobile-preview.html` (petite page qui affiche le site dans un cadre de téléphone, pour tester) doit être envoyé sur GitHub ou rester seulement sur le PC.
 
 ## Journal
+
+### 2026-12-16 — Claude Code (VS Code)
+- La conversation commencée sur l'app mobile continue maintenant dans VS Code.
+- Le carnet est fusionné dans `main` (pull request n°2). Travail désormais sur `main`.
+- Repéré deux éléments présents seulement sur le PC (voir « À faire »). Rien n'a été modifié ni supprimé.
+- Aucun changement au site lui-même.
+- L'outil `gh` n'est pas installé sur le PC : `git` suffit pour envoyer les changements.
 
 ### 2026-12-16 — Claude Code (app mobile)
 - Création de ce carnet de liaison.
