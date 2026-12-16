@@ -45,7 +45,8 @@ La progression de chaque visiteur reste dans son navigateur : rien n'est envoyé
 - Titres et boutons en police Nunito (plus ronde). Le texte courant reste en Inter, pour la lecture des cours.
 - Seul le style a changé : un bloc « Style ludique » ajouté à la fin de la feuille de style dans `index.html`, plus les icônes des onglets. Le JavaScript et les données n'ont pas été touchés.
 - Corrigé au passage : un cadre vert vide s'affichait sous chaque tâche « Faire l'exercice » (règle `li.exo[hidden]`).
-- Vérifié par captures d'écran sur ordinateur (1280 px) et sur téléphone (390 px). Mode sombre non vérifié.
+- Vérifié par captures d'écran sur ordinateur (1280 px) et sur téléphone (390 px), en mode clair et en mode sombre, y compris une fiche avec son quiz flash.
+- Sur téléphone, les trois compteurs du haut (⏳ 🎯 🔥) tiennent maintenant sur une seule ligne.
 - Travail sur la branche `claude/style-ludique`, à fusionner après l'accord de l'utilisateur.
 
 ### 2026-12-16 (nuit) — Claude du projet (Claude Desktop)

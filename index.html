@@ -284,6 +284,7 @@ header h1{font-weight:900}
 .big>div::before{display:block;font-size:26px;line-height:1;margin-bottom:4px}
 .big>div:nth-child(1)::before{content:"⏳"}.big>div:nth-child(2)::before{content:"🎯"}.big>div:nth-child(3)::before{content:"🔥"}
 .big div b{font-size:clamp(32px,6vw,54px)}
+@media(max-width:520px){.big{flex-wrap:nowrap;gap:8px}.big>div{flex:1 1 0;min-width:0;padding:10px 6px 12px}.big div span{font-size:12px;line-height:1.25;display:block}}
 .lvl{background:var(--bg);color:var(--ink);border-radius:22px;padding:18px 20px;box-shadow:0 6px 0 var(--gdk)}
 .lvl small{color:var(--mut);font-weight:600}
 .bar{height:20px;background:var(--line);margin-top:14px}
