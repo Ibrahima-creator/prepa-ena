@@ -67,9 +67,9 @@ blockquote cite{display:block;font-style:normal;font-size:14px;color:var(--mut);
 .warn{font-size:14px;background:light-dark(#fff8d6,#2a2610);border-radius:10px;padding:10px 14px;margin-top:10px}
 .quiz .qq{background:var(--card);border-radius:12px;padding:12px 14px;margin-bottom:10px}
 .quiz .qq p{margin:0 0 8px;font-weight:600}
-.quiz button.ch{display:block;width:100%;text-align:left;font:15px Inter,sans-serif;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:6px;min-height:44px;cursor:pointer}
-.quiz button.ch.good{border-color:var(--gd);background:light-dark(#e3f5ea,#123a22)}
-.quiz button.ch.bad{border-color:var(--r);background:light-dark(#fde4e4,#3a1414)}
+.quiz button.ch,#gq button.ch,#rq button.ch{display:block;width:100%;text-align:left;font:15px Inter,sans-serif;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:6px;min-height:44px;cursor:pointer}
+.quiz button.ch.good,#gq button.ch.good,#rq button.ch.good{border-color:var(--gd);background:light-dark(#e3f5ea,#123a22)}
+.quiz button.ch.bad,#gq button.ch.bad,#rq button.ch.bad{border-color:var(--r);background:light-dark(#fde4e4,#3a1414)}
 .quiz .exp{font-size:14px;color:var(--mut);margin-top:6px}
 .qscore{font:800 32px Archivo,sans-serif}
 .meth h3{font-size:22px;margin:24px 0 10px}
@@ -171,6 +171,12 @@ textarea{width:100%;font:16px/1.5 Inter,sans-serif;border:1px solid var(--line);
 .ty .pl{font-weight:600}
 .t1{background:light-dark(#e8f4ff,#0f2233);border-color:#1f6fd1}.t2{background:light-dark(#eaf7ee,#10261a);border-color:var(--g)}.t3{background:light-dark(#fff6dc,#2c2610);border-color:#d49b00}.t4{background:light-dark(#fdeaea,#2e1414);border-color:var(--r)}
 div.scroll{overflow-x:auto;max-width:100%}
+.gqbox,.rqbox{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0;background:var(--card)}
+.gqbox .ch,.rqbox .ch{display:block;width:100%;text-align:left;margin:6px 0}
+.rqtxt{border-left:3px solid var(--line);padding:4px 0 4px 12px;margin:10px 0;line-height:1.6}
+.why{font-size:14px;margin:4px 0 8px 4px}
+.gqbar{height:6px;border-radius:3px;background:var(--line);margin:8px 0}.gqbar i{display:block;height:100%;border-radius:3px;background:var(--g,#1a7f45)}
+
 .cours details{border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin:8px 0;background:var(--card)}.cours summary{font-weight:700;cursor:pointer;padding:4px 0}.cours details p,.cours details li{line-height:1.6}.ctab{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}.ctab th,.ctab td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}.retenir{border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:10px 0}.retenir b{display:block;margin-bottom:4px}
 
 table.prog{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}
@@ -294,8 +300,8 @@ li.exo{display:block!important;cursor:auto!important;background:var(--bg)!import
 <nav class="tabs" id="tabs" aria-label="Sections">
 <a href="#programme" data-t="programme">Mon programme</a>
 <a href="#fiches" data-t="fiches">Fiches thèmes</a>
-<a href="#methodes" data-t="methodes">Méthodes</a>
-<a href="#exemples" data-t="exemples">Exemples pratiques</a>
+<a href="#dissertation" data-t="dissertation">Dissertation</a>
+<a href="#resume" data-t="resume">Résumé</a>
 <a href="#entrainement" data-t="entrainement">Entraînement</a>
 <a href="#progres" data-t="progres">Mes progrès</a>
 </nav>
@@ -326,123 +332,12 @@ li.exo{display:block!important;cursor:auto!important;background:var(--bg)!import
 
 <div class="view band wrap fiche" data-v="fiche" hidden id="fiche"></div>
 
-<div class="view band wrap meth" data-v="methodes" hidden>
-<h2 class="vh">Méthodes</h2>
-<p class="lead2">Les deux épreuves de l'écrit. Relis la méthode juste avant chaque exercice.</p>
-<nav class="scroll" style="padding-inline:0;border:0"><a class="btn alt" href="#m-resume" style="flex:none">Résumé de texte</a> <a class="btn alt" href="#m-dissert" style="flex:none">Dissertation</a></nav>
+<div class="view band wrap meth" data-v="dissertation" hidden>
+<h2 class="vh">La dissertation</h2>
+<p class="lead2">D'abord la méthode, étape par étape. Ensuite deux sujets traités de A à Z, comme le jour de l'épreuve. Lis la méthode, puis les exemples, puis refais un sujet seul.</p>
+<nav class="scroll" style="padding-inline:0;border:0"><a class="btn alt" href="#m-dissert" style="flex:none">1. La méthode</a> <a class="btn alt" href="#x-d1" style="flex:none">2. Exemple 1</a> <a class="btn alt" href="#x-d2" style="flex:none">3. Exemple 2</a></nav>
 
-<h3 id="m-resume">Le résumé de texte</h3>
-<p class="src-note">D'après la méthodologie de M. Malick Sall (élève-contrôleur des Impôts et Domaines, ENA) et les pages 100 à 118 de ton fascicule, illustrées par des exemples tirés des 22 thèmes. Selon M. Sall, l'épreuve dure 4 heures, coefficient 4.</p>
-
-<div class="key"><b>À retenir en une phrase</b> « Résumer, c'est resserrer en peu de paroles ce qui a été dit ou écrit plus longuement » (Littré). Imagine que l'auteur réécrive lui-même son texte dans un espace limité : mêmes idées, même ordre, même ton, sans rien ajouter. Trois compétences : comprendre, puis sélectionner, puis reformuler.</div>
-
-<h4>1. Ce que le résumé n'est pas, et ce qu'il doit être</h4>
-<div class="cmp">
-<div><b>Commentaire</b><span class="no">À éviter : Juger, expliquer, préciser le texte</span><span class="yes">Une image fidèle : ni explication, ni ajout, ni jugement</span></div>
-<div><b>Dissertation</b><span class="no">À éviter : Donner son avis, développer ses idées</span><span class="yes">Restituer le point de vue de l'auteur, même si tu n'es pas d'accord</span></div>
-<div><b>Mosaïque</b><span class="no">À éviter : Coller des phrases du texte bout à bout (au mieux la moitié des points)</span><span class="yes">Condenser, et non couper : rendre compte de tout le texte</span></div>
-<div><b>Énumération</b><span class="no">À éviter : Liste, notes, style télégraphique</span><span class="yes">Un texte rédigé, en phrases complètes, avec des liens logiques</span></div>
-<div><b>Réduction mécanique</b><span class="no">À éviter : Réduire chaque paragraphe de la même façon</span><span class="yes">Un équivalent économique du texte qui fait ressortir sa structure</span></div>
-<div><b>Version simplifiée</b><span class="no">À éviter : Supprimer un passage parce qu'il est difficile</span><span class="yes">Garder les arguments complexes s'ils sont essentiels</span></div>
-</div>
-<p class="tip">Le résumé doit être un document autonome : on doit le comprendre sans avoir lu le texte d'origine.</p>
-
-<h4>2. Les 4 étapes de la méthode</h4>
-<p>Le fascicule insiste : aucune étape ne peut être sautée (« étape sautée, erreur assurée »). Proposition de minutage sur 4 heures :</p>
-<div class="flow">
-<div class="ph p1"><span class="pn">1</span><div><b>Lire et étudier le texte (1 h)</b>
-<p>Première lecture, globale : saisir le thème, la thèse et le mouvement d'ensemble, sans analyser en profondeur.</p>
-<p>Seconde lecture, approfondie, ligne à ligne :</p>
-<ul><li>Souligner les mots-clés : ils portent une idée centrale à reprendre obligatoirement.</li>
-<li><span class="boxed">Encadrer les mots-outils</span> qui marquent les liaisons (mais, donc, en effet, cependant).</li>
-<li>Avancer paragraphe par paragraphe : c'est le paragraphe, et non la phrase, qui forme l'unité de pensée.</li></ul>
-<p class="steps2"><span class="c1">Exposé</span><span class="c2">Argumentation</span><span class="c3">Conclusion du paragraphe</span></p></div></div>
-<div class="ph p2"><span class="pn">2</span><div><b>Retrouver le plan de l'auteur (45 min)</b>
-<p>Repérer les moments clés, séparer les arguments des exemples, puis écrire le plan détaillé noir sur blanc sur une feuille à part.</p>
-<p>Le plan est un itinéraire de pensée : départ, puis développement, puis conclusion. Il faut le reproduire tel quel, sans le réorganiser.</p></div></div>
-<div class="ph p3"><span class="pn">3</span><div><b>Condenser chaque partie (1 h 15)</b>
-<p>Transformer chaque partie du plan en un seul paragraphe, sans chercher encore le bon nombre de mots ni l'élégance. C'est l'étape cruciale :</p>
-<ul><li><span class="del">Supprimer</span> : anecdotes, détails, citations, expressions entre parenthèses, répétitions.</li>
-<li><span class="keep">Garder</span> : les idées directrices, et les exemples qui servent de preuve importante.</li>
-<li><span class="keep">Généraliser</span> : remplacer une liste d'exemples par l'idée qu'ils illustrent.</li></ul>
-<p class="ex"><i>Thème 1 :</i> « Le riz, le blé, l'huile et le lait importés pèsent sur la balance commerciale » devient « Les importations alimentaires grèvent les finances du pays. »</p></div></div>
-<div class="ph p4"><span class="pn">4</span><div><b>Réécrire, compter, relire (1 h)</b>
-<p>Réécrire entièrement en surveillant le nombre de mots et la qualité de la langue : phrases claires et équilibrées, vocabulaire précis, liens logiques explicites, ponctuation soignée.</p>
-<p>Relire pour vérifier : le nombre de mots, l'orthographe et les accents, la syntaxe, la cohérence. Indiquer le total à la fin.</p></div></div>
-</div>
-
-<h4>3. Reconnaître le plan du texte</h4>
-<p>Identifier le type de plan aide à rester fidèle. Le résumé reprend la même progression.</p>
-<div class="types">
-<div class="ty t1"><b>Analytique</b><p class="pl">Constat, puis causes, puis conséquences ou solutions.</p><p class="ex"><i>Thème 21 :</i> l'émigration irrégulière augmente à cause du chômage et de la crise de la pêche ; il faut donc créer des perspectives sur place.</p></div>
-<div class="ty t4"><b>Dialectique</b><p class="pl">Thèse, puis antithèse, puis synthèse.</p><p class="ex"><i>Thème 18 :</i> le pétrole est une chance, mais il expose à la malédiction des ressources ; en réalité, tout dépend de la gouvernance.</p></div>
-<div class="ty t2"><b>Thématique</b><p class="pl">Plusieurs aspects d'un même sujet, sans opposition forte.</p><p class="ex"><i>Thème 22 :</i> le numérique transforme l'économie, l'administration et la vie sociale. Ne privilégier aucun aspect.</p></div>
-<div class="ty t3"><b>Chronologique</b><p class="pl">Une évolution dans le temps, à garder dans l'ordre.</p><p class="ex"><i>Thème 8 :</i> communautés rurales (1972), puis régionalisation (1996), puis Acte III (2013).</p></div>
-<div class="ty t1"><b>Comparatif</b><p class="pl">Deux réalités mises en parallèle : ressemblances et différences.</p><p class="ex"><i>Thème 6 :</i> laïcité de séparation (France) et laïcité de coopération (Sénégal).</p></div>
-</div>
-
-<h4>4. Écrire comme l'auteur</h4>
-<ul>
-<li>Reprendre le même ton : ne pas transformer un texte passionné en rapport administratif.</li>
-<li>Pas de distance : jamais « selon l'auteur » ni « le texte dit que ».</li>
-<li>Utiliser « je » si, et seulement si, l'auteur écrit « je ».</li>
-<li>Style sobre, clair, précis, impersonnel : aucun jugement personnel.</li>
-<li>Titre : M. Sall conseille d'en donner un, car il résume l'idée principale. Vérifie que la consigne ne l'interdit pas ; s'il y en a un, ne le compte pas sans savoir si le jury le compte.</li>
-</ul>
-
-<h4>5. Compter les mots sans se tromper</h4>
-<p>Principe : tout ce qui est isolable et a un sens seul compte pour un mot. La ponctuation, les apostrophes, les traits d'union et les guillemets ne comptent pas.</p>
-<div class="wc-grid">
-<div><span class="w">la maison bleue</span><b>3</b></div>
-<div><span class="w">c'est ainsi</span><b>3</b><small>c' compte pour un mot</small></div>
-<div><span class="w">c'est-à-dire</span><b>4</b></div>
-<div><span class="w">peut-être · après-midi</span><b>2</b></div>
-<div><span class="w">socio-économique</span><b>1</b><small>« socio » n'existe pas seul</small></div>
-<div><span class="w">a-t-il</span><b>2</b><small>le « t » ne compte pas</small></div>
-<div><span class="w">ENA · CEDEAO</span><b>1</b><small>un sigle = 1 mot</small></div>
-<div><span class="w">2026</span><b>1</b></div>
-<div><span class="w">deux cent vingt</span><b>3</b></div>
-</div>
-<p><b>Technique rapide :</b> trace un repère dans la marge tous les 50 mots : <span class="boxed">|</span> 50, <span class="boxed">||</span> 100, <span class="boxed">|||</span> 150. Puis écris « Total : … mots » à la fin. Un comptage faux ou mensonger peut coûter très cher, jusqu'au zéro.</p>
-<h4>Calculer l'objectif et la marge</h4>
-<div class="calc">
-<div class="cs c1"><small>Étape 1 · Taux souvent demandé : ¼</small>Texte de 220 mots : 220 ÷ 4 = <b>55 mots</b></div>
-<div class="cs c2"><small>Étape 2 · Marge habituelle : ±10 %</small>10 % de 55 = 5,5, arrondi à <b>6 mots</b></div>
-<div class="cs c3"><small>Étape 3 · Intervalle autorisé</small>de <b>49</b> à <b>61 mots</b> (55 − 6 et 55 + 6)</div>
-</div>
-<p class="tip">Trop long : mauvaise sélection des idées. Trop court : idées essentielles oubliées. Lis toujours la consigne, qui peut fixer un autre nombre.</p>
-
-<h4>6. Un exemple corrigé (fascicule, page 102)</h4>
-<p>Consigne : résumer en 60 mots un texte de Plas de Verdier sur la publicité.</p>
-<div class="skel">
-<div class="lv1">Idée 1. La publicité est un signe de prospérité</div>
-<div class="lv2">Active quand l'économie est saine</div>
-<div class="lv2">Disparaît en temps de guerre, sauf dans les pays épargnés</div>
-<div class="trans">⟶ Lien logique : mais elle n'est pas qu'un effet</div>
-<div class="lv1">Idée 2. La publicité entretient la prospérité</div>
-<div class="lv2">Elle ne crée pas l'euphorie mais y participe</div>
-<div class="lv2">Elle répand le progrès et nourrit l'optimisme</div>
-</div>
-<p class="ex"><i>Résumé proposé (61 mots) :</i> « Partout présente en période de prospérité, la publicité disparaît en temps de guerre, sauf dans les pays restés en dehors du conflit ou dans ceux qui ont des possibilités exceptionnelles. La publicité ne peut suffire à créer la prospérité dont elle est un effet visible, mais elle entretient celle-ci, favorise la confiance et contribue à l'expansion du progrès matériel. »</p>
-<p>Observe : <span class="c1">2 paragraphes = 2 idées</span>, <span class="c2">les exemples historiques sont généralisés</span>, <span class="c3">le lien « mais » conserve la logique</span>.</p>
-
-<h4>7. Les 12 erreurs à ne pas commettre</h4>
-<div class="err12">
-<span>Idées juxtaposées sans logique</span><span>Absence de liens logiques</span><span>Mauvaise syntaxe</span><span>Vocabulaire vague</span><span>Faux sens</span><span>Phrases trop longues</span><span>Répétitions inutiles</span><span>Mauvaise mise en page</span><span>Fautes d'orthographe</span><span>Texte déséquilibré</span><span>Jugements personnels</span><span>Ton du texte non respecté</span>
-</div>
-
-<h4>8. Grille d'auto-correction</h4>
-<ul class="okl">
-<li>J'ai écrit à la place de l'auteur, avec son ton, sans « selon l'auteur ».</li>
-<li>Toutes les idées principales sont là, dans l'ordre du texte.</li>
-<li>J'ai supprimé l'accessoire et gardé seulement les exemples qui servent de preuve.</li>
-<li>Je n'ai rien recopié mot pour mot et rien ajouté.</li>
-<li>Mes paragraphes suivent le plan de l'auteur, reliés par des connecteurs.</li>
-<li>Mon nombre de mots est dans la marge et le total est écrit à la fin.</li>
-<li>J'ai relu l'orthographe, les accents et la ponctuation.</li>
-</ul>
-
-<h3 id="m-dissert">La dissertation de culture générale</h3>
+<h3 id="m-dissert">La méthode de la dissertation</h3>
 <p class="src-note">D'après la partie méthodologie de ton fascicule « ENA Cycle B, anciens sujets corrigés » (pages 6 à 21), illustrée par des exemples tirés des 22 thèmes.</p>
 
 <div class="key"><b>À retenir en une phrase</b> Un devoir structuré (parties et sous-parties titrées), impersonnel et déductif : on part d'une idée générale pour aller vers les faits. Le jury te juge sur ta rigueur, ta cohérence et la pertinence de tes solutions, plus que sur la quantité de faits récités.</div>
@@ -538,13 +433,9 @@ li.exo{display:block!important;cursor:auto!important;background:var(--bg)!import
 <li>Des affirmations sans illustration précise (loi, date, chiffre, fait sénégalais).</li>
 <li>Pas de transition entre I et II, ou une conclusion bâclée par manque de temps.</li>
 </ul>
-</div>
 
-
-<div class="view band wrap meth" data-v="exemples" hidden>
-<h2 class="vh">Exemples pratiques</h2>
-<p class="lead2">Quatre sujets traités de A à Z, comme le jour de l'épreuve : deux dissertations et deux résumés. Lis-les après la méthode, puis refais l'exercice seul sans regarder.</p>
-<nav class="scroll" style="padding-inline:0;border:0"><a class="btn alt" href="#x-d1" style="flex:none">Dissertation 1</a> <a class="btn alt" href="#x-d2" style="flex:none">Dissertation 2</a> <a class="btn alt" href="#x-r1" style="flex:none">Résumé 1</a> <a class="btn alt" href="#x-r2" style="flex:none">Résumé 2</a></nav>
+<h2 class="vh" id="dissert-exemples" style="margin-top:48px">Exemples pratiques de dissertation</h2>
+<p class="lead2">Deux sujets traités de A à Z en appliquant la méthode ci-dessus.</p>
 <h3 id="x-d1">Dissertation 1 : la souveraineté alimentaire</h3>
 <p class="src-note">Thème 1. Sujet type ENA, traité comme le jour de l'épreuve, étape par étape.</p>
 <div class="sujet"><div class="sq">« La souveraineté alimentaire est-elle un objectif réaliste pour le Sénégal ? »</div></div>
@@ -707,7 +598,126 @@ li.exo{display:block!important;cursor:auto!important;background:var(--bg)!import
 <li>Style impersonnel, orthographe vérifiée.</li>
 </ul>
 <p class="warn">Vérifie l'actualité de la CEDEAO et de l'AES avant l'épreuve : la situation évolue vite.</p>
+</div>
 
+<div class="view band wrap meth" data-v="resume" hidden>
+<h2 class="vh">Le résumé de texte</h2>
+<p class="lead2">D'abord la méthode, étape par étape. Ensuite deux textes résumés de A à Z. Pour t'entraîner à choisir le bon résumé, va aussi dans Entraînement, « QCM de résumé ».</p>
+<nav class="scroll" style="padding-inline:0;border:0"><a class="btn alt" href="#m-resume" style="flex:none">1. La méthode</a> <a class="btn alt" href="#x-r1" style="flex:none">2. Exemple 1</a> <a class="btn alt" href="#x-r2" style="flex:none">3. Exemple 2</a></nav>
+
+<h3 id="m-resume">La méthode du résumé</h3>
+<p class="src-note">D'après la méthodologie de M. Malick Sall (élève-contrôleur des Impôts et Domaines, ENA) et les pages 100 à 118 de ton fascicule, illustrées par des exemples tirés des 22 thèmes. Selon M. Sall, l'épreuve dure 4 heures, coefficient 4.</p>
+
+<div class="key"><b>À retenir en une phrase</b> « Résumer, c'est resserrer en peu de paroles ce qui a été dit ou écrit plus longuement » (Littré). Imagine que l'auteur réécrive lui-même son texte dans un espace limité : mêmes idées, même ordre, même ton, sans rien ajouter. Trois compétences : comprendre, puis sélectionner, puis reformuler.</div>
+
+<h4>1. Ce que le résumé n'est pas, et ce qu'il doit être</h4>
+<div class="cmp">
+<div><b>Commentaire</b><span class="no">À éviter : Juger, expliquer, préciser le texte</span><span class="yes">Une image fidèle : ni explication, ni ajout, ni jugement</span></div>
+<div><b>Dissertation</b><span class="no">À éviter : Donner son avis, développer ses idées</span><span class="yes">Restituer le point de vue de l'auteur, même si tu n'es pas d'accord</span></div>
+<div><b>Mosaïque</b><span class="no">À éviter : Coller des phrases du texte bout à bout (au mieux la moitié des points)</span><span class="yes">Condenser, et non couper : rendre compte de tout le texte</span></div>
+<div><b>Énumération</b><span class="no">À éviter : Liste, notes, style télégraphique</span><span class="yes">Un texte rédigé, en phrases complètes, avec des liens logiques</span></div>
+<div><b>Réduction mécanique</b><span class="no">À éviter : Réduire chaque paragraphe de la même façon</span><span class="yes">Un équivalent économique du texte qui fait ressortir sa structure</span></div>
+<div><b>Version simplifiée</b><span class="no">À éviter : Supprimer un passage parce qu'il est difficile</span><span class="yes">Garder les arguments complexes s'ils sont essentiels</span></div>
+</div>
+<p class="tip">Le résumé doit être un document autonome : on doit le comprendre sans avoir lu le texte d'origine.</p>
+
+<h4>2. Les 4 étapes de la méthode</h4>
+<p>Le fascicule insiste : aucune étape ne peut être sautée (« étape sautée, erreur assurée »). Proposition de minutage sur 4 heures :</p>
+<div class="flow">
+<div class="ph p1"><span class="pn">1</span><div><b>Lire et étudier le texte (1 h)</b>
+<p>Première lecture, globale : saisir le thème, la thèse et le mouvement d'ensemble, sans analyser en profondeur.</p>
+<p>Seconde lecture, approfondie, ligne à ligne :</p>
+<ul><li>Souligner les mots-clés : ils portent une idée centrale à reprendre obligatoirement.</li>
+<li><span class="boxed">Encadrer les mots-outils</span> qui marquent les liaisons (mais, donc, en effet, cependant).</li>
+<li>Avancer paragraphe par paragraphe : c'est le paragraphe, et non la phrase, qui forme l'unité de pensée.</li></ul>
+<p class="steps2"><span class="c1">Exposé</span><span class="c2">Argumentation</span><span class="c3">Conclusion du paragraphe</span></p></div></div>
+<div class="ph p2"><span class="pn">2</span><div><b>Retrouver le plan de l'auteur (45 min)</b>
+<p>Repérer les moments clés, séparer les arguments des exemples, puis écrire le plan détaillé noir sur blanc sur une feuille à part.</p>
+<p>Le plan est un itinéraire de pensée : départ, puis développement, puis conclusion. Il faut le reproduire tel quel, sans le réorganiser.</p></div></div>
+<div class="ph p3"><span class="pn">3</span><div><b>Condenser chaque partie (1 h 15)</b>
+<p>Transformer chaque partie du plan en un seul paragraphe, sans chercher encore le bon nombre de mots ni l'élégance. C'est l'étape cruciale :</p>
+<ul><li><span class="del">Supprimer</span> : anecdotes, détails, citations, expressions entre parenthèses, répétitions.</li>
+<li><span class="keep">Garder</span> : les idées directrices, et les exemples qui servent de preuve importante.</li>
+<li><span class="keep">Généraliser</span> : remplacer une liste d'exemples par l'idée qu'ils illustrent.</li></ul>
+<p class="ex"><i>Thème 1 :</i> « Le riz, le blé, l'huile et le lait importés pèsent sur la balance commerciale » devient « Les importations alimentaires grèvent les finances du pays. »</p></div></div>
+<div class="ph p4"><span class="pn">4</span><div><b>Réécrire, compter, relire (1 h)</b>
+<p>Réécrire entièrement en surveillant le nombre de mots et la qualité de la langue : phrases claires et équilibrées, vocabulaire précis, liens logiques explicites, ponctuation soignée.</p>
+<p>Relire pour vérifier : le nombre de mots, l'orthographe et les accents, la syntaxe, la cohérence. Indiquer le total à la fin.</p></div></div>
+</div>
+
+<h4>3. Reconnaître le plan du texte</h4>
+<p>Identifier le type de plan aide à rester fidèle. Le résumé reprend la même progression.</p>
+<div class="types">
+<div class="ty t1"><b>Analytique</b><p class="pl">Constat, puis causes, puis conséquences ou solutions.</p><p class="ex"><i>Thème 21 :</i> l'émigration irrégulière augmente à cause du chômage et de la crise de la pêche ; il faut donc créer des perspectives sur place.</p></div>
+<div class="ty t4"><b>Dialectique</b><p class="pl">Thèse, puis antithèse, puis synthèse.</p><p class="ex"><i>Thème 18 :</i> le pétrole est une chance, mais il expose à la malédiction des ressources ; en réalité, tout dépend de la gouvernance.</p></div>
+<div class="ty t2"><b>Thématique</b><p class="pl">Plusieurs aspects d'un même sujet, sans opposition forte.</p><p class="ex"><i>Thème 22 :</i> le numérique transforme l'économie, l'administration et la vie sociale. Ne privilégier aucun aspect.</p></div>
+<div class="ty t3"><b>Chronologique</b><p class="pl">Une évolution dans le temps, à garder dans l'ordre.</p><p class="ex"><i>Thème 8 :</i> communautés rurales (1972), puis régionalisation (1996), puis Acte III (2013).</p></div>
+<div class="ty t1"><b>Comparatif</b><p class="pl">Deux réalités mises en parallèle : ressemblances et différences.</p><p class="ex"><i>Thème 6 :</i> laïcité de séparation (France) et laïcité de coopération (Sénégal).</p></div>
+</div>
+
+<h4>4. Écrire comme l'auteur</h4>
+<ul>
+<li>Reprendre le même ton : ne pas transformer un texte passionné en rapport administratif.</li>
+<li>Pas de distance : jamais « selon l'auteur » ni « le texte dit que ».</li>
+<li>Utiliser « je » si, et seulement si, l'auteur écrit « je ».</li>
+<li>Style sobre, clair, précis, impersonnel : aucun jugement personnel.</li>
+<li>Titre : M. Sall conseille d'en donner un, car il résume l'idée principale. Vérifie que la consigne ne l'interdit pas ; s'il y en a un, ne le compte pas sans savoir si le jury le compte.</li>
+</ul>
+
+<h4>5. Compter les mots sans se tromper</h4>
+<p>Principe : tout ce qui est isolable et a un sens seul compte pour un mot. La ponctuation, les apostrophes, les traits d'union et les guillemets ne comptent pas.</p>
+<div class="wc-grid">
+<div><span class="w">la maison bleue</span><b>3</b></div>
+<div><span class="w">c'est ainsi</span><b>3</b><small>c' compte pour un mot</small></div>
+<div><span class="w">c'est-à-dire</span><b>4</b></div>
+<div><span class="w">peut-être · après-midi</span><b>2</b></div>
+<div><span class="w">socio-économique</span><b>1</b><small>« socio » n'existe pas seul</small></div>
+<div><span class="w">a-t-il</span><b>2</b><small>le « t » ne compte pas</small></div>
+<div><span class="w">ENA · CEDEAO</span><b>1</b><small>un sigle = 1 mot</small></div>
+<div><span class="w">2026</span><b>1</b></div>
+<div><span class="w">deux cent vingt</span><b>3</b></div>
+</div>
+<p><b>Technique rapide :</b> trace un repère dans la marge tous les 50 mots : <span class="boxed">|</span> 50, <span class="boxed">||</span> 100, <span class="boxed">|||</span> 150. Puis écris « Total : … mots » à la fin. Un comptage faux ou mensonger peut coûter très cher, jusqu'au zéro.</p>
+<h4>Calculer l'objectif et la marge</h4>
+<div class="calc">
+<div class="cs c1"><small>Étape 1 · Taux souvent demandé : ¼</small>Texte de 220 mots : 220 ÷ 4 = <b>55 mots</b></div>
+<div class="cs c2"><small>Étape 2 · Marge habituelle : ±10 %</small>10 % de 55 = 5,5, arrondi à <b>6 mots</b></div>
+<div class="cs c3"><small>Étape 3 · Intervalle autorisé</small>de <b>49</b> à <b>61 mots</b> (55 − 6 et 55 + 6)</div>
+</div>
+<p class="tip">Trop long : mauvaise sélection des idées. Trop court : idées essentielles oubliées. Lis toujours la consigne, qui peut fixer un autre nombre.</p>
+
+<h4>6. Un exemple corrigé (fascicule, page 102)</h4>
+<p>Consigne : résumer en 60 mots un texte de Plas de Verdier sur la publicité.</p>
+<div class="skel">
+<div class="lv1">Idée 1. La publicité est un signe de prospérité</div>
+<div class="lv2">Active quand l'économie est saine</div>
+<div class="lv2">Disparaît en temps de guerre, sauf dans les pays épargnés</div>
+<div class="trans">⟶ Lien logique : mais elle n'est pas qu'un effet</div>
+<div class="lv1">Idée 2. La publicité entretient la prospérité</div>
+<div class="lv2">Elle ne crée pas l'euphorie mais y participe</div>
+<div class="lv2">Elle répand le progrès et nourrit l'optimisme</div>
+</div>
+<p class="ex"><i>Résumé proposé (61 mots) :</i> « Partout présente en période de prospérité, la publicité disparaît en temps de guerre, sauf dans les pays restés en dehors du conflit ou dans ceux qui ont des possibilités exceptionnelles. La publicité ne peut suffire à créer la prospérité dont elle est un effet visible, mais elle entretient celle-ci, favorise la confiance et contribue à l'expansion du progrès matériel. »</p>
+<p>Observe : <span class="c1">2 paragraphes = 2 idées</span>, <span class="c2">les exemples historiques sont généralisés</span>, <span class="c3">le lien « mais » conserve la logique</span>.</p>
+
+<h4>7. Les 12 erreurs à ne pas commettre</h4>
+<div class="err12">
+<span>Idées juxtaposées sans logique</span><span>Absence de liens logiques</span><span>Mauvaise syntaxe</span><span>Vocabulaire vague</span><span>Faux sens</span><span>Phrases trop longues</span><span>Répétitions inutiles</span><span>Mauvaise mise en page</span><span>Fautes d'orthographe</span><span>Texte déséquilibré</span><span>Jugements personnels</span><span>Ton du texte non respecté</span>
+</div>
+
+<h4>8. Grille d'auto-correction</h4>
+<ul class="okl">
+<li>J'ai écrit à la place de l'auteur, avec son ton, sans « selon l'auteur ».</li>
+<li>Toutes les idées principales sont là, dans l'ordre du texte.</li>
+<li>J'ai supprimé l'accessoire et gardé seulement les exemples qui servent de preuve.</li>
+<li>Je n'ai rien recopié mot pour mot et rien ajouté.</li>
+<li>Mes paragraphes suivent le plan de l'auteur, reliés par des connecteurs.</li>
+<li>Mon nombre de mots est dans la marge et le total est écrit à la fin.</li>
+<li>J'ai relu l'orthographe, les accents et la ponctuation.</li>
+</ul>
+
+<h2 class="vh" id="resume-exemples" style="margin-top:48px">Exemples pratiques de résumé</h2>
+<p class="lead2">Deux textes résumés de A à Z en appliquant la méthode ci-dessus.</p>
 <h3 id="x-r1">Résumé 1 : le Sahel face au climat</h3>
 <p class="src-note">Thème 3. Texte d'entraînement écrit pour cet exemple (365 mots).</p>
 <div class="sujet"><div class="sq">Consigne : résumez ce texte au quart de sa longueur. Une marge de 10 % en plus ou en moins est tolérée. Indiquez le nombre de mots à la fin.</div></div>
@@ -784,16 +794,21 @@ li.exo{display:block!important;cursor:auto!important;background:var(--bg)!import
 <p><b>Résumé final :</b></p>
 <div class="copie"><p>Démarches et impôts se règlent désormais en ligne. L'État y gagne : moins d'erreurs et de corruption, un meilleur contrôle et un impôt plus large grâce aux données croisées. Mais cette modernisation risque d'exclure les citoyens mal connectés, au mépris de l'égalité devant le service public, et expose aux cyberattaques comme à une perte de souveraineté. Simple outil, le numérique ne servira l'intérêt général qu'avec des guichets maintenus, des usagers formés, des données protégées et des infrastructures nationales.</p><p><b>Total : 83 mots</b></p></div>
 <p>83 mots : c'est bien entre 72 et 88. Le résumé est compréhensible sans avoir lu le texte, et il garde le même équilibre que lui.</p>
-
 </div>
 
 <div class="view band wrap" data-v="entrainement" hidden>
 <h2 class="vh">Entraînement</h2>
-<p class="lead2">Tes exercices de rédaction, corrigés et notés sur 20, et un quiz flash de 10 questions par thème.</p>
+<p class="lead2">Tes exercices de rédaction corrigés et notés sur 20, un quiz flash par thème, un grand quiz de 100 questions et des QCM de résumé.</p>
 <h3 style="font-size:22px;margin:10px 0">Exercices de rédaction</h3>
 <div class="grid" id="exgrid"></div>
 <h3 style="font-size:22px;margin:28px 0 10px">Quiz flash par thème</h3>
 <div class="grid" id="qgrid"></div>
+<h3 style="font-size:22px;margin:36px 0 10px" id="grand-quiz">Grand quiz</h3>
+<p>Deux formules : 100 questions qui mélangent les 22 thèmes et des questions de logique, ou 30 questions de logique et de méthode seulement. Une question à la fois, avec la correction tout de suite.</p>
+<div id="gq"></div>
+<h3 style="font-size:22px;margin:36px 0 10px" id="qcm-resume">QCM de résumé</h3>
+<p>Lis chaque paragraphe, puis choisis le résumé qui est le plus fidèle. À la fin, choisis le meilleur résumé du texte entier. L'explication de chaque erreur s'affiche après ta réponse.</p>
+<div id="rq"></div>
 </div>
 
 <div class="view" data-v="progres" hidden>
@@ -912,7 +927,7 @@ $('#days').innerHTML=DAYS.map(d=>`<section class="day${d.date===today?' is-today
 <div class="bilan"><label for="n-${d.id}">Bilan du soir : ce que j'ai appris, ce qui reste difficile</label><textarea id="n-${d.id}" data-note="${d.id}" placeholder="Ex. : je sais maintenant formuler une problématique, mais je dépasse encore le temps."></textarea></div></div></section>`).join('');
 $('#rows').innerHTML=COPIES.map(c=>`<div class="row"><div class="n">${c[1]}<small>${c[2]}</small></div><input id="s-${c[0]}" data-score="${c[0]}" type="number" min="0" max="20" step="0.5" inputmode="decimal" placeholder="/20" aria-label="Note ${c[1]} sur 20"><div class="track"><i data-bar="${c[0]}" style="width:0%"></i><span class="mark"></span></div></div>`).join('');
 }
-function update(){
+function update(){try{drawGQ();drawRQ()}catch(e){}
 for(const id in EXO){const a=document.querySelector(`li[data-id="${id}"] .acts`);if(a)a.outerHTML=acts(id)}
 for(const t of ALL){const li=document.querySelector(`li[data-id="${t[0]}"]`);const on=!!st.done[t[0]];li.classList.toggle('done',on);li.querySelector('input').checked=on}
 for(const d of DAYS){const n=d.tasks.filter(t=>st.done[t[0]]).length;document.querySelector(`[data-c="${d.id}"]`).textContent=n+'/'+d.tasks.length;document.querySelector(`[data-ring="${d.id}"]`).setAttribute('stroke-dashoffset',163.4*(1-n/d.tasks.length));const ta=document.querySelector(`[data-note="${d.id}"]`);if(document.activeElement!==ta)ta.value=st.notes[d.id]||''}
@@ -990,7 +1005,7 @@ const el=document.getElementById('exo-'+id);let box=el.querySelector('.selfg');i
 if(!(x.ans||'').trim()&&!document.getElementById('img-'+id)?.files?.length){err(id,'Écris ta réponse ou joins une photo avant de te corriger.');return}
 let auto=-1;if(e.kind==='resume'&&(x.ans||'').trim()&&subj(id)&&subj(id).mots){const n=words(x.ans),m=subj(id).mots;auto=(n>=Math.round(m*.9)&&n<=Math.round(m*1.1))?1:0}
 box=document.createElement('div');box.className='corr selfg';
-box.innerHTML=`<h5>Corrige-toi avec la grille</h5><p>La correction par Claude n'est pas disponible sur cette version du site. Relis ta copie à côté de la méthode et de l'onglet Exemples pratiques, puis coche honnêtement ce qui est réussi.</p>`+g.map((c,i)=>`<label><input type="checkbox" data-crit="${i}" ${i===0&&auto===1?'checked':''}> <span>${esc(c[0])} <small>(${c[1]} pts)</small>${i===0&&auto>=0?` <small>· compté automatiquement : ${words(x.ans)} mots</small>`:''}</span></label>`).join('')+`<div class="acts"><button type="button" class="btn" data-act="self" data-id="${id}">Valider ma note</button></div><p class="small">Pour une vraie correction, envoie aussi ta copie à Claude dans la conversation.</p>`;
+box.innerHTML=`<h5>Corrige-toi avec la grille</h5><p>La correction par Claude n'est pas disponible sur cette version du site. Relis ta copie à côté de la méthode et des exemples pratiques, puis coche honnêtement ce qui est réussi.</p>`+g.map((c,i)=>`<label><input type="checkbox" data-crit="${i}" ${i===0&&auto===1?'checked':''}> <span>${esc(c[0])} <small>(${c[1]} pts)</small>${i===0&&auto>=0?` <small>· compté automatiquement : ${words(x.ans)} mots</small>`:''}</span></label>`).join('')+`<div class="acts"><button type="button" class="btn" data-act="self" data-id="${id}">Valider ma note</button></div><p class="small">Pour une vraie correction, envoie aussi ta copie à Claude dans la conversation.</p>`;
 el.appendChild(box);box.scrollIntoView({block:'center'})}
 function selfDone(id){const e=EXO[id],g=GRID[e.kind==='resume'?'resume':'diss'],el=document.getElementById('exo-'+id);
 const ok=[...el.querySelectorAll('[data-crit]')].filter(c=>c.checked).map(c=>+c.dataset.crit);
@@ -1053,11 +1068,66 @@ save();update();drawExo(id);toast(`Copie corrigée : ${c.note}/20. Tâche coché
 }catch(z){err(id,z&&z.code==='rate_limited'?'Trop de demandes pour le moment. Réessaie dans quelques minutes.':z&&z.code==='not_granted'?'Autorise Claude à répondre depuis cette page pour avoir ta correction.':'La demande n\'a pas abouti. Réessaie.')}
 finally{b.disabled=false;b.textContent=old}}
 
-const VIEWS=['programme','fiches','fiche','methodes','exemples','entrainement','progres'];
+
+var LOG=[],RQ=[];
+fetch('qcm/logique.json').then(r=>r.json()).then(d=>{LOG=d;drawGQ()}).catch(()=>{});
+fetch('qcm/resume.json').then(r=>r.json()).then(d=>{RQ=d;drawRQ()}).catch(()=>{});
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function seeded(a,key){let h=0;for(const c of key)h=(h*31+c.charCodeAt(0))>>>0;a=a.slice();for(let i=a.length-1;i>0;i--){h=(h*1103515245+12345)>>>0;const j=h%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+function themeQs(){const out=[];const pools={};
+const add=(k,v)=>{(pools[k]=pools[k]||[]).push(v)};
+for(const f of FI){for(const d of f.d||[])add('def',d[0]);for(const x of f.s||[])add('sig',x[1]);for(const h of f.h||[])add('date',h[0]);for(const c of f.c||[])add('aut',c[1]);
+for(const sec of f.x||[])for(const b of sec.b)if(b.t){const hd=b.t[0].join('|');if(/^Date\|/.test(hd))b.t.slice(1).forEach(r=>add('date',r[0]));if(/^Sigle\|/.test(hd))b.t.slice(1).forEach(r=>add('sig',r[1]));if(/^(Notion|Terme)\|/.test(hd))b.t.slice(1).forEach(r=>add('def',r[0]))}}
+const mk=(q,good,k,f)=>{const o=shuf([...new Set((pools[k]||[]).filter(v=>v&&v!==good))]).slice(0,3);if(o.length<3)return;const ch=shuf([good,...o]);out.push({q,choix:ch,r:ch.indexOf(good),exp:`Thème ${f.n} : ${f.t}.`})};
+for(const f of FI){for(const d of f.d||[])mk(`Quel terme correspond à cette définition : « ${d[1]} » ?`,d[0],'def',f);
+for(const x of f.s||[])mk(`Que signifie le sigle ${x[0]} ?`,x[1],'sig',f);
+for(const h of f.h||[])mk(`À quelle date : « ${h[1]} » ?`,h[0],'date',f);
+for(const c of f.c||[])mk(`Qui a dit : « ${c[0]} » ?`,c[1],'aut',f);
+for(const sec of f.x||[])for(const b of sec.b)if(b.t){const hd=b.t[0].join('|');
+if(/^Date\|/.test(hd))b.t.slice(1).forEach(r=>mk(`À quelle date : « ${r[1]} » ?`,r[0],'date',f));
+if(/^Sigle\|/.test(hd))b.t.slice(1).forEach(r=>mk(`Que signifie ${r[0]} ?`,r[1],'sig',f));
+if(/^(Notion|Terme)\|/.test(hd))b.t.slice(1).forEach(r=>mk(`Quelle notion correspond à : « ${r[1]} » ?`,r[0],'def',f))}}
+return out}
+function logicQs(){return LOG.map(x=>{const ch=shuf([x.good,...x.bad]);return{q:x.q,choix:ch,r:ch.indexOf(x.good),exp:x.exp,logic:1}})}
+function newGQ(mode){if(!FI.length||!(LOG||[]).length)return;let qs;
+if(mode==='logique')qs=shuf(logicQs()).slice(0,30);
+else{const lq=shuf(logicQs()).slice(0,30);qs=shuf([...shuf(themeQs()).slice(0,100-lq.length),...lq])}
+const old=st.gq||{};st.gq={mode,qs,a:{},i:0,best:old.best||{}};save();drawGQ()}
+function drawGQ(){const box=document.getElementById('gq');if(!box)return;const g=st.gq;
+const start=`<div class="acts"><button type="button" class="btn" data-gq="grand">Grand quiz : 100 questions</button><button type="button" class="btn alt" data-gq="logique">Quiz de logique : 30 questions</button></div>`;
+const best=(g&&g.best)||{};const bl=(best.grand!=null?`Meilleur score au grand quiz : ${best.grand}/100. `:'')+(best.logique!=null?`Meilleur score au quiz de logique : ${best.logique}/30.`:'');
+if(!g||!g.qs){box.innerHTML=start+(bl?`<p>${bl}</p>`:'');return}
+const n=g.qs.length,done=Object.keys(g.a).length,good=g.qs.filter((x,i)=>g.a[i]===x.r).length;
+if(done>=n){const bad=g.qs.map((x,i)=>[x,i]).filter(([x,i])=>g.a[i]!==x.r);
+box.innerHTML=`<div class="gqbox"><p class="qscore">${good}/${n}</p><p>${good>=n*0.8?'Excellent travail.':good>=n*0.5?'Bien. Relis les fiches des questions ratées.':'Relis les fiches et la méthode, puis recommence.'} ${bl}</p>${bad.length?`<details><summary>Revoir mes ${bad.length} erreurs</summary>${bad.map(([x,i])=>`<p><b>${esc(x.q)}</b><br>Bonne réponse : ${esc(x.choix[x.r])}${x.exp?`<br><span class="why">${esc(x.exp)}</span>`:''}</p>`).join('')}</details>`:''}</div>`+start;return}
+const i=g.i,x=g.qs[i],a=g.a[i];
+box.innerHTML=`<div class="gqbox"><p><b>Question ${i+1}/${n}</b> · ${good} bonne${good>1?'s':''} sur ${done}</p><div class="gqbar"><i style="width:${Math.round(done/n*100)}%"></i></div>
+<p>${esc(x.q)}</p>${x.choix.map((c,j)=>{const cls=a===undefined?'':j===x.r?'good':j===a?'bad':'';return `<button type="button" class="ch ${cls}" data-gqa="${i}:${j}" ${a!==undefined?'disabled':''}>${esc(c)}</button>`}).join('')}
+${a!==undefined?`<div class="exp">${a===x.r?'Bonne réponse. ':'Mauvaise réponse. '}${esc(x.exp||'')}</div><div class="acts"><button type="button" class="btn" data-gqn="1">${i+1<n?'Question suivante':'Voir mon score'}</button></div>`:''}
+<div class="acts"><button type="button" class="btn alt" data-gqx="1">Abandonner et revenir au choix</button></div></div>`}
+function rqOpts(r,k,opts){return seeded(opts.map((o,j)=>({...o,j})),r.id+':'+k)}
+function drawRQ(){const box=document.getElementById('rq');if(!box)return;st.rq=st.rq||{};
+box.innerHTML=(RQ||[]).map(r=>{const s=st.rq[r.id]||{};const total=r.paras.length+1,done=Object.keys(s).length;const good=Object.entries(s).filter(([k,v])=>{const o=k==='g'?r.global.opts:r.paras[+k].opts;return o[v]&&o[v].ok}).length;
+const step=(k,txt,q,opts)=>{const ch=s[k];return `<div class="rqbox">${txt?`<div class="rqtxt">${esc(txt)}</div>`:''}<p><b>${esc(q)}</b></p>${rqOpts(r,k,opts).map(o=>{const cls=ch===undefined?'':o.ok?'good':o.j===ch?'bad':'';return `<button type="button" class="ch ${cls}" data-rqa="${r.id}:${k}:${o.j}" ${ch!==undefined?'disabled':''}>${esc(o.t)}</button>${ch!==undefined&&(o.ok||o.j===ch)?`<p class="why">${esc(o.why)}</p>`:''}`}).join('')}</div>`};
+let body='',open=true;
+r.paras.forEach((p,k)=>{if(!open)return;body+=step(String(k),p.txt,`Paragraphe ${k+1} : quel est le meilleur résumé ?`,p.opts);if(s[k]===undefined)open=false});
+if(open)body+=`<div class="rqtxt"><b>Le texte entier :</b><br>${r.paras.map(p=>esc(p.txt)).join('<br><br>')}</div>`+step('g','',r.global.q,r.global.opts);
+return `<details class="rqbox"${done&&done<total?' open':''}><summary><b>${esc(r.titre)}</b> · ${esc(r.theme)} · ${done===total?`terminé, ${good}/${total}`:done?`${done}/${total} réponses`:'à faire'}</summary>${body}${done===total?`<p class="qscore">${good}/${total}</p><div class="acts"><button type="button" class="btn alt" data-rqr="${r.id}">Recommencer ce texte</button></div>`:''}</details>`}).join('')}
+document.addEventListener('click',e=>{
+const g=e.target.closest('[data-gq]');if(g){newGQ(g.dataset.gq);return}
+const ga=e.target.closest('[data-gqa]');if(ga){const [i,j]=ga.dataset.gqa.split(':').map(Number);const q=st.gq;if(q.a[i]!==undefined)return;q.a[i]=j;
+if(Object.keys(q.a).length===q.qs.length){const sc=q.qs.filter((x,k)=>q.a[k]===x.r).length;q.best=q.best||{};q.best[q.mode]=Math.max(q.best[q.mode]||0,sc)}save();drawGQ();return}
+if(e.target.closest('[data-gqn]')){const q=st.gq;if(q.i+1<q.qs.length)q.i++;else q.i=q.qs.length-1;save();drawGQ();document.getElementById('grand-quiz').scrollIntoView({block:'start'});return}
+if(e.target.closest('[data-gqx]')){st.gq={best:(st.gq||{}).best||{}};save();drawGQ();return}
+const ra=e.target.closest('[data-rqa]');if(ra){const [id,k,j]=ra.dataset.rqa.split(':');st.rq=st.rq||{};const s=st.rq[id]=st.rq[id]||{};if(s[k]!==undefined)return;s[k]=+j;save();const det=ra.closest('details');drawRQ();const nd=[...document.querySelectorAll('#rq details')].find(d=>d.querySelector(`[data-rqa^="${id}:"]`));if(nd)nd.open=true;return}
+const rr=e.target.closest('[data-rqr]');if(rr){delete st.rq[rr.dataset.rqr];save();drawRQ();return}
+});
+const VIEWS=['programme','fiches','fiche','dissertation','resume','entrainement','progres'];
 function route(){const hs=decodeURIComponent(location.hash.slice(1));let v=hs||'programme',target=null;
 let m=hs.match(/^(fiche|quiz)-(\d+)$/);if(m){v='fiche';renderFiche(+m[2]);if(m[1]==='quiz')target='quizbox'}
-if(/^m-/.test(hs)){v='methodes';target=hs}
-if(/^x-/.test(hs)){v='exemples';target=hs}
+if(hs==='methodes'||hs==='exemples')v='dissertation';
+if(/^(m-dissert|x-d)/.test(hs)){v='dissertation';target=hs}
+if(/^(m-resume|x-r)/.test(hs)){v='resume';target=hs}
 if(/^d\d\d$/.test(hs)){v='programme';target=hs}
 if(!VIEWS.includes(v))v='programme';
 for(const el of document.querySelectorAll('.view'))el.hidden=el.dataset.v!==v;

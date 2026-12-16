@@ -34,11 +34,15 @@ La progression de chaque visiteur reste dans son navigateur : rien n'est envoyé
 
 ## À faire
 
-- [ ] Ajouter un « Cours complet » (champ `x`) aux autres fiches, en commençant par les thèmes les plus probables, selon le choix de l'utilisateur.
 - [ ] Décider quoi faire du sous-dossier `prepa-ena/` sur le PC : c'est une ancienne copie du dépôt (sans la correction du quiz). Il peut sans doute être supprimé, mais seulement avec l'accord de l'utilisateur.
 - [ ] Décider si `mobile-preview.html` (petite page qui affiche le site dans un cadre de téléphone, pour tester) doit être envoyé sur GitHub ou rester seulement sur le PC.
 
 ## Journal
+
+### 2026-12-16 (nuit) — Claude du projet (Claude Desktop)
+- Les 22 fiches ont maintenant un « Cours complet » (champ `x` dans `fiches.json`).
+- Onglets « Méthodes » et « Exemples pratiques » remplacés par deux onglets : « Dissertation » (méthode puis 2 exemples) et « Résumé » (méthode puis 2 exemples). Les anciens liens `#methodes`, `#exemples`, `#m-…` et `#x-…` mènent toujours au bon endroit.
+- Entraînement : « Grand quiz » (100 questions mélangeant les thèmes et 30 questions de logique, ou 30 questions de logique seules) et « QCM de résumé » (4 textes, un QCM par paragraphe puis un QCM sur le texte entier). Données dans `qcm/logique.json` et `qcm/resume.json`.
 
 ### 2026-12-16 (soir) — Claude du projet (Claude Desktop)
 - Fiche 1 (souveraineté alimentaire) : ajout d'un « Cours complet » détaillé, à partir d'une fiche trouvée par l'utilisateur (définitions, Nyéléni, chiffres mondiaux et sénégalais, politiques publiques, obstacles, solutions, rôle de l'administration, sujet type, dates, organismes, sources).
