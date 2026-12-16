@@ -49,9 +49,18 @@ Rôle du Claude de l'app mobile : faire les étapes 2 à 4 quand l'utilisateur n
 
 - [ ] Décider quoi faire du sous-dossier `prepa-ena/` sur le PC : c'est une ancienne copie du dépôt (sans la correction du quiz). Il peut sans doute être supprimé, mais seulement avec l'accord de l'utilisateur.
 - [ ] Décider si `mobile-preview.html` (petite page qui affiche le site dans un cadre de téléphone, pour tester) doit être envoyé sur GitHub ou rester seulement sur le PC.
+- [ ] Après la fusion du style épuré (pull request n°7) : mettre le nouvel `index.html` dans les fichiers source du projet Claude.
 - [ ] Après la fusion de la branche `claude/style-ludique` : mettre le nouvel `index.html` dans les fichiers source du projet Claude, pour que les deux versions restent identiques (voir « Décisions »).
 
 ## Journal
+
+### 2026-12-16 (nuit) — Claude Code (app mobile) : style épuré
+- À la demande de l'utilisateur (capture d'une appli d'apprentissage en exemple), le « style ludique » est remplacé par un **style épuré** : plus de boutons en relief ni d'ombres, des cartes plates et une seule couleur d'accent (le vert).
+- Bandeau du haut compact : titre, trois pastilles (⏳ jours restants, 🎯 % du plan, 🔥 jours complets) et une barre de niveau fine. Le texte d'introduction est passé en haut de l'onglet « Mon programme ».
+- Fiches, quiz et exercices en **cartes en liste** : icône à gauche (📄, ❓, ✍️), petit libellé, titre, état, et ✓ quand c'est réussi.
+- Sur téléphone, les onglets deviennent une **barre fixe en bas de l'écran**, avec des noms courts (Programme, Fiches, Dissert., Résumé, Quiz, Progrès). Sur ordinateur, ils restent en haut.
+- Seuls le style et l'affichage ont changé : contenu, données et progression enregistrée sont intacts. Les identifiants utilisés par le JavaScript sont conservés.
+- Vérifié par captures sur téléphone (mode clair et sombre) et sur ordinateur, plus un test : cocher une tâche, changer d'onglet, répondre au quiz. Aucune erreur.
 
 ### 2026-12-16 (fin de soirée) — Claude Code (app mobile)
 - `git pull` fait et carnet lu.
