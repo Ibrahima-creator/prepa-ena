@@ -34,10 +34,16 @@ La progression de chaque visiteur reste dans son navigateur : rien n'est envoyé
 
 ## À faire
 
+- [ ] Ajouter un « Cours complet » (champ `x`) aux autres fiches, en commençant par les thèmes les plus probables, selon le choix de l'utilisateur.
 - [ ] Décider quoi faire du sous-dossier `prepa-ena/` sur le PC : c'est une ancienne copie du dépôt (sans la correction du quiz). Il peut sans doute être supprimé, mais seulement avec l'accord de l'utilisateur.
 - [ ] Décider si `mobile-preview.html` (petite page qui affiche le site dans un cadre de téléphone, pour tester) doit être envoyé sur GitHub ou rester seulement sur le PC.
 
 ## Journal
+
+### 2026-12-16 (soir) — Claude du projet (Claude Desktop)
+- Fiche 1 (souveraineté alimentaire) : ajout d'un « Cours complet » détaillé, à partir d'une fiche trouvée par l'utilisateur (définitions, Nyéléni, chiffres mondiaux et sénégalais, politiques publiques, obstacles, solutions, rôle de l'administration, sujet type, dates, organismes, sources).
+- `fiches.json` : nouveau champ facultatif `x` (liste de parties `{h, b}` ; blocs `p` paragraphe, `l` liste, `t` tableau, `k` à retenir, `a` sources). `index.html` l'affiche en parties dépliables, en style sobre. Les autres fiches ne changent pas tant qu'elles n'ont pas de `x`.
+- Chiffres vérifiés : importations de riz 2024 (ANSD), objectifs de la DPG du 8 sept. 2026, SOFI 2026 (645 millions), PASS (150 milliards FCFA). Les autres sont marqués « à vérifier ».
 
 ### 2026-12-16 — Claude du projet (Claude Desktop)
 - `git pull` fait et carnet lu.
