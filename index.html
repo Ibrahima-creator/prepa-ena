@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Prépa ENA 2026</title>
 <meta name="claude:search" content="Site de révision pour l'écrit du concours de l'ENA : programme jour par jour à cocher, 22 fiches thèmes de culture générale avec définitions, repères, citations, chronologie et sujets corrigés, fiches méthode du résumé et de la dissertation, exercices corrigés et notés sur 20, quiz flash par thème et suivi des progrès. Onglets sur fond blanc avec bandeau vert, jaune et rouge, comme un carnet de préparation aux concours.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -274,124 +274,150 @@ li.exo{display:block!important;cursor:auto!important;background:var(--bg)!import
 .selfg label{display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-bottom:1px solid var(--line)}
 .selfg input{margin-top:4px;width:20px;height:20px;flex:none}
 
-/* ===== Style ludique : gros boutons en relief, cartes arrondies, couleurs du drapeau ===== */
-:root{--gdk:#006430;--rdk:#a8131a;--yb:#f5b800;--ydk:#c99700;--sh:light-dark(#d3dad4,#060a07);--soft-g:light-dark(#e3f5ea,#123a22);--soft-r:light-dark(#fde4e4,#3a1414);--soft-y:light-dark(#fff6c7,#332c0c)}
-h1,h2,h3{font-weight:900;letter-spacing:-.01em}
-header{background:radial-gradient(circle at 92% -20%,#22b061 0,transparent 50%),radial-gradient(circle at 0 120%,#006b32 0,transparent 55%),var(--g)}
-header h1{font-weight:900}
-.big{gap:10px}
-.big>div{background:rgba(255,255,255,.14);border-radius:20px;padding:12px 18px 14px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.18);text-align:center;min-width:110px}
-.big>div::before{display:block;font-size:26px;line-height:1;margin-bottom:4px}
-.big>div:nth-child(1)::before{content:"⏳"}.big>div:nth-child(2)::before{content:"🎯"}.big>div:nth-child(3)::before{content:"🔥"}
-.big div b{font-size:clamp(32px,6vw,54px)}
-@media(max-width:520px){.big{flex-wrap:nowrap;gap:8px}.big>div{flex:1 1 0;min-width:0;padding:10px 6px 12px}.big div span{font-size:12px;line-height:1.25;display:block}}
-.lvl{background:var(--bg);color:var(--ink);border-radius:22px;padding:18px 20px;box-shadow:0 6px 0 var(--gdk)}
-.lvl small{color:var(--mut);font-weight:600}
-.bar{height:20px;background:var(--line);margin-top:14px}
-.bar i{position:relative;background:linear-gradient(90deg,var(--yb),var(--y))}
-.bar i::after{content:"";position:absolute;left:10px;right:10px;top:4px;height:5px;border-radius:99px;background:rgba(255,255,255,.6)}
-.steps span{background:var(--card);color:var(--mut);font-weight:700;border:2px solid var(--line)}
-.steps span.on{background:var(--y);color:#111;border-color:var(--ydk)}
+/* ===== Style épuré : cartes en liste, bandeau compact, barre de navigation en bas sur téléphone ===== */
+:root{--soft-g:light-dark(#e3f5ea,#123a22);--soft-r:light-dark(#fde4e4,#3a1414);--card:light-dark(#f2f4f2,#1c231e)}
+h1,h2,h3{font-weight:800;letter-spacing:-.01em}
+.vh{font-size:clamp(24px,4vw,34px)}
+.lead2{font-size:15px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-nav.tabs{gap:6px;padding-block:8px;box-shadow:0 2px 0 var(--line);border-bottom:0}
-nav.tabs a{display:inline-flex;align-items:center;gap:6px;font:800 15px Nunito,sans-serif;padding:8px 14px;border:2px solid transparent;border-radius:14px;min-height:44px}
-nav.tabs a:hover{background:var(--card)}
-nav.tabs a.on{color:var(--gd);background:var(--soft-g);border-color:var(--g);border-bottom-color:var(--g)}
-.ti{font-size:19px;line-height:1}
+/* Bandeau du haut */
+header{background:var(--g)}
+.flag{height:4px}
+.appbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 16px;padding:16px max(5vw,16px) 0;max-width:1240px;margin:0 auto}
+.appbar h1{font-size:clamp(22px,4vw,30px);font-weight:800}
+.big{display:flex;gap:8px;flex-wrap:nowrap}
+.big>div{display:inline-flex;align-items:center;gap:6px;background:rgba(0,0,0,.2);border-radius:12px;padding:7px 12px}
+.big>div i{font-style:normal;font-size:17px;line-height:1}
+.big div b{display:inline;font:800 18px/1 Nunito,system-ui,sans-serif}
+.lvl{background:none;color:#fff;border-radius:0;padding:14px max(5vw,16px) 16px;max-width:1240px;margin:0 auto;box-shadow:none}
+.lvl h3{display:inline;font:700 14px Inter,sans-serif}
+.lvl small{display:inline;color:#d6efe0;font-size:13px;margin-left:8px}
+.bar{height:10px;background:rgba(0,0,0,.22);border-radius:99px;margin-top:8px}
+.bar i{background:var(--y)}
+.steps{display:none}
 
-.btn,.reset{font:800 15px Nunito,sans-serif;letter-spacing:.02em;border-radius:14px;padding:10px 18px;border:0;box-shadow:0 4px 0 var(--gdk);transition:transform .08s,box-shadow .08s}
-.btn:hover{filter:brightness(1.06)}
-.btn:active,.reset:active{transform:translateY(4px);box-shadow:none}
-.btn.alt{background:var(--bg);color:var(--gd);border:2px solid var(--line);box-shadow:0 4px 0 var(--line)}
-.reset{background:var(--bg);color:var(--r);border:2px solid var(--line);box-shadow:0 4px 0 var(--line)}
+/* Onglets : en haut sur ordinateur */
+nav.tabs{gap:4px;padding:6px max(5vw,16px);box-shadow:none;border-bottom:1px solid var(--line)}
+nav.tabs a{display:inline-flex;align-items:center;gap:8px;font:600 15px Inter,sans-serif;padding:8px 14px;border:0;border-radius:12px;min-height:44px;color:var(--mut)}
+nav.tabs a:hover{background:var(--card);color:var(--ink)}
+nav.tabs a.on{color:var(--gd);background:var(--soft-g)}
+.ti{font-size:18px;line-height:1}
+.sh{display:none}
 
-nav button{font:800 14px Nunito,sans-serif;border:2px solid var(--line);background:var(--bg);border-radius:16px;padding:8px 14px;box-shadow:0 4px 0 var(--line);margin-bottom:4px;transition:transform .08s,box-shadow .08s}
-nav button:active{transform:translateY(4px);box-shadow:none}
-nav button.today{border-color:var(--g);box-shadow:0 4px 0 var(--g)}
-nav button.full{box-shadow:0 4px 0 var(--gdk)}
+/* Onglets : barre fixe en bas sur téléphone */
+@media(max-width:760px){
+nav.tabs{position:fixed;top:auto;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;padding:6px 4px calc(6px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line);border-bottom:0;z-index:8;overflow:visible}
+nav.tabs a{flex-direction:column;justify-content:center;gap:3px;font:600 11px/1.1 Inter,sans-serif;padding:6px 0;min-height:52px;text-align:center}
+.ti{font-size:21px}
+.lg{display:none}.sh{display:inline}
+body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+html{scroll-padding-top:12px}
+.toast{bottom:calc(88px + env(safe-area-inset-bottom))}
+}
 
-.quiz button.ch,#gq button.ch,#rq button.ch{font:600 16px Inter,sans-serif;border:2px solid var(--line);border-radius:14px;padding:12px 16px;margin-top:8px;box-shadow:0 4px 0 var(--line);transition:transform .08s,box-shadow .08s,background .15s}
-.quiz button.ch:not(:disabled):hover,#gq button.ch:not(:disabled):hover,#rq button.ch:not(:disabled):hover{background:var(--card);border-color:light-dark(#b9c4bb,#3d4a41)}
-.quiz button.ch:not(:disabled):active,#gq button.ch:not(:disabled):active,#rq button.ch:not(:disabled):active{transform:translateY(4px);box-shadow:none}
-.quiz button.ch:disabled,#gq button.ch:disabled,#rq button.ch:disabled{cursor:default}
-.quiz button.ch:disabled:not(.good):not(.bad),#gq button.ch:disabled:not(.good):not(.bad),#rq button.ch:disabled:not(.good):not(.bad){opacity:.55}
-.quiz button.ch.good,#gq button.ch.good,#rq button.ch.good{background:var(--soft-g);border-color:var(--g);box-shadow:0 4px 0 var(--g);color:var(--gd);font-weight:700}
-.quiz button.ch.bad,#gq button.ch.bad,#rq button.ch.bad{background:var(--soft-r);border-color:var(--r);box-shadow:0 4px 0 var(--r);color:light-dark(#9c1016,#ff8a8f);font-weight:700}
-button.ch.good::after{content:" ✓";font-weight:900}button.ch.bad::after{content:" ✗";font-weight:900}
+/* Cartes en liste (fiches, quiz, exercices) */
+.grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:10px}
+.tcard{display:grid;grid-template-columns:44px minmax(0,1fr) 24px;gap:14px;align-items:center;background:var(--card);border:1px solid transparent;border-radius:16px;padding:14px 16px;min-height:0;box-shadow:none;transition:border-color .15s}
+.tcard:hover{border-color:var(--line);transform:none;box-shadow:none}
+.tcard.ok{background:var(--card);border-color:transparent;box-shadow:none}
+.tcard .ic{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--bg);font-size:22px;line-height:1}
+.tcard small{font-size:13px;font-weight:500;color:var(--mut)}
+.tcard b{font:700 17px/1.25 Nunito,system-ui,sans-serif;margin:2px 0}
+.tcard .st{font-size:13px;font-weight:500}
+.tcard.ok::after{content:"✓";color:var(--gd);font:900 24px/1 Nunito,sans-serif}
 
-.tcard{background:var(--bg);border:2px solid var(--line);border-radius:20px;padding:16px;box-shadow:0 5px 0 var(--line);transition:transform .12s,box-shadow .12s}
-.tcard:hover{transform:translateY(-3px);box-shadow:0 8px 0 var(--line)}
-.tcard.ok{border-color:var(--g);box-shadow:0 5px 0 var(--g);background:var(--soft-g)}
-
-.cards2 div,.sujet,.quiz .qq,.gqbox,.rqbox,.bil,.cours details,.conn div,.cmp>div{border:2px solid var(--line);border-radius:16px}
-.cours details[open]{border-color:var(--g)}
-.cours summary{font-family:Nunito,sans-serif;font-weight:800}
-blockquote{border-radius:14px}
-.fiche h3{border-bottom:0;padding-bottom:0}
-.fiche h3 span{border-radius:12px;width:34px;height:34px;box-shadow:0 3px 0 var(--gdk)}
-
-ul.tasks li{background:var(--bg);border:2px solid var(--line);border-radius:16px;box-shadow:0 3px 0 var(--line);transition:background .15s,border-color .15s}
-ul.tasks li.done{background:var(--soft-g);border-color:var(--g);box-shadow:0 3px 0 var(--g)}
-ul.tasks input{width:26px;height:26px}
-.pts{background:var(--soft-y);color:light-dark(#6b5200,#ffe46b);border-radius:99px;padding:2px 10px;font-weight:800}
-.pts::before{content:"⚡ "}
-.day.is-today .tag{box-shadow:0 3px 0 var(--rdk);font-weight:800}
-.day .tag{font-weight:700}
-
-.mast a{border:2px solid var(--line);border-radius:12px;box-shadow:0 3px 0 var(--line);font-family:Nunito,sans-serif;font-weight:900}
-.mast a.ok{box-shadow:0 3px 0 var(--gdk)}.mast a.mid{box-shadow:0 3px 0 var(--ydk)}
-
-.badge{border:2px solid var(--line);border-radius:18px;padding:14px;box-shadow:0 4px 0 var(--line);background:var(--bg)}
-.badge::before{content:"🔒";display:block;font-size:28px;line-height:1;margin-bottom:6px;filter:grayscale(1);opacity:.6}
-.badge.got{background:var(--soft-y);border-color:var(--yb);box-shadow:0 4px 0 var(--yb)}
-.badge.got::before{content:"🏅";filter:none;opacity:1}
-.bbar,.gqbar{height:12px;border-radius:99px}.bbar i,.gqbar i{border-radius:99px;background:linear-gradient(90deg,var(--g),#22b061)}
-.badge-n{font-weight:800}
-
-.track,.track i{border-radius:99px}
-textarea,.row input{border:2px solid var(--line);border-radius:14px}
-textarea:focus,.row input:focus{border-color:var(--g);outline:0}
-li.exo{border-radius:18px!important}
+/* Programme du jour */
+nav.scroll{border-bottom:0;padding-block:12px 4px}
+nav button{font:600 14px Inter,sans-serif;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:8px 14px;box-shadow:none;margin-bottom:0}
+nav button.today{border-color:var(--g);box-shadow:none}
+nav button.full{background:var(--g);color:#fff;border-color:var(--g);box-shadow:none}
+.day{padding-block:24px}
+.day h2{font-size:clamp(22px,3.5vw,30px)}
+.day .tag{font-size:12px;font-weight:600;box-shadow:none}
+.day.is-today .tag{box-shadow:none}
+.ring svg{width:52px;height:52px}
+.ring b{font-size:19px}
+ul.tasks li{grid-template-columns:auto minmax(0,1fr) auto;background:var(--card);border:1px solid transparent;border-radius:16px;padding:14px 16px;box-shadow:none}
+ul.tasks li.done{background:var(--card);border-color:var(--g);box-shadow:none}
+ul.tasks input{width:24px;height:24px}
+.cat{display:block;font-size:12px;font-weight:500;color:var(--mut);margin:0 0 2px}
+.t{font:700 17px/1.3 Nunito,system-ui,sans-serif}
+.pts{background:none;color:var(--mut);border:1px solid var(--line);border-radius:99px;padding:2px 9px;font:600 12px Inter,sans-serif}
+.pts::before{content:none}
+li.exo{border:1px solid var(--g)!important;border-radius:16px!important}
 li.exo[hidden]{display:none!important}
-.key{border-radius:18px}
 
-.toast{background:var(--g);color:#fff;border-radius:16px;font:800 16px Nunito,sans-serif;padding:14px 22px;box-shadow:0 5px 0 var(--gdk);transform:translate(-50%,20px);transition:opacity .25s,transform .25s cubic-bezier(.3,1.6,.6,1)}
-.toast.on{transform:translate(-50%,0)}
-@media(prefers-reduced-motion:reduce){.tcard:hover{transform:none}*{animation:none!important}}
+/* Boutons */
+.btn,.reset{font:700 15px Inter,sans-serif;letter-spacing:0;border-radius:12px;padding:10px 16px;box-shadow:none;transition:background .15s}
+.btn{border:1px solid var(--g)}
+.btn:hover{filter:brightness(1.06)}
+.btn.alt{background:transparent;color:var(--gd);border:1px solid var(--line);box-shadow:none}
+.reset{background:transparent;color:var(--r);border:1px solid var(--line)}
+
+/* Quiz */
+.quiz button.ch,#gq button.ch,#rq button.ch{font:500 16px Inter,sans-serif;border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-top:8px;box-shadow:none}
+.quiz button.ch:not(:disabled):hover,#gq button.ch:not(:disabled):hover,#rq button.ch:not(:disabled):hover{background:var(--card)}
+.quiz button.ch:disabled:not(.good):not(.bad),#gq button.ch:disabled:not(.good):not(.bad),#rq button.ch:disabled:not(.good):not(.bad){opacity:.55}
+.quiz button.ch.good,#gq button.ch.good,#rq button.ch.good{background:var(--soft-g);border-color:var(--g);color:var(--gd);font-weight:600}
+.quiz button.ch.bad,#gq button.ch.bad,#rq button.ch.bad{background:var(--soft-r);border-color:var(--r);color:light-dark(#9c1016,#ff8a8f);font-weight:600}
+button.ch.good::after{content:" ✓"}button.ch.bad::after{content:" ✗"}
+
+/* Fiches et blocs de contenu */
+.cards2 div,.sujet,.quiz .qq,.gqbox,.rqbox,.bil,.cours details,.conn div,.cmp>div{border:0;border-radius:14px}
+.cours details{border:1px solid transparent}
+.cours details[open]{border-color:var(--line)}
+.cours summary{font-family:Nunito,sans-serif;font-weight:700}
+.fiche h3{border-bottom:0;padding-bottom:0}
+.fiche h3 span{width:30px;height:30px;border-radius:50%;box-shadow:none}
+blockquote{border-radius:12px}
+.key{border-radius:14px}
+
+/* Progrès */
+.mast a{border:0;border-radius:10px;box-shadow:none;font-weight:800}
+.badge{border:1px solid transparent;border-radius:16px;padding:14px;box-shadow:none;background:var(--card)}
+.badge::before{content:"🔒";display:block;font-size:22px;line-height:1;margin-bottom:6px;filter:grayscale(1);opacity:.5}
+.badge.got{background:var(--card);border-color:var(--g);box-shadow:none}
+.badge.got::before{content:"🏅";filter:none;opacity:1}
+.bbar,.gqbar{height:8px;border-radius:99px}.bbar i,.gqbar i{border-radius:99px;background:var(--g)}
+.track,.track i{border-radius:99px}
+textarea,.row input{border:1px solid var(--line);border-radius:12px}
+textarea:focus,.row input:focus{border-color:var(--g);outline:0}
+
+.toast{background:var(--ink);color:var(--bg);border-radius:12px;font:600 15px Inter,sans-serif;box-shadow:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
 <body>
 <header>
 <div class="flag"><i></i><i></i><i></i></div>
-<div class="band wrap">
+<div class="appbar">
 <h1>Objectif admissible</h1>
-<p>Six jours de travail jusqu'à l'écrit du dimanche 20 décembre : résumé de texte et dissertation de culture générale. Coche chaque tâche faite, gagne des points et monte de niveau. Chaque case cochée te rapproche de l'admissibilité, in shā' Allāh.</p>
-<div class="hero">
 <div class="big">
-<div><b id="jx">J-6</b><span>avant l'écrit</span></div>
-<div><b id="pct">0%</b><span>du plan accompli</span></div>
-<div><b id="streak">0</b><span>jours complets</span></div>
+<div title="Jours avant l'écrit"><i aria-hidden="true">⏳</i><b id="jx">J-6</b><span class="sr">avant l'écrit</span></div>
+<div title="Part du plan accomplie"><i aria-hidden="true">🎯</i><b id="pct">0%</b><span class="sr">du plan accompli</span></div>
+<div title="Jours complets"><i aria-hidden="true">🔥</i><b id="streak">0</b><span class="sr">jours complets</span></div>
+</div>
 </div>
 <div class="lvl">
-<h3 id="lvlName">Niveau 1 · Débutant motivé</h3>
-<small id="lvlNext">0 points, encore 40 pour le niveau suivant</small>
+<h3 id="lvlName">Niveau 1 · Débutant motivé</h3><small id="lvlNext">0 points, encore 40 pour le niveau suivant</small>
 <div class="bar"><i id="xpBar" style="width:0%"></i></div>
 <div class="steps" id="lvlSteps"></div>
 </div>
-</div>
-</div>
 </header>
+<div id="vtop"></div>
 
 <nav class="tabs" id="tabs" aria-label="Sections">
-<a href="#programme" data-t="programme"><span class="ti" aria-hidden="true">📅</span>Mon programme</a>
-<a href="#fiches" data-t="fiches"><span class="ti" aria-hidden="true">📚</span>Fiches thèmes</a>
-<a href="#dissertation" data-t="dissertation"><span class="ti" aria-hidden="true">✍️</span>Dissertation</a>
-<a href="#resume" data-t="resume"><span class="ti" aria-hidden="true">📝</span>Résumé</a>
-<a href="#entrainement" data-t="entrainement"><span class="ti" aria-hidden="true">🎯</span>Entraînement</a>
-<a href="#progres" data-t="progres"><span class="ti" aria-hidden="true">🏆</span>Mes progrès</a>
+<a href="#programme" data-t="programme"><span class="ti" aria-hidden="true">📅</span><span class="lg">Mon programme</span><span class="sh" aria-hidden="true">Programme</span></a>
+<a href="#fiches" data-t="fiches"><span class="ti" aria-hidden="true">📚</span><span class="lg">Fiches thèmes</span><span class="sh" aria-hidden="true">Fiches</span></a>
+<a href="#dissertation" data-t="dissertation"><span class="ti" aria-hidden="true">✍️</span><span class="lg">Dissertation</span><span class="sh" aria-hidden="true">Dissert.</span></a>
+<a href="#resume" data-t="resume"><span class="ti" aria-hidden="true">📝</span><span class="lg">Résumé</span><span class="sh" aria-hidden="true">Résumé</span></a>
+<a href="#entrainement" data-t="entrainement"><span class="ti" aria-hidden="true">🎯</span><span class="lg">Entraînement</span><span class="sh" aria-hidden="true">Quiz</span></a>
+<a href="#progres" data-t="progres"><span class="ti" aria-hidden="true">🏆</span><span class="lg">Mes progrès</span><span class="sh" aria-hidden="true">Progrès</span></a>
 </nav>
 
 <div class="view" data-v="programme">
+<div class="wrap" style="padding:16px max(5vw,16px) 0"><p class="lead2" style="margin:0">Six jours de travail jusqu'à l'écrit du dimanche 20 décembre : résumé de texte et dissertation de culture générale. Coche chaque tâche faite, gagne des points et monte de niveau. Chaque case cochée te rapproche de l'admissibilité, in shā' Allāh.</p></div>
 <nav class="scroll" id="nav" aria-label="Jours"></nav>
 <main class="band wrap" id="days" style="padding-top:0"></main>
 <section class="band rules" id="regles">
@@ -1218,16 +1244,16 @@ if(!VIEWS.includes(v))v='programme';
 for(const el of document.querySelectorAll('.view'))el.hidden=el.dataset.v!==v;
 for(const a of document.querySelectorAll('#tabs a'))a.classList.toggle('on',a.dataset.t===v||(v==='fiche'&&a.dataset.t==='fiches'));
 const t=target&&document.getElementById(target);
-if(t)setTimeout(()=>t.scrollIntoView(),30);else if(hs)document.getElementById('tabs').scrollIntoView();}
+if(t)setTimeout(()=>t.scrollIntoView(),30);else if(hs)document.getElementById('vtop').scrollIntoView();}
 addEventListener('hashchange',route);
 function qstate(n){const q=(st.quiz||{})[n];if(!q)return{cls:'',txt:'Quiz à faire'};const sc=q.raw!=null?`${q.raw}/${q.tot||100}`:`${q.best||0}/10`;return(q.best||0)>=8?{cls:'ok',txt:`Maîtrisé · meilleur score ${sc}`}:q.ord&&q.raw==null?{cls:'',txt:`Quiz en cours : ${Object.keys(q.a||{}).length}/${q.ord.length} réponses`}:{cls:'mid',txt:`Quiz : ${sc}, à retravailler`}}
 function renderExtra(){
 if(FI.length){
-$('#tgrid').innerHTML=FI.map(f=>{const s=qstate(f.n);return `<a class="tcard ${s.cls==='ok'?'ok':''}" href="#fiche-${f.n}"><small>Thème ${f.n} / 22${f.pdf?' · ton PDF':''}</small><b>${esc(f.t)}</b><span class="st">${s.txt}</span></a>`}).join('');
-$('#qgrid').innerHTML=FI.map(f=>{const s=qstate(f.n);return `<a class="tcard ${s.cls==='ok'?'ok':''}" href="#quiz-${f.n}"><small>Thème ${f.n}</small><b>${esc(f.t)}</b><span class="st">${s.txt}</span></a>`}).join('');
+$('#tgrid').innerHTML=FI.map(f=>{const s=qstate(f.n);return `<a class="tcard ${s.cls==='ok'?'ok':''}" href="#fiche-${f.n}"><span class="ic" aria-hidden="true">📄</span><span><small>Thème ${f.n} / 22${f.pdf?' · ton PDF':''}</small><b>${esc(f.t)}</b><span class="st">${s.txt}</span></span></a>`}).join('');
+$('#qgrid').innerHTML=FI.map(f=>{const s=qstate(f.n);return `<a class="tcard ${s.cls==='ok'?'ok':''}" href="#quiz-${f.n}"><span class="ic" aria-hidden="true">❓</span><span><small>Thème ${f.n}</small><b>${esc(f.t)}</b><span class="st">${s.txt}</span></span></a>`}).join('');
 $('#mast').innerHTML=FI.map(f=>{const s=qstate(f.n);return `<a class="${s.cls}" href="#fiche-${f.n}" title="${esc(f.t)}" aria-label="Thème ${f.n} : ${esc(f.t)}, ${s.txt}">${f.n}</a>`}).join('');}
 $('#mastN').textContent=mastered().length;
-$('#exgrid').innerHTML=Object.keys(EXO).map(id=>{const e=EXO[id],x=st.ex[id]||{},d=DAYS.find(d=>d.tasks.some(t=>t[0]===id));return `<button type="button" class="tcard ${x.corr?'ok':''}" data-goexo="${id}" style="text-align:left;font:inherit;cursor:pointer;width:100%"><small>${d.name}</small><b>${e.title}</b><span class="st">${x.corr?'Corrigé : '+esc(x.corr.note)+'/20':'À faire'}</span></button>`}).join('');
+$('#exgrid').innerHTML=Object.keys(EXO).map(id=>{const e=EXO[id],x=st.ex[id]||{},d=DAYS.find(d=>d.tasks.some(t=>t[0]===id));return `<button type="button" class="tcard ${x.corr?'ok':''}" data-goexo="${id}" style="text-align:left;font:inherit;cursor:pointer;width:100%"><span class="ic" aria-hidden="true">✍️</span><span><small>${d.name}</small><b>${e.title}</b><span class="st">${x.corr?'Corrigé : '+esc(x.corr.note)+'/20':'À faire'}</span></span></button>`}).join('');
 const bl=DAYS.filter(d=>(st.notes[d.id]||'').trim());
 $('#bilans').innerHTML=bl.length?bl.map(d=>`<div class="bil"><b>${d.name}</b>${esc(st.notes[d.id])}</div>`).join(''):'<p class="lead2">Tes bilans du soir apparaîtront ici.</p>';
 const fm=location.hash.match(/^#(?:fiche|quiz)-(\d+)$/);if(fm&&!document.getElementById('fiche').contains(document.activeElement))drawQuiz(+fm[1]);

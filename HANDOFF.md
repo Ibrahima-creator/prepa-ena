@@ -32,13 +32,41 @@ La progression de chaque visiteur reste dans son navigateur : rien n'est envoyé
 - Modifications du dépôt par le Claude du projet : une branche `claude/…`, une pull request, puis fusion sur `main` après l'accord de l'utilisateur.
 - Un quiz de secours fonctionne hors ligne, avec un délai d'attente (correction fusionnée dans `main`).
 
+## Méthode de travail (convenue avec l'utilisateur)
+
+Attention aux mots : **`git pull`** = récupérer la dernière version (au début) ; **pull request** = proposer ses changements pour `main` (à la fin).
+
+1. **Contenu** : le Claude du projet Desktop rédige (fiches, sujets, corrigés, quiz), car c'est lui qui a les documents de préparation.
+2. **Intégration** : le Claude qui modifie les fichiers commence par `git pull`, puis intègre le contenu au site.
+3. **Aperçu** : l'utilisateur regarde le résultat avec Live Server dans VS Code avant toute publication. (Ouvrir `index.html` directement par double-clic ne suffit pas : le site charge `fiches.json` et `qcm/`, il lui faut un serveur.)
+4. **Publication** : le Claude qui a fait les changements les envoie sur une branche `claude/…` et ouvre une pull request vers `main`. Pas besoin de passer par un autre Claude pour publier.
+5. **Validation** : l'utilisateur clique « Merge » sur GitHub ; GitHub Pages met le site à jour tout seul.
+6. **Règle d'or** : un seul Claude à la fois sur un même fichier, pour éviter les conflits.
+
+Rôle du Claude de l'app mobile : faire les étapes 2 à 4 quand l'utilisateur n'est pas devant son PC, ou relire une pull request avant la fusion.
+
 ## À faire
 
 - [ ] Décider quoi faire du sous-dossier `prepa-ena/` sur le PC : c'est une ancienne copie du dépôt (sans la correction du quiz). Il peut sans doute être supprimé, mais seulement avec l'accord de l'utilisateur.
 - [ ] Décider si `mobile-preview.html` (petite page qui affiche le site dans un cadre de téléphone, pour tester) doit être envoyé sur GitHub ou rester seulement sur le PC.
+- [ ] Après la fusion du style épuré (pull request n°7) : mettre le nouvel `index.html` dans les fichiers source du projet Claude.
 - [ ] Après la fusion de la branche `claude/style-ludique` : mettre le nouvel `index.html` dans les fichiers source du projet Claude, pour que les deux versions restent identiques (voir « Décisions »).
 
 ## Journal
+
+### 2026-12-16 (nuit) — Claude Code (app mobile) : style épuré
+- À la demande de l'utilisateur (capture d'une appli d'apprentissage en exemple), le « style ludique » est remplacé par un **style épuré** : plus de boutons en relief ni d'ombres, des cartes plates et une seule couleur d'accent (le vert).
+- Bandeau du haut compact : titre, trois pastilles (⏳ jours restants, 🎯 % du plan, 🔥 jours complets) et une barre de niveau fine. Le texte d'introduction est passé en haut de l'onglet « Mon programme ».
+- Fiches, quiz et exercices en **cartes en liste** : icône à gauche (📄, ❓, ✍️), petit libellé, titre, état, et ✓ quand c'est réussi.
+- Sur téléphone, les onglets deviennent une **barre fixe en bas de l'écran**, avec des noms courts (Programme, Fiches, Dissert., Résumé, Quiz, Progrès). Sur ordinateur, ils restent en haut.
+- Seuls le style et l'affichage ont changé : contenu, données et progression enregistrée sont intacts. Les identifiants utilisés par le JavaScript sont conservés.
+- Vérifié par captures sur téléphone (mode clair et sombre) et sur ordinateur, plus un test : cocher une tâche, changer d'onglet, répondre au quiz. Aucune erreur.
+
+### 2026-12-16 (fin de soirée) — Claude Code (app mobile)
+- `git pull` fait et carnet lu.
+- Ajouté la section « Méthode de travail » convenue avec l'utilisateur.
+- Vérifié : tous les fichiers de données (`fiches.json`, `qcm/*.json`, `qcm/themes/*.json`) sont lisibles, sans erreur.
+- Aucun changement au site lui-même.
 
 ### 2026-12-16 (soir, suite) — Claude du projet (Claude Desktop)
 - Le quiz de chaque fiche passe de 10 à 100 questions (demande de l'utilisateur), dont 45 difficiles : questions pièges, ordre chronologique, calculs d'écart, place d'une idée dans un plan, partie du cours (obstacles, solutions, limites, administration).
