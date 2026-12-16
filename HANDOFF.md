@@ -47,7 +47,7 @@ La progression de chaque visiteur reste dans son navigateur : rien n'est envoyé
 - Corrigé au passage : un cadre vert vide s'affichait sous chaque tâche « Faire l'exercice » (règle `li.exo[hidden]`).
 - Vérifié par captures d'écran sur ordinateur (1280 px) et sur téléphone (390 px), en mode clair et en mode sombre, y compris une fiche avec son quiz flash.
 - Sur téléphone, les trois compteurs du haut (⏳ 🎯 🔥) tiennent maintenant sur une seule ligne.
-- Travail sur la branche `claude/style-ludique`, à fusionner après l'accord de l'utilisateur.
+- Branche `claude/style-ludique` fusionnée dans `main` par l'utilisateur (pull request n°5). Le nouveau style est en ligne sur GitHub Pages (vérifié).
 
 ### 2026-12-16 (nuit) — Claude du projet (Claude Desktop)
 - Les 22 fiches ont maintenant un « Cours complet » (champ `x` dans `fiches.json`).
