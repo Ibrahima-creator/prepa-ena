@@ -40,6 +40,11 @@ La progression de chaque visiteur reste dans son navigateur : rien n'est envoyé
 
 ## Journal
 
+### 2026-12-16 (soir, suite) — Claude du projet (Claude Desktop)
+- Le quiz de chaque fiche passe de 10 à 100 questions (demande de l'utilisateur), dont 45 difficiles : questions pièges, ordre chronologique, calculs d'écart, place d'une idée dans un plan, partie du cours (obstacles, solutions, limites, administration).
+- Questions dans `qcm/themes/1.json` à `22.json`, produites à partir de `fiches.json`. La progression garde seulement l'ordre et les réponses. Thème maîtrisé : 80/100 (anciens scores sur 10 conservés).
+- Correction : le mélange des réponses (fonction `seeded`) favorisait toujours la même position ; c'est corrigé, ce qui touche aussi les QCM de résumé.
+
 ### 2026-12-16 — Claude Code (VS Code) : style ludique
 - À la demande de l'utilisateur, nouveau look « appli d'apprentissage » inspiré des applis comme Duolingo, mais avec une identité propre aux couleurs du drapeau sénégalais : boutons en relief, cartes arrondies, onglets avec icônes, compteurs avec ⏳ 🎯 🔥, badges 🏅 / 🔒, réponses de quiz en vert ✓ ou rouge ✗.
 - Titres et boutons en police Nunito (plus ronde). Le texte courant reste en Inter, pour la lecture des cours.
