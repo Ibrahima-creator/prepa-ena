@@ -1098,18 +1098,19 @@ ${q.qs.map((x,i)=>`<div class="qq"><p>${i+1}. ${esc(x.q)}</p>${x.choix.map((c,j)
 async function newQuiz(n,b){const f=FI.find(x=>x.n===n);const s=await getSample();const pe=document.querySelector(`[data-qerr="${n}"]`);
 if(!s){const qs=offlineQuiz(n);if(!qs){if(pe)pe.textContent='Pas assez de données dans cette fiche pour un quiz.';return}const old=(st.quiz||{})[n]||{};st.quiz[n]={qs,a:{},best:old.best||0};save();drawQuiz(n);return}
 b.disabled=true;b.textContent='Préparation du quiz…';
-try{const v=await s.json(`Tu prépares un candidat au concours de l'ENA du Sénégal (culture générale). À partir UNIQUEMENT de la fiche ci-dessous, écris 10 questions à choix multiple variées (définitions, dates, textes juridiques, sigles, enjeux, citations), de difficulté progressive, en français simple. 4 choix par question, une seule bonne réponse, placée à une position différente selon les questions. Ajoute une explication courte d'une phrase.\nFiche :\n${JSON.stringify(f)}\nRéponds uniquement en JSON : {"questions":[{"q":string,"choix":[string,string,string,string],"r":number (index 0-3 de la bonne réponse),"exp":string}]}`,{modelTier:'default'});
+try{const v=await Promise.race([new Promise((_,rj)=>setTimeout(()=>rj(new Error('lent')),25000)),s.json(`Tu prépares un candidat au concours de l'ENA du Sénégal (culture générale). À partir UNIQUEMENT de la fiche ci-dessous, écris 10 questions à choix multiple variées (définitions, dates, textes juridiques, sigles, enjeux, citations), de difficulté progressive, en français simple. 4 choix par question, une seule bonne réponse, placée à une position différente selon les questions. Ajoute une explication courte d'une phrase.\nFiche :\n${JSON.stringify(f)}\nRéponds uniquement en JSON : {"questions":[{"q":string,"choix":[string,string,string,string],"r":number (index 0-3 de la bonne réponse),"exp":string}]}`,{modelTier:'default'})]);
 const qs=(v.questions||[]).filter(x=>x&&x.q&&Array.isArray(x.choix)&&x.choix.length>=2&&Number.isInteger(x.r)).slice(0,10);
 if(qs.length<5)throw new Error('peu');
 const old=(st.quiz||{})[n]||{};st.quiz[n]={qs,a:{},best:old.best||0};save();drawQuiz(n)}
-catch(z){if(pe)pe.textContent=z&&z.code==='rate_limited'?'Trop de demandes. Réessaie dans quelques minutes.':'Le quiz n\'a pas pu être préparé. Réessaie.';b.disabled=false;b.textContent='Lancer le quiz'}}
+catch(z){const off=offlineQuiz(n);if(off){const old=(st.quiz||{})[n]||{};st.quiz[n]={qs:off,a:{},best:old.best||0};save();drawQuiz(n);return}if(pe)pe.textContent=z&&z.code==='rate_limited'?'Trop de demandes. Réessaie dans quelques minutes.':'Le quiz n\'a pas pu être préparé. Réessaie.';b.disabled=false;b.textContent='Lancer le quiz'}}
 function answer(n,i,j){const q=st.quiz[n];if(!q||q.a[i]!==undefined)return;q.a={...q.a,[i]:j};
 const done=Object.keys(q.a).length;if(done===q.qs.length){const good=q.qs.filter((x,k)=>q.a[k]===x.r).length;const was=(q.best||0)>=8;q.best=Math.max(q.best||0,good);
 if(good>=8&&!was)toast(`Thème ${n} maîtrisé ! +5 points`);else toast(`Quiz terminé : ${good}/${q.qs.length}`)}
 save();update();drawQuiz(n)}
 fetch('fiches.json').then(r=>r.json()).then(d=>{FI=d;update();route()}).catch(()=>{$('#tgrid').innerHTML='<p class="err">Les fiches n\'ont pas pu être chargées. Recharge la page.</p>'});
 let db=null,ref=null,loaded=false,tm=null;
-function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}if(!ref||!loaded)return;clearTimeout(tm);tm=setTimeout(()=>{ref.set(JSON.parse(JSON.stringify(st))).catch(()=>{})},600)}
+let lastLocal=0;
+function save(){lastLocal=Date.now();try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}if(!ref||!loaded)return;clearTimeout(tm);tm=setTimeout(()=>{ref.set(JSON.parse(JSON.stringify(st))).catch(()=>{})},600)}
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2600)}
 const CHEER=['Bien joué !','Une de plus, continue.','Tu avances, Khalilou.','Chaque case compte.','Excellent, garde le rythme.'];
 function toggle(id){
@@ -1142,9 +1143,9 @@ if(cur&&location.hash==='')setTimeout(()=>document.getElementById(cur.id).scroll
 (async()=>{try{
 db=await window.claude?.use?.('db');if(!db)return;
 const usr=await window.claude.use('user');const uid=usr&&await usr.id().catch(()=>null);if(!uid)return;
-ref=db.doc('data/users/'+uid+'/progression');
-try{const mine=await ref.get();if(!mine.exists&&!(mine.metadata&&mine.metadata.fromCache)&&await usr.isOwner()){const oldRef=db.doc('suivi/progression');const o=await oldRef.get();if(o.exists){await ref.set(JSON.parse(JSON.stringify(o.data())));await oldRef.delete().catch(()=>{})}}}catch(e){}
-ref.onSnapshot(s=>{if(s.metadata&&s.metadata.fromCache&&!s.exists)return;
+ref=db.doc('suivi/'+uid);
+try{const mine=await ref.get();if(!mine.exists&&!(mine.metadata&&mine.metadata.fromCache)){const oldRef=db.doc('data/users/'+uid+'/progression');const o=await oldRef.get();if(o.exists){await ref.set(JSON.parse(JSON.stringify(o.data())))}}}catch(e){}
+ref.onSnapshot(s=>{if(s.metadata&&s.metadata.fromCache&&!s.exists)return;if(loaded&&(Date.now()-lastLocal<4000||(s.metadata&&s.metadata.hasPendingWrites)))return;
 if(s.exists){const d=s.data();st={done:{...(d.done||{})},notes:{...(d.notes||{})},scores:{...(d.scores||{})},ex:{...(d.ex||{})},quiz:{...(d.quiz||{})}};for(const id of OPEN){const el=document.getElementById('exo-'+id);if(!el||!el.contains(document.activeElement))drawExo(id)}try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}update()}
 else if(!loaded&&(Object.keys(st.done).length||Object.keys(st.notes).length||Object.keys(st.scores).length||Object.keys(st.ex).length||Object.keys(st.quiz).length)){loaded=true;save()}
 loaded=true},()=>{});
