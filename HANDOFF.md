@@ -28,7 +28,7 @@ La progression de chaque visiteur reste dans son navigateur : rien n'est envoyé
 ## Décisions déjà prises
 
 - Quiz : les 100 questions de chaque fiche (`qcm/themes/1.json` à `22.json`), le grand quiz (`qcm/logique.json`) et les QCM de résumé (`qcm/resume.json`) sont des fichiers préparés à l'avance à partir de `fiches.json`. Le site les lit tels quels, sur GitHub Pages comme sur claude.ai : aucun quiz n'est demandé à Claude. Seuls les exercices de rédaction (sujets et correction notée) utilisent Claude, et seulement sur la version claude.ai ; sur GitHub Pages, c'est la grille d'auto-évaluation qui sert.
-- Pas de lien vers la playlist YouTube : l'utilisateur la juge trop longue pour être utile avant l'écrit (17 déc.).
+- Aucun lien vers YouTube sur le site (ni playlist, ni vidéo) : l'utilisateur juge les vidéos trop longues pour être utiles avant l'écrit (17 déc.).
 - Le site de GitHub doit rester identique aux fichiers source du projet Claude (`index.html`, `fiches.json`).
 - Modifications du dépôt par le Claude du projet : une branche `claude/…`, une pull request, puis fusion sur `main` après l'accord de l'utilisateur.
 - Un quiz de secours fonctionne hors ligne, avec un délai d'attente (correction fusionnée dans `main`).
@@ -58,7 +58,7 @@ Rôle du Claude de l'app mobile : faire les étapes 2 à 4 quand l'utilisateur n
 ### 2026-12-17 — Claude du projet (Claude Desktop)
 - `git pull` fait et carnet lu.
 - Onglet Résumé, partie « 4. Écrire comme l'auteur » : nouvelle règle, si le texte est un dialogue, garder la forme dialoguée (idée tirée d'un cours filmé de préparation à l'ENA, 2018).
-- Programme du mardi 15 : la tâche « Regarder les vidéos de la playlist » est remplacée par « Lire une dissertation modèle en entier », avec un lien vers l'exemple 1 de l'onglet Dissertation. Le lien vers la playlist YouTube est retiré du site (demande de l'utilisateur). La progression déjà cochée est conservée (même identifiant de tâche).
+- Programme du mardi 15 : la tâche « Regarder les vidéos de la playlist » est remplacée par « Lire une dissertation modèle en entier », avec un lien vers l'exemple 1 de l'onglet Dissertation. Même chose le lundi 14 : « Regarder la vidéo de méthode » devient « Lire un résumé modèle en entier », avec un lien vers l'exemple 1 de l'onglet Résumé. Tous les liens YouTube sont retirés du site (demande de l'utilisateur). La progression déjà cochée est conservée (même identifiant de tâche).
 - Corrigé dans « Décisions » la phrase sur les quiz : ils viennent tous des fichiers `qcm/`, Claude ne les prépare plus.
 - Vérifié dans un navigateur : le lien mène bien à l'exemple, la nouvelle règle s'affiche, aucune erreur.
 
