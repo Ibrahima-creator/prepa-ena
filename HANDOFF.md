@@ -50,8 +50,6 @@ Rôle du Claude de l'app mobile : faire les étapes 2 à 4 quand l'utilisateur n
 
 - [ ] Décider quoi faire du sous-dossier `prepa-ena/` sur le PC : c'est une ancienne copie du dépôt (sans la correction du quiz). Il peut sans doute être supprimé, mais seulement avec l'accord de l'utilisateur.
 - [ ] Décider si `mobile-preview.html` (petite page qui affiche le site dans un cadre de téléphone, pour tester) doit être envoyé sur GitHub ou rester seulement sur le PC.
-- [ ] Après la fusion du style épuré (pull request n°7) : mettre le nouvel `index.html` dans les fichiers source du projet Claude.
-- [ ] Après la fusion de la branche `claude/style-ludique` : mettre le nouvel `index.html` dans les fichiers source du projet Claude, pour que les deux versions restent identiques (voir « Décisions »).
 
 ## Journal
 
@@ -61,6 +59,7 @@ Rôle du Claude de l'app mobile : faire les étapes 2 à 4 quand l'utilisateur n
 - Programme du mardi 15 : la tâche « Regarder les vidéos de la playlist » est remplacée par « Lire une dissertation modèle en entier », avec un lien vers l'exemple 1 de l'onglet Dissertation. Même chose le lundi 14 : « Regarder la vidéo de méthode » devient « Lire un résumé modèle en entier », avec un lien vers l'exemple 1 de l'onglet Résumé. Tous les liens YouTube sont retirés du site (demande de l'utilisateur). La progression déjà cochée est conservée (même identifiant de tâche).
 - Corrigé dans « Décisions » la phrase sur les quiz : ils viennent tous des fichiers `qcm/`, Claude ne les prépare plus.
 - Vérifié dans un navigateur : le lien mène bien à l'exemple, la nouvelle règle s'affiche, aucune erreur.
+- Pull request n°8 fusionnée par l'utilisateur ; GitHub Pages mis à jour (vérifié). Le nouvel `index.html` (avec les styles ludique puis épuré) est copié dans les fichiers source du projet Claude : les deux versions sont de nouveau identiques. Deux tâches « À faire » réglées.
 
 ### 2026-12-16 (nuit) — Claude Code (app mobile) : style épuré
 - À la demande de l'utilisateur (capture d'une appli d'apprentissage en exemple), le « style ludique » est remplacé par un **style épuré** : plus de boutons en relief ni d'ombres, des cartes plates et une seule couleur d'accent (le vert).
