@@ -30,6 +30,7 @@ La progression de chaque visiteur reste dans son navigateur : rien n'est envoyé
 - Quiz : les 100 questions de chaque fiche (`qcm/themes/1.json` à `22.json`), le grand quiz (`qcm/logique.json`) et les QCM de résumé (`qcm/resume.json`) sont des fichiers préparés à l'avance à partir de `fiches.json`. Le site les lit tels quels, sur GitHub Pages comme sur claude.ai : aucun quiz n'est demandé à Claude. Seuls les exercices de rédaction (sujets et correction notée) utilisent Claude, et seulement sur la version claude.ai ; sur GitHub Pages, c'est la grille d'auto-évaluation qui sert.
 - Quiz des thèmes = quiz de compréhension (18 déc., demande de l'utilisateur : « comprendre l'essentiel de chaque sujet »). On garde : notions clés, repères et enjeux, classer un élément en obstacle / solution / limite / rôle de l'administration, problématiques, place d'une idée dans un plan, encadrés « À retenir », quelques citations et questions pièges. On retire : sigles, dates, calculs d'écart, ordre chronologique, tableaux à deux colonnes, organismes. Environ 55 à 70 questions par thème. Générateur : `qcm/quizgen_essentiel.py` dans les fichiers source du projet Claude.
 - Onglet Fiches : en haut, « L'essentiel : les 22 thèmes en 5 blocs » (18 déc.). L'utilisateur trouve 22 fiches séparées trop lourdes : il veut une vue d'ensemble simple, sans trop d'argumentation. Écrire simple, ton d'un agent de l'administration, pas d'un chercheur. Les 22 fiches détaillées restent en dessous, pour les exemples.
+- Page d'une fiche (18 déc.) : d'abord « L'essentiel en 2 minutes » (idée à retenir, 3 obstacles, 3 solutions, rôle de l'administration, un sujet et son plan en deux parties, bloc du thème), puis le quiz. Tout le reste (cours complet, définitions, citations, chronologie, sigles, sujets) est replié dans « Pour aller plus loin (facultatif) ». L'utilisateur trouvait les 14 parties du cours complet trop lourdes. « L'essentiel » est construit automatiquement à partir de `fiches.json` (fonction `essHTML`).
 - Aucun lien vers YouTube sur le site (ni playlist, ni vidéo) : l'utilisateur juge les vidéos trop longues pour être utiles avant l'écrit (17 déc.).
 - Le site de GitHub doit rester identique aux fichiers source du projet Claude (`index.html`, `fiches.json`).
 - Modifications du dépôt par le Claude du projet : une branche `claude/…`, une pull request, puis fusion sur `main` après l'accord de l'utilisateur.
@@ -54,6 +55,12 @@ Rôle du Claude de l'app mobile : faire les étapes 2 à 4 quand l'utilisateur n
 - [ ] Décider si `mobile-preview.html` (petite page qui affiche le site dans un cadre de téléphone, pour tester) doit être envoyé sur GitHub ou rester seulement sur le PC.
 
 ## Journal
+
+### 2026-12-18 (suite) — Claude du projet (Claude Desktop)
+- `git pull` fait et carnet lu. Pull request n°9 (5 blocs, quiz de compréhension) fusionnée par l'utilisateur, Pages à jour.
+- Fiches allégées : en haut de chaque fiche, « L'essentiel en 2 minutes », puis le quiz. Le cours complet et les anciennes parties 1 à 7 sont repliés dans « Pour aller plus loin (facultatif) ». Rien n'est supprimé.
+- Texte du quiz raccourci.
+- Vérifié sur 5 fiches (téléphone, mode sombre) : aucune erreur.
 
 ### 2026-12-18 — Claude du projet (Claude Desktop)
 - Quiz des thèmes transformés en **quiz de compréhension**, à la demande de l'utilisateur : il veut comprendre l'essentiel de chaque sujet, pas apprendre par cœur. Retirés : calculs d'écart entre dates, ordre chronologique, sigles, dates, tableaux, organismes. Gardés : notions clés, enjeux, obstacles / solutions / limites, problématiques, plans, encadrés « À retenir ». Entre 53 et 71 questions par thème.

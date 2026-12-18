@@ -386,6 +386,7 @@ textarea:focus,.row input:focus{border-color:var(--g);outline:0}
 
 .toast{background:var(--ink);color:var(--bg);border-radius:12px;font:600 15px Inter,sans-serif;box-shadow:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.plus{margin:22px 0;border:1px solid var(--line);border-radius:14px;padding:10px 14px}.plus>summary{font-weight:700;cursor:pointer;padding:6px 0}.ess ul{margin:4px 0 10px}.ess ol{margin:4px 0 10px}
 </style>
 </head>
 <body>
@@ -1318,10 +1319,25 @@ const fm=location.hash.match(/^#(?:fiche|quiz)-(\d+)$/);if(fm&&!document.getElem
 }
 function coursHTML(x){const blk=b=>b.p!=null?`<p>${esc(b.p)}</p>`:b.l?`<ul>${b.l.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>`:b.t?`<div class="scroll"><table class="ctab"><thead><tr>${b.t[0].map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${b.t.slice(1).map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:b.k?`<div class="retenir"><b>À retenir</b>${esc(b.k)}</div>`:b.a?`<ul>${b.a.filter(a=>/^https:\/\//.test(a[1])).map(a=>`<li><a href="${esc(a[1])}" target="_blank" rel="noopener">${esc(a[0])}</a></li>`).join('')}</ul>`:'';
 return `<section class="cours"><h3><span>★</span>Cours complet</h3><p>Le cours détaillé du thème, partie par partie. Ouvre une partie pour la lire.</p>${x.map((c,i)=>`<details${i===0?' open':''}><summary>${esc(c.h)}</summary>${c.b.map(blk).join('')}</details>`).join('')}</section>`}
+const BLOC={1:1,2:1,3:1,15:1,9:2,13:2,16:2,17:2,18:2,19:2,22:2,8:3,11:3,12:3,14:3,5:4,6:4,7:4,10:4,4:5,20:5,21:5};
+const BLOCN=['','Nourrir le pays et protéger la nature','Créer des richesses et des emplois','Un État qui sert bien les citoyens','Vivre ensemble dans la paix',"Le Sénégal dans l'Afrique et le monde"];
+function essHTML(f){const x=f.x||[];const sec=re=>x.find(c=>re.test(c.h));const li=(c,k)=>c?c.b.filter(b=>b.l).flatMap(b=>b.l).slice(0,k):[];
+const ks=(sec(/retenir/i)||{b:[]}).b.filter(b=>b.k).map(b=>b.k);
+const part=(t,a)=>a.length?`<p><b>${t}</b></p><ul>${a.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>`:'';
+const q=f.q[0];
+return `<section class="ess"><h3><span>1</span>L'essentiel en 2 minutes</h3>
+<p>Bloc ${BLOC[f.n]} : <a href="#fiches">${esc(BLOCN[BLOC[f.n]])}</a></p>
+${ks.length?`<div class="retenir"><b>L'idée à retenir</b>${ks.map(esc).join(' ')}</div>`:''}
+${part('Les obstacles',li(sec(/obstacle/i),3))}${part('Les solutions',li(sec(/solution/i),3))}${part("Le rôle de l'administration",li(sec(/administration/i),2))}
+${q?`<p><b>Un sujet possible :</b> ${esc(q.s)}</p><ol>${q.plan.filter(p=>/^(I|II|III)\./.test(p)).map(p=>`<li>${esc(p.replace(/^(I|II|III)\.\s*/,''))}</li>`).join('')}</ol>`:''}
+<p>C'est suffisant pour écrire sur ce thème. Le reste, plus bas, est facultatif.</p></section>`}
 function renderFiche(n){const f=FI.find(x=>x.n===n),el=$('#fiche');if(!f){el.innerHTML='<p>Chargement de la fiche…</p>';return}
 const pr=FI.find(x=>x.n===n-1),nx=FI.find(x=>x.n===n+1);
 el.innerHTML=`<p><a class="btn alt" href="#fiches">Toutes les fiches</a></p><small style="font-weight:700;color:var(--r)">THÈME ${n} / 22</small><h2 class="vh">${esc(f.t)}</h2>
 ${f.pdf?`<p class="warn">Version condensée de ton PDF « Thème ${n} - ${esc(f.t)} ». Le PDF complet contient en plus un développement approfondi.</p>`:`<p class="warn">Fiche rédigée par Claude sur le modèle de tes cours. Vérifie les chiffres, dates et citations marqués « à vérifier » avant de les utiliser dans une copie.</p>`}
+${essHTML(f)}
+<section id="quizbox" class="quiz"><h3><span>2</span>Quiz du thème</h3><div id="qz"></div></section>
+<details class="plus"><summary>Pour aller plus loin (facultatif) : cours complet, définitions, citations, sujets</summary>
 ${f.x?coursHTML(f.x):''}
 <section><h3><span>1</span>Définitions et concepts clés</h3><div class="cards2">${f.d.map(x=>`<div><b>${esc(x[0])}</b>${esc(x[1])}</div>`).join('')}</div></section>
 <section><h3><span>2</span>Repères juridiques et factuels</h3><div class="cards2">${f.r.map(x=>`<div><b>${esc(x[0])}</b>${esc(x[1])}</div>`).join('')}</div></section>
@@ -1330,14 +1346,14 @@ ${f.x?coursHTML(f.x):''}
 <section><h3><span>5</span>Chronologie</h3><div class="chrono">${f.h.map(x=>`<div><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join('')}</div></section>
 <section><h3><span>6</span>Sigles</h3><div class="chrono">${f.s.map(x=>`<div><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join('')}</div></section>
 <section><h3><span>7</span>Sujets probables et plans</h3>${f.q.map(q=>`<div class="sujet"><div class="sq">${esc(q.s)}</div><p class="pb"><b>Problématique :</b> ${esc(q.p)}</p><ol>${q.plan.map(p=>`<li class="${/^(I|II|III)\./.test(p)?'p1':'p2'}">${esc(p)}</li>`).join('')}</ol></div>`).join('')}</section>
-<section id="quizbox" class="quiz"><h3><span>8</span>Quiz du thème</h3><div id="qz"></div></section>
+</details>
 <p class="acts" style="margin-top:24px">${pr?`<a class="btn alt" href="#fiche-${pr.n}">← Thème ${pr.n}</a>`:''}${nx?`<a class="btn alt" href="#fiche-${nx.n}">Thème ${nx.n} →</a>`:''}</p>`;
 drawQuiz(n)}
 var TQ={};
 function loadTQ(n){if(TQ[n])return Promise.resolve(TQ[n]);return fetch(`qcm/themes/${n}.json`).then(r=>r.json()).then(d=>TQ[n]=d)}
 function tqItem(n,k){const x=TQ[n][k];const ch=seeded([x.good,...x.bad],n+':'+k);return{q:x.q,choix:ch,r:ch.indexOf(x.good),exp:x.exp,d:x.d}}
 function drawQuiz(n){const box=document.getElementById('qz');if(!box)return;const q=(st.quiz||{})[n];
-const intro=`<p>Un quiz pour comprendre l'essentiel du thème (environ 60 questions) : notions clés, enjeux, obstacles, solutions et limites, problématiques, place d'une idée dans un plan. Pas de par cœur de sigles ni de dates. Une question à la fois, corrigée tout de suite, et ta progression est gardée si tu t'arrêtes. 80 % de bonnes réponses ou plus : thème maîtrisé (+5 points).</p>`;
+const intro=`<p>Environ 60 questions pour vérifier que tu as compris le thème, une à la fois. Tu peux t'arrêter et reprendre. 80 % de bonnes réponses : thème maîtrisé.</p>`;
 if(!q||!q.ord){box.innerHTML=intro+`${q&&q.raw!=null?`<p>Meilleur score : ${q.raw}/${q.tot||100}.</p>`:q&&q.best?`<p>Ancien meilleur score : ${q.best}/10.</p>`:''}<div class="acts"><button type="button" class="btn" data-quiz="${n}">Lancer le quiz</button></div><p class="err" data-qerr="${n}"></p>`;return}
 if(!TQ[n]){box.innerHTML='<p>Chargement des questions…</p>';loadTQ(n).then(()=>drawQuiz(n)).catch(()=>{box.innerHTML='<p class="err">Les questions n\'ont pas pu être chargées. Recharge la page.</p>'});return}
 if(q.ord.length!==TQ[n].length||q.ord.some(k=>!TQ[n][k])){delete q.ord;q.a={};q.i=0;save();return drawQuiz(n)}
