@@ -36,7 +36,7 @@ La progression de chaque visiteur reste dans son navigateur : rien n'est envoyé
 - Modifications du dépôt par le Claude du projet : une branche `claude/…`, une pull request, puis fusion sur `main` après l'accord de l'utilisateur.
 - Un quiz de secours fonctionne hors ligne, avec un délai d'attente (correction fusionnée dans `main`).
 
-- Fiches rédigées (18 déc., plan validé par l'utilisateur) : chaque thème devient un **texte rédigé en longs paragraphes**, comme une copie, sans cases ni tableaux, environ 1,5 à 2 pages : Le sens du sujet ; Le constat au Sénégal ; Les difficultés ; Les solutions et le rôle de l'administration ; Ce qu'il faut retenir ; puis les sujets possibles et leur plan. Ton d'un agent de l'administration sénégalaise, posé et diplomate. Champ `red` de `fiches.json` (liste de [titre, [paragraphes]]), affiché par `redHTML` ; sans `red`, la fiche garde l'affichage en 4 volets. Le quiz de ces thèmes est **écrit à la main** (15 questions de compréhension avec explication, aucune date ni chiffre à retenir) dans `qcm/themes/N.json`. Fait pour les thèmes 1 à 14 ; à suivre : 15 à 22.
+- Fiches rédigées (18 déc., plan validé par l'utilisateur) : chaque thème devient un **texte rédigé en longs paragraphes**, comme une copie, sans cases ni tableaux, environ 1,5 à 2 pages : Le sens du sujet ; Le constat au Sénégal ; Les difficultés ; Les solutions et le rôle de l'administration ; Ce qu'il faut retenir ; puis les sujets possibles et leur plan. Ton d'un agent de l'administration sénégalaise, posé et diplomate. Champ `red` de `fiches.json` (liste de [titre, [paragraphes]]), affiché par `redHTML` ; sans `red`, la fiche garde l'affichage en 4 volets. Le quiz de ces thèmes est **écrit à la main** (15 questions de compréhension avec explication, aucune date ni chiffre à retenir) dans `qcm/themes/N.json`. Fait pour les 22 thèmes (18 déc.). L'affichage en 4 volets (`oneHTML`) ne sert plus que de secours si une fiche n'a pas de `red`.
 
 ## Méthode de travail (convenue avec l'utilisateur)
 
@@ -55,13 +55,12 @@ Rôle du Claude de l'app mobile : faire les étapes 2 à 4 quand l'utilisateur n
 
 - [ ] Décider quoi faire du sous-dossier `prepa-ena/` sur le PC : c'est une ancienne copie du dépôt (sans la correction du quiz). Il peut sans doute être supprimé, mais seulement avec l'accord de l'utilisateur.
 - [ ] Décider si `mobile-preview.html` (petite page qui affiche le site dans un cadre de téléphone, pour tester) doit être envoyé sur GitHub ou rester seulement sur le PC.
-- [ ] Rédiger de la même façon les thèmes 15 à 22 (texte + 15 questions écrites à la main par thème).
 
 ## Journal
 
 ### 2026-12-18 (nuit) — Claude du projet (Claude Desktop)
-- Pull request n°11 (thèmes 1 à 6 rédigés) fusionnée par l'utilisateur, Pages à jour.
-- Thèmes 7 à 14 réécrits de la même façon : texte rédigé en paragraphes et 15 questions de compréhension écrites à la main par thème. Les chiffres « à vérifier » n'ont pas été repris.
+- Pull request n°11 (thèmes 1 à 6 rédigés) fusionnée par l'utilisateur, Pages à jour. Les 22 fiches sont désormais rédigées.
+- Thèmes 7 à 22 réécrits de la même façon : texte rédigé en paragraphes et 15 questions de compréhension écrites à la main par thème. Les chiffres « à vérifier » n'ont pas été repris.
 - Vérifié sur téléphone et en mode sombre : aucune erreur.
 
 ### 2026-12-18 (soir) — Claude du projet (Claude Desktop)
