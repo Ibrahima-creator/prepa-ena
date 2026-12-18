@@ -437,7 +437,7 @@ textarea:focus,.row input:focus{border-color:var(--g);outline:0}
 
 <div class="view band wrap" data-v="fiches" hidden>
 <h2 class="vh">Les 22 fiches thèmes</h2>
-<p class="lead2">Chaque fiche suit le modèle de tes cours : définitions, repères, citations, enjeux, chronologie, sigles, puis 2 sujets probables avec leur plan. Un thème est « maîtrisé » quand tu obtiens au moins 80/100 à son quiz.</p>
+<p class="lead2">Chaque fiche suit le modèle de tes cours : définitions, repères, citations, enjeux, chronologie, sigles, puis 2 sujets probables avec leur plan. Un thème est « maîtrisé » quand tu obtiens au moins 80 % de bonnes réponses à son quiz.</p>
 <div class="grid" id="tgrid"><p>Chargement des fiches…</p></div>
 </div>
 
@@ -910,10 +910,10 @@ textarea:focus,.row input:focus{border-color:var(--g);outline:0}
 
 <div class="view band wrap" data-v="entrainement" hidden>
 <h2 class="vh">Entraînement</h2>
-<p class="lead2">Tes exercices de rédaction corrigés et notés sur 20, un quiz de 100 questions par thème, un grand quiz de 100 questions et des QCM de résumé.</p>
+<p class="lead2">Tes exercices de rédaction corrigés et notés sur 20, un quiz d'environ 100 questions par thème, un grand quiz de 100 questions et des QCM de résumé.</p>
 <h3 style="font-size:22px;margin:10px 0">Exercices de rédaction</h3>
 <div class="grid" id="exgrid"></div>
-<h3 style="font-size:22px;margin:28px 0 10px">Quiz de 100 questions par thème</h3>
+<h3 style="font-size:22px;margin:28px 0 10px">Un quiz par thème</h3>
 <div class="grid" id="qgrid"></div>
 <h3 style="font-size:22px;margin:36px 0 10px" id="grand-quiz">Grand quiz</h3>
 <p>Deux formules : 100 questions qui mélangent les 22 thèmes et des questions de logique, ou 30 questions de logique et de méthode seulement. Une question à la fois, avec la correction tout de suite.</p>
@@ -980,7 +980,7 @@ const DAYS=[
 ['f1','Épreuve','Deuxième résumé de texte en temps réel','Relis ta feuille « À ne plus faire » juste avant de commencer.',30],
 ['f2','Thèmes','Lire les mini-fiches des thèmes 15 à 22','Tourisme, industrialisation, RSE, hydrocarbures et mines, formation, sécurité, migrations, numérique.',20],
 ['f3','Pratique','Préparer 3 plans types réutilisables','Exemples : « Atouts et limites », « Constat puis solutions », « État des lieux puis perspectives ».',15],
-['f4','Mémoire','Quiz de 100 questions sur au moins 2 thèmes','Onglet Entraînement : vise 80/100 ou plus pour marquer le thème comme maîtrisé. Tu peux t\'arrêter et reprendre plus tard.',30],
+['f4','Mémoire','Quiz sur au moins 2 thèmes','Onglet Entraînement : vise 80 % de bonnes réponses ou plus pour marquer le thème comme maîtrisé. Tu peux t\'arrêter et reprendre plus tard.',30],
 ['f5','Bilan','Remplir le bilan du soir','',5]]},
 {id:'d19',date:'2026-12-19',name:'Samedi 19',title:'Veille de l\'épreuve',goal:'Consolider sans s\'épuiser. Arriver dimanche reposé et confiant.',tasks:[
 ['s1','Pratique','Mini-dissertation en 2 heures','Seulement le plan détaillé, l\'introduction et la conclusion. Envoie-la à Claude.',20],
@@ -1271,16 +1271,17 @@ ${f.x?coursHTML(f.x):''}
 <section><h3><span>5</span>Chronologie</h3><div class="chrono">${f.h.map(x=>`<div><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join('')}</div></section>
 <section><h3><span>6</span>Sigles</h3><div class="chrono">${f.s.map(x=>`<div><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join('')}</div></section>
 <section><h3><span>7</span>Sujets probables et plans</h3>${f.q.map(q=>`<div class="sujet"><div class="sq">${esc(q.s)}</div><p class="pb"><b>Problématique :</b> ${esc(q.p)}</p><ol>${q.plan.map(p=>`<li class="${/^(I|II|III)\./.test(p)?'p1':'p2'}">${esc(p)}</li>`).join('')}</ol></div>`).join('')}</section>
-<section id="quizbox" class="quiz"><h3><span>8</span>Quiz : 100 questions</h3><div id="qz"></div></section>
+<section id="quizbox" class="quiz"><h3><span>8</span>Quiz du thème</h3><div id="qz"></div></section>
 <p class="acts" style="margin-top:24px">${pr?`<a class="btn alt" href="#fiche-${pr.n}">← Thème ${pr.n}</a>`:''}${nx?`<a class="btn alt" href="#fiche-${nx.n}">Thème ${nx.n} →</a>`:''}</p>`;
 drawQuiz(n)}
 var TQ={};
 function loadTQ(n){if(TQ[n])return Promise.resolve(TQ[n]);return fetch(`qcm/themes/${n}.json`).then(r=>r.json()).then(d=>TQ[n]=d)}
 function tqItem(n,k){const x=TQ[n][k];const ch=seeded([x.good,...x.bad],n+':'+k);return{q:x.q,choix:ch,r:ch.indexOf(x.good),exp:x.exp,d:x.d}}
 function drawQuiz(n){const box=document.getElementById('qz');if(!box)return;const q=(st.quiz||{})[n];
-const intro=`<p>100 questions sur ce thème, dont près de la moitié difficiles : questions pièges, ordre chronologique, calculs, place d'une idée dans un plan. Une question à la fois, corrigée tout de suite, et ta progression est gardée si tu t'arrêtes. 80/100 ou plus : thème maîtrisé (+5 points).</p>`;
-if(!q||!q.ord){box.innerHTML=intro+`${q&&q.raw!=null?`<p>Meilleur score : ${q.raw}/${q.tot||100}.</p>`:q&&q.best?`<p>Ancien meilleur score : ${q.best}/10.</p>`:''}<div class="acts"><button type="button" class="btn" data-quiz="${n}">Lancer le quiz de 100 questions</button></div><p class="err" data-qerr="${n}"></p>`;return}
+const intro=`<p>Environ 100 questions sur ce thème : définitions, sigles, dates clés, citations, questions pièges, problématiques et place d'une idée dans un plan. Une question à la fois, corrigée tout de suite, et ta progression est gardée si tu t'arrêtes. 80 % de bonnes réponses ou plus : thème maîtrisé (+5 points).</p>`;
+if(!q||!q.ord){box.innerHTML=intro+`${q&&q.raw!=null?`<p>Meilleur score : ${q.raw}/${q.tot||100}.</p>`:q&&q.best?`<p>Ancien meilleur score : ${q.best}/10.</p>`:''}<div class="acts"><button type="button" class="btn" data-quiz="${n}">Lancer le quiz</button></div><p class="err" data-qerr="${n}"></p>`;return}
 if(!TQ[n]){box.innerHTML='<p>Chargement des questions…</p>';loadTQ(n).then(()=>drawQuiz(n)).catch(()=>{box.innerHTML='<p class="err">Les questions n\'ont pas pu être chargées. Recharge la page.</p>'});return}
+if(q.ord.length!==TQ[n].length||q.ord.some(k=>!TQ[n][k])){delete q.ord;q.a={};q.i=0;save();return drawQuiz(n)}
 const tot=q.ord.length,a=q.a||{},done=Object.keys(a).length,good=q.ord.filter((k,i)=>a[i]!==undefined&&a[i]===tqItem(n,k).r).length;
 if(done>=tot){const errs=q.ord.map((k,i)=>[tqItem(n,k),i]).filter(([x,i])=>a[i]!==x.r);
 box.innerHTML=`<div class="gqbox"><p class="qscore">${good}/${tot} ${good>=tot*0.8?'· thème maîtrisé':''}</p><p>${good>=tot*0.8?'Excellent, passe au thème suivant.':'Relis la fiche et le cours complet, puis recommence.'} Meilleur score : ${q.raw}/${tot}.</p>${errs.length?`<details><summary>Revoir mes ${errs.length} erreurs</summary>${errs.map(([x])=>`<p><b>${esc(x.q)}</b><br>Bonne réponse : ${esc(x.choix[x.r])}<br><span class="why">${esc(x.exp||'')}</span></p>`).join('')}</details>`:''}<div class="acts"><button type="button" class="btn" data-quiz="${n}">Recommencer (nouvel ordre)</button></div></div>`;return}
