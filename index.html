@@ -387,6 +387,7 @@ textarea:focus,.row input:focus{border-color:var(--g);outline:0}
 .toast{background:var(--ink);color:var(--bg);border-radius:12px;font:600 15px Inter,sans-serif;box-shadow:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 .plus{margin:22px 0;border:1px solid var(--line);border-radius:14px;padding:10px 14px}.plus>summary{font-weight:700;cursor:pointer;padding:6px 0}.ess ul{margin:4px 0 10px}.ess ol{margin:4px 0 10px}
+.part{margin:12px 0;border:1px solid var(--line);border-radius:14px;padding:10px 14px;background:var(--card)}.part>summary{font-weight:700;font-size:18px;cursor:pointer;padding:6px 0;list-style:none}.part>summary span{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--g);color:#fff;font-size:14px;margin-right:10px}.part>summary small{display:block;font-weight:400;font-size:14px;opacity:.75;margin:2px 0 0 38px}.part h4{margin:18px 0 6px}
 </style>
 </head>
 <body>
@@ -1321,32 +1322,34 @@ function coursHTML(x){const blk=b=>b.p!=null?`<p>${esc(b.p)}</p>`:b.l?`<ul>${b.l
 return `<section class="cours"><h3><span>★</span>Cours complet</h3><p>Le cours détaillé du thème, partie par partie. Ouvre une partie pour la lire.</p>${x.map((c,i)=>`<details${i===0?' open':''}><summary>${esc(c.h)}</summary>${c.b.map(blk).join('')}</details>`).join('')}</section>`}
 const BLOC={1:1,2:1,3:1,15:1,9:2,13:2,16:2,17:2,18:2,19:2,22:2,8:3,11:3,12:3,14:3,5:4,6:4,7:4,10:4,4:5,20:5,21:5};
 const BLOCN=['','Nourrir le pays et protéger la nature','Créer des richesses et des emplois','Un État qui sert bien les citoyens','Vivre ensemble dans la paix',"Le Sénégal dans l'Afrique et le monde"];
-function essHTML(f){const x=f.x||[];const sec=re=>x.find(c=>re.test(c.h));const li=(c,k)=>c?c.b.filter(b=>b.l).flatMap(b=>b.l).slice(0,k):[];
-const ks=(sec(/retenir/i)||{b:[]}).b.filter(b=>b.k).map(b=>b.k);
-const part=(t,a)=>a.length?`<p><b>${t}</b></p><ul>${a.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>`:'';
-const q=f.q[0];
-return `<section class="ess"><h3><span>1</span>L'essentiel en 2 minutes</h3>
-<p>Bloc ${BLOC[f.n]} : <a href="#fiches">${esc(BLOCN[BLOC[f.n]])}</a></p>
-${ks.length?`<div class="retenir"><b>L'idée à retenir</b>${ks.map(esc).join(' ')}</div>`:''}
-${part('Les obstacles',li(sec(/obstacle/i),3))}${part('Les solutions',li(sec(/solution/i),3))}${part("Le rôle de l'administration",li(sec(/administration/i),2))}
-${q?`<p><b>Un sujet possible :</b> ${esc(q.s)}</p><ol>${q.plan.filter(p=>/^(I|II|III)\./.test(p)).map(p=>`<li>${esc(p.replace(/^(I|II|III)\.\s*/,''))}</li>`).join('')}</ol>`:''}
-<p>C'est suffisant pour écrire sur ce thème. Le reste, plus bas, est facultatif.</p></section>`}
+function oneHTML(f){
+const blk=b=>b.p!=null?`<p>${esc(b.p)}</p>`:b.l?`<ul>${b.l.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>`:b.t?`<div class="scroll"><table class="ctab"><thead><tr>${b.t[0].map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${b.t.slice(1).map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:b.k?`<div class="retenir"><b>À retenir</b>${esc(b.k)}</div>`:'';
+const P={comp:[],cons:[],pb:[],cop:[]};let hasDates=false;
+for(const c of f.x||[]){const h=c.h.replace(/^[IVX]+\.\s*/,'');
+if(/sources|organismes/i.test(h))continue;
+if(/dates/i.test(h))hasDates=true;
+const k=/juridique|dates|sujet type|citations/i.test(h)?'cop':/obstacle|solution|limite|défi|risque|cause|conséquence|réponse|administration|problème/i.test(h)?'pb':/retenir|comprendre|notion|deux (modèles|visions)|principes de|fondements|valeurs|droits et devoirs/i.test(h)?'comp':'cons';
+P[k].push({h,html:c.b.map(blk).join('')})}
+const cards=a=>`<div class="cards2">${a.map(x=>`<div><b>${esc(x[0])}</b>${esc(x[1])}</div>`).join('')}</div>`;
+const txt=JSON.stringify(f.x||[]).toLowerCase();
+const mots=f.d.filter(d=>!txt.includes('"'+d[0].toLowerCase()+'"'));
+if(mots.length)P.comp.splice(Math.min(1,P.comp.length),0,{h:'Les mots clés',html:cards(mots)});
+if(f.e.length)P.cons.unshift({h:'Les grands enjeux',html:cards(f.e)});
+P.cop.unshift({h:'Les sujets probables et leur plan',html:f.q.map(q=>`<div class="sujet"><div class="sq">${esc(q.s)}</div><p class="pb"><b>Problématique :</b> ${esc(q.p)}</p><ol>${q.plan.map(p=>`<li class="${/^(I|II|III)\./.test(p)?'p1':'p2'}">${esc(p)}</li>`).join('')}</ol></div>`).join('')});
+if(f.c.length)P.cop.push({h:'Citations à placer',html:f.c.map(x=>`<blockquote>« ${esc(x[0])} »<cite>${esc(x[1])}</cite></blockquote>`).join('')});
+P.cop.push({h:'Repères à citer',html:cards(f.r)+(hasDates?'':`<div class="chrono">${f.h.map(x=>`<div><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join('')}</div>`)});
+const part=(n,t,sub,arr,open)=>arr.length?`<details class="part"${open?' open':''}><summary><span>${n}</span>${t}<small>${sub}</small></summary>${arr.map(x=>`${/retenir/i.test(x.h)?'':`<h4>${esc(x.h)}</h4>`}${x.html}`).join('')}</details>`:'';
+return `<p>Bloc ${BLOC[f.n]} : <a href="#fiches">${esc(BLOCN[BLOC[f.n]])}</a>. La fiche se lit en quatre temps, dans l'ordre de la copie : comprendre le sujet, poser le constat, analyser les difficultés et les réponses, puis rédiger.</p>
+${part(1,'Comprendre','L\'idée à retenir et les mots clés',P.comp,true)}
+${part(2,'Le constat','Les enjeux et la situation au Sénégal',P.cons)}
+${part(3,'Les problèmes et les solutions','Obstacles, réponses, limites, rôle de l\'administration',P.pb)}
+${part(4,'Pour ma copie','Sujets et plans, citations, repères',P.cop)}`}
 function renderFiche(n){const f=FI.find(x=>x.n===n),el=$('#fiche');if(!f){el.innerHTML='<p>Chargement de la fiche…</p>';return}
 const pr=FI.find(x=>x.n===n-1),nx=FI.find(x=>x.n===n+1);
 el.innerHTML=`<p><a class="btn alt" href="#fiches">Toutes les fiches</a></p><small style="font-weight:700;color:var(--r)">THÈME ${n} / 22</small><h2 class="vh">${esc(f.t)}</h2>
 ${f.pdf?`<p class="warn">Version condensée de ton PDF « Thème ${n} - ${esc(f.t)} ». Le PDF complet contient en plus un développement approfondi.</p>`:`<p class="warn">Fiche rédigée par Claude sur le modèle de tes cours. Vérifie les chiffres, dates et citations marqués « à vérifier » avant de les utiliser dans une copie.</p>`}
-${essHTML(f)}
-<section id="quizbox" class="quiz"><h3><span>2</span>Quiz du thème</h3><div id="qz"></div></section>
-<details class="plus"><summary>Pour aller plus loin (facultatif) : cours complet, définitions, citations, sujets</summary>
-${f.x?coursHTML(f.x):''}
-<section><h3><span>1</span>Définitions et concepts clés</h3><div class="cards2">${f.d.map(x=>`<div><b>${esc(x[0])}</b>${esc(x[1])}</div>`).join('')}</div></section>
-<section><h3><span>2</span>Repères juridiques et factuels</h3><div class="cards2">${f.r.map(x=>`<div><b>${esc(x[0])}</b>${esc(x[1])}</div>`).join('')}</div></section>
-<section><h3><span>3</span>Citations à retenir</h3>${f.c.map(x=>`<blockquote>« ${esc(x[0])} »<cite>${esc(x[1])}</cite></blockquote>`).join('')}</section>
-<section><h3><span>4</span>Grands enjeux</h3><div class="cards2">${f.e.map(x=>`<div><b>${esc(x[0])}</b>${esc(x[1])}</div>`).join('')}</div></section>
-<section><h3><span>5</span>Chronologie</h3><div class="chrono">${f.h.map(x=>`<div><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join('')}</div></section>
-<section><h3><span>6</span>Sigles</h3><div class="chrono">${f.s.map(x=>`<div><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join('')}</div></section>
-<section><h3><span>7</span>Sujets probables et plans</h3>${f.q.map(q=>`<div class="sujet"><div class="sq">${esc(q.s)}</div><p class="pb"><b>Problématique :</b> ${esc(q.p)}</p><ol>${q.plan.map(p=>`<li class="${/^(I|II|III)\./.test(p)?'p1':'p2'}">${esc(p)}</li>`).join('')}</ol></div>`).join('')}</section>
-</details>
+${oneHTML(f)}
+<section id="quizbox" class="quiz"><h3><span>5</span>Vérifier que j'ai compris</h3><div id="qz"></div></section>
 <p class="acts" style="margin-top:24px">${pr?`<a class="btn alt" href="#fiche-${pr.n}">← Thème ${pr.n}</a>`:''}${nx?`<a class="btn alt" href="#fiche-${nx.n}">Thème ${nx.n} →</a>`:''}</p>`;
 drawQuiz(n)}
 var TQ={};
