@@ -28,7 +28,7 @@ La progression de chaque visiteur reste dans son navigateur : rien n'est envoyé
 ## Décisions déjà prises
 
 - Quiz : les 100 questions de chaque fiche (`qcm/themes/1.json` à `22.json`), le grand quiz (`qcm/logique.json`) et les QCM de résumé (`qcm/resume.json`) sont des fichiers préparés à l'avance à partir de `fiches.json`. Le site les lit tels quels, sur GitHub Pages comme sur claude.ai : aucun quiz n'est demandé à Claude. Seuls les exercices de rédaction (sujets et correction notée) utilisent Claude, et seulement sur la version claude.ai ; sur GitHub Pages, c'est la grille d'auto-évaluation qui sert.
-- Quiz des thèmes : pas de questions de calcul d'écart entre deux dates, ni de « plus ancien / plus récent », ni d'ordre chronologique. L'utilisateur les trouve fastidieuses et inutiles pour l'écrit (18 déc.). Les dates clés restent (« À quelle date… ? »). Le générateur est `qcm/quizgen.py` dans les fichiers source du projet Claude.
+- Quiz des thèmes = quiz de compréhension (18 déc., demande de l'utilisateur : « comprendre l'essentiel de chaque sujet »). On garde : notions clés, repères et enjeux, classer un élément en obstacle / solution / limite / rôle de l'administration, problématiques, place d'une idée dans un plan, encadrés « À retenir », quelques citations et questions pièges. On retire : sigles, dates, calculs d'écart, ordre chronologique, tableaux à deux colonnes, organismes. Environ 55 à 70 questions par thème. Générateur : `qcm/quizgen_essentiel.py` dans les fichiers source du projet Claude.
 - Aucun lien vers YouTube sur le site (ni playlist, ni vidéo) : l'utilisateur juge les vidéos trop longues pour être utiles avant l'écrit (17 déc.).
 - Le site de GitHub doit rester identique aux fichiers source du projet Claude (`index.html`, `fiches.json`).
 - Modifications du dépôt par le Claude du projet : une branche `claude/…`, une pull request, puis fusion sur `main` après l'accord de l'utilisateur.
@@ -55,7 +55,7 @@ Rôle du Claude de l'app mobile : faire les étapes 2 à 4 quand l'utilisateur n
 ## Journal
 
 ### 2026-12-18 — Claude du projet (Claude Desktop)
-- Quiz des thèmes : retiré les questions de calcul d'écart entre deux dates, de « plus ancien / plus récent » et d'ordre chronologique (environ 500 questions sur 2 200), à la demande de l'utilisateur. Chaque thème garde entre 86 et 100 questions (définitions, sigles, dates clés, citations, questions pièges, problématiques, place d'une idée dans un plan).
+- Quiz des thèmes transformés en **quiz de compréhension**, à la demande de l'utilisateur : il veut comprendre l'essentiel de chaque sujet, pas apprendre par cœur. Retirés : calculs d'écart entre dates, ordre chronologique, sigles, dates, tableaux, organismes. Gardés : notions clés, enjeux, obstacles / solutions / limites, problématiques, plans, encadrés « À retenir ». Entre 53 et 71 questions par thème.
 - Seuil « thème maîtrisé » : toujours 80 % de bonnes réponses. Textes du site adaptés (« environ 100 questions »).
 - Un quiz commencé avec l'ancienne liste de questions repart au début, pour éviter une erreur ; les meilleurs scores sont gardés.
 - Vérifié dans un navigateur, y compris avec un ancien quiz en cours : aucune erreur.

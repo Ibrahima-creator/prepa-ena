@@ -910,7 +910,7 @@ textarea:focus,.row input:focus{border-color:var(--g);outline:0}
 
 <div class="view band wrap" data-v="entrainement" hidden>
 <h2 class="vh">Entraînement</h2>
-<p class="lead2">Tes exercices de rédaction corrigés et notés sur 20, un quiz d'environ 100 questions par thème, un grand quiz de 100 questions et des QCM de résumé.</p>
+<p class="lead2">Tes exercices de rédaction corrigés et notés sur 20, un quiz de compréhension par thème, un grand quiz de 100 questions et des QCM de résumé.</p>
 <h3 style="font-size:22px;margin:10px 0">Exercices de rédaction</h3>
 <div class="grid" id="exgrid"></div>
 <h3 style="font-size:22px;margin:28px 0 10px">Un quiz par thème</h3>
@@ -1278,7 +1278,7 @@ var TQ={};
 function loadTQ(n){if(TQ[n])return Promise.resolve(TQ[n]);return fetch(`qcm/themes/${n}.json`).then(r=>r.json()).then(d=>TQ[n]=d)}
 function tqItem(n,k){const x=TQ[n][k];const ch=seeded([x.good,...x.bad],n+':'+k);return{q:x.q,choix:ch,r:ch.indexOf(x.good),exp:x.exp,d:x.d}}
 function drawQuiz(n){const box=document.getElementById('qz');if(!box)return;const q=(st.quiz||{})[n];
-const intro=`<p>Environ 100 questions sur ce thème : définitions, sigles, dates clés, citations, questions pièges, problématiques et place d'une idée dans un plan. Une question à la fois, corrigée tout de suite, et ta progression est gardée si tu t'arrêtes. 80 % de bonnes réponses ou plus : thème maîtrisé (+5 points).</p>`;
+const intro=`<p>Un quiz pour comprendre l'essentiel du thème (environ 60 questions) : notions clés, enjeux, obstacles, solutions et limites, problématiques, place d'une idée dans un plan. Pas de par cœur de sigles ni de dates. Une question à la fois, corrigée tout de suite, et ta progression est gardée si tu t'arrêtes. 80 % de bonnes réponses ou plus : thème maîtrisé (+5 points).</p>`;
 if(!q||!q.ord){box.innerHTML=intro+`${q&&q.raw!=null?`<p>Meilleur score : ${q.raw}/${q.tot||100}.</p>`:q&&q.best?`<p>Ancien meilleur score : ${q.best}/10.</p>`:''}<div class="acts"><button type="button" class="btn" data-quiz="${n}">Lancer le quiz</button></div><p class="err" data-qerr="${n}"></p>`;return}
 if(!TQ[n]){box.innerHTML='<p>Chargement des questions…</p>';loadTQ(n).then(()=>drawQuiz(n)).catch(()=>{box.innerHTML='<p class="err">Les questions n\'ont pas pu être chargées. Recharge la page.</p>'});return}
 if(q.ord.length!==TQ[n].length||q.ord.some(k=>!TQ[n][k])){delete q.ord;q.a={};q.i=0;save();return drawQuiz(n)}
