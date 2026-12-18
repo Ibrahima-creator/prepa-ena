@@ -388,6 +388,7 @@ textarea:focus,.row input:focus{border-color:var(--g);outline:0}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 .plus{margin:22px 0;border:1px solid var(--line);border-radius:14px;padding:10px 14px}.plus>summary{font-weight:700;cursor:pointer;padding:6px 0}.ess ul{margin:4px 0 10px}.ess ol{margin:4px 0 10px}
 .part{margin:12px 0;border:1px solid var(--line);border-radius:14px;padding:10px 14px;background:var(--card)}.part>summary{font-weight:700;font-size:18px;cursor:pointer;padding:6px 0;list-style:none}.part>summary span{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--g);color:#fff;font-size:14px;margin-right:10px}.part>summary small{display:block;font-weight:400;font-size:14px;opacity:.75;margin:2px 0 0 38px}.part h4{margin:18px 0 6px}
+.red{max-width:72ch;line-height:1.7;font-size:17px}.red h3{margin:28px 0 8px;font-size:19px}.red p{text-indent:1.5em;margin:0 0 12px;text-align:justify;hyphens:auto}.red p.sj{text-indent:0;margin-top:18px}.red p.pl{text-indent:0;margin:0 0 4px}.red p.r1{font-weight:600;margin-top:8px}.red p.r2{padding-left:1.5em}@media(max-width:600px){.red p{text-align:left}}
 </style>
 </head>
 <body>
@@ -1344,19 +1345,21 @@ ${part(1,'Comprendre','L\'idée à retenir et les mots clés',P.comp,true)}
 ${part(2,'Le constat','Les enjeux et la situation au Sénégal',P.cons)}
 ${part(3,'Les problèmes et les solutions','Obstacles, réponses, limites, rôle de l\'administration',P.pb)}
 ${part(4,'Pour ma copie','Sujets et plans, citations, repères',P.cop)}`}
+function redHTML(f){return `<article class="red">${f.red.map(([h,ps])=>`<h3>${esc(h)}</h3>${ps.map(p=>`<p>${esc(p)}</p>`).join('')}`).join('')}
+${(f.q||[]).length?`<h3>Les sujets possibles et leur plan</h3>${f.q.map(q=>`<p class="sj"><b>Sujet : ${esc(q.s)}</b><br>Problématique : ${esc(q.p)}</p>${q.plan.map(x=>`<p class="pl ${/^(I|II|III)\./.test(x)?'r1':'r2'}">${esc(x)}</p>`).join('')}`).join('')}`:''}</article>`}
 function renderFiche(n){const f=FI.find(x=>x.n===n),el=$('#fiche');if(!f){el.innerHTML='<p>Chargement de la fiche…</p>';return}
 const pr=FI.find(x=>x.n===n-1),nx=FI.find(x=>x.n===n+1);
 el.innerHTML=`<p><a class="btn alt" href="#fiches">Toutes les fiches</a></p><small style="font-weight:700;color:var(--r)">THÈME ${n} / 22</small><h2 class="vh">${esc(f.t)}</h2>
-${f.pdf?`<p class="warn">Version condensée de ton PDF « Thème ${n} - ${esc(f.t)} ». Le PDF complet contient en plus un développement approfondi.</p>`:`<p class="warn">Fiche rédigée par Claude sur le modèle de tes cours. Vérifie les chiffres, dates et citations marqués « à vérifier » avant de les utiliser dans une copie.</p>`}
-${oneHTML(f)}
-<section id="quizbox" class="quiz"><h3><span>5</span>Vérifier que j'ai compris</h3><div id="qz"></div></section>
+${f.red?`<p class="warn">Fiche rédigée comme une copie, à partir de ton cours : lis-la d'un trait, puis fais le quiz en bas.</p>`:f.pdf?`<p class="warn">Version condensée de ton PDF « Thème ${n} - ${esc(f.t)} ». Le PDF complet contient en plus un développement approfondi.</p>`:`<p class="warn">Fiche rédigée par Claude sur le modèle de tes cours. Vérifie les chiffres, dates et citations marqués « à vérifier » avant de les utiliser dans une copie.</p>`}
+${f.red?redHTML(f):oneHTML(f)}
+<section id="quizbox" class="quiz"><h3>${f.red?'':'<span>5</span>'}Vérifier que j'ai compris</h3><div id="qz"></div></section>
 <p class="acts" style="margin-top:24px">${pr?`<a class="btn alt" href="#fiche-${pr.n}">← Thème ${pr.n}</a>`:''}${nx?`<a class="btn alt" href="#fiche-${nx.n}">Thème ${nx.n} →</a>`:''}</p>`;
 drawQuiz(n)}
 var TQ={};
 function loadTQ(n){if(TQ[n])return Promise.resolve(TQ[n]);return fetch(`qcm/themes/${n}.json`).then(r=>r.json()).then(d=>TQ[n]=d)}
 function tqItem(n,k){const x=TQ[n][k];const ch=seeded([x.good,...x.bad],n+':'+k);return{q:x.q,choix:ch,r:ch.indexOf(x.good),exp:x.exp,d:x.d}}
 function drawQuiz(n){const box=document.getElementById('qz');if(!box)return;const q=(st.quiz||{})[n];
-const intro=`<p>Environ 60 questions pour vérifier que tu as compris le thème, une à la fois. Tu peux t'arrêter et reprendre. 80 % de bonnes réponses : thème maîtrisé.</p>`;
+const fr=FI.find(x=>x.n===n);const intro=fr&&fr.red?`<p>Une quinzaine de questions pour vérifier que tu as compris le thème : pas de dates ni de chiffres à retenir, seulement le raisonnement. Chaque réponse est expliquée. Tu peux t'arrêter et reprendre. 80 % de bonnes réponses : thème maîtrisé.</p>`:`<p>Environ 60 questions pour vérifier que tu as compris le thème, une à la fois. Tu peux t'arrêter et reprendre. 80 % de bonnes réponses : thème maîtrisé.</p>`;
 if(!q||!q.ord){box.innerHTML=intro+`${q&&q.raw!=null?`<p>Meilleur score : ${q.raw}/${q.tot||100}.</p>`:q&&q.best?`<p>Ancien meilleur score : ${q.best}/10.</p>`:''}<div class="acts"><button type="button" class="btn" data-quiz="${n}">Lancer le quiz</button></div><p class="err" data-qerr="${n}"></p>`;return}
 if(!TQ[n]){box.innerHTML='<p>Chargement des questions…</p>';loadTQ(n).then(()=>drawQuiz(n)).catch(()=>{box.innerHTML='<p class="err">Les questions n\'ont pas pu être chargées. Recharge la page.</p>'});return}
 if(q.ord.length!==TQ[n].length||q.ord.some(k=>!TQ[n][k])){delete q.ord;q.a={};q.i=0;save();return drawQuiz(n)}
