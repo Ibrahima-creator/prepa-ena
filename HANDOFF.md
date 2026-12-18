@@ -28,6 +28,8 @@ La progression de chaque visiteur reste dans son navigateur : rien n'est envoyé
 ## Décisions déjà prises
 
 - Quiz : les 100 questions de chaque fiche (`qcm/themes/1.json` à `22.json`), le grand quiz (`qcm/logique.json`) et les QCM de résumé (`qcm/resume.json`) sont des fichiers préparés à l'avance à partir de `fiches.json`. Le site les lit tels quels, sur GitHub Pages comme sur claude.ai : aucun quiz n'est demandé à Claude. Seuls les exercices de rédaction (sujets et correction notée) utilisent Claude, et seulement sur la version claude.ai ; sur GitHub Pages, c'est la grille d'auto-évaluation qui sert.
+- Quiz des thèmes = quiz de compréhension (18 déc., demande de l'utilisateur : « comprendre l'essentiel de chaque sujet »). On garde : notions clés, repères et enjeux, classer un élément en obstacle / solution / limite / rôle de l'administration, problématiques, place d'une idée dans un plan, encadrés « À retenir », quelques citations et questions pièges. On retire : sigles, dates, calculs d'écart, ordre chronologique, tableaux à deux colonnes, organismes. Environ 55 à 70 questions par thème. Générateur : `qcm/quizgen_essentiel.py` dans les fichiers source du projet Claude.
+- Onglet Fiches : en haut, « L'essentiel : les 22 thèmes en 5 blocs » (18 déc.). L'utilisateur trouve 22 fiches séparées trop lourdes : il veut une vue d'ensemble simple, sans trop d'argumentation. Écrire simple, ton d'un agent de l'administration, pas d'un chercheur. Les 22 fiches détaillées restent en dessous, pour les exemples.
 - Aucun lien vers YouTube sur le site (ni playlist, ni vidéo) : l'utilisateur juge les vidéos trop longues pour être utiles avant l'écrit (17 déc.).
 - Le site de GitHub doit rester identique aux fichiers source du projet Claude (`index.html`, `fiches.json`).
 - Modifications du dépôt par le Claude du projet : une branche `claude/…`, une pull request, puis fusion sur `main` après l'accord de l'utilisateur.
@@ -50,10 +52,15 @@ Rôle du Claude de l'app mobile : faire les étapes 2 à 4 quand l'utilisateur n
 
 - [ ] Décider quoi faire du sous-dossier `prepa-ena/` sur le PC : c'est une ancienne copie du dépôt (sans la correction du quiz). Il peut sans doute être supprimé, mais seulement avec l'accord de l'utilisateur.
 - [ ] Décider si `mobile-preview.html` (petite page qui affiche le site dans un cadre de téléphone, pour tester) doit être envoyé sur GitHub ou rester seulement sur le PC.
-- [ ] Après la fusion du style épuré (pull request n°7) : mettre le nouvel `index.html` dans les fichiers source du projet Claude.
-- [ ] Après la fusion de la branche `claude/style-ludique` : mettre le nouvel `index.html` dans les fichiers source du projet Claude, pour que les deux versions restent identiques (voir « Décisions »).
 
 ## Journal
+
+### 2026-12-18 — Claude du projet (Claude Desktop)
+- Quiz des thèmes transformés en **quiz de compréhension**, à la demande de l'utilisateur : il veut comprendre l'essentiel de chaque sujet, pas apprendre par cœur. Retirés : calculs d'écart entre dates, ordre chronologique, sigles, dates, tableaux, organismes. Gardés : notions clés, enjeux, obstacles / solutions / limites, problématiques, plans, encadrés « À retenir ». Entre 53 et 71 questions par thème.
+- Onglet Fiches : ajout en haut de « L'essentiel : les 22 thèmes en 5 blocs » (nourrir le pays et protéger la nature ; créer des richesses et des emplois ; un État qui sert bien ; vivre ensemble ; le Sénégal dans l'Afrique et le monde). Pour chaque bloc : l'idée simple, constat, obstacles, solutions, rôle de l'État, un plan qui marche, liens vers les fiches. Plus un « fil rouge » pour toutes les copies et une méthode en 3 temps pour le jour J. Demande de l'utilisateur : simplifier, regrouper.
+- Seuil « thème maîtrisé » : toujours 80 % de bonnes réponses. Textes du site adaptés (« environ 100 questions »).
+- Un quiz commencé avec l'ancienne liste de questions repart au début, pour éviter une erreur ; les meilleurs scores sont gardés.
+- Vérifié dans un navigateur, y compris avec un ancien quiz en cours : aucune erreur.
 
 ### 2026-12-17 — Claude du projet (Claude Desktop)
 - `git pull` fait et carnet lu.
@@ -61,6 +68,7 @@ Rôle du Claude de l'app mobile : faire les étapes 2 à 4 quand l'utilisateur n
 - Programme du mardi 15 : la tâche « Regarder les vidéos de la playlist » est remplacée par « Lire une dissertation modèle en entier », avec un lien vers l'exemple 1 de l'onglet Dissertation. Même chose le lundi 14 : « Regarder la vidéo de méthode » devient « Lire un résumé modèle en entier », avec un lien vers l'exemple 1 de l'onglet Résumé. Tous les liens YouTube sont retirés du site (demande de l'utilisateur). La progression déjà cochée est conservée (même identifiant de tâche).
 - Corrigé dans « Décisions » la phrase sur les quiz : ils viennent tous des fichiers `qcm/`, Claude ne les prépare plus.
 - Vérifié dans un navigateur : le lien mène bien à l'exemple, la nouvelle règle s'affiche, aucune erreur.
+- Pull request n°8 fusionnée par l'utilisateur ; GitHub Pages mis à jour (vérifié). Le nouvel `index.html` (avec les styles ludique puis épuré) est copié dans les fichiers source du projet Claude : les deux versions sont de nouveau identiques. Deux tâches « À faire » réglées.
 
 ### 2026-12-16 (nuit) — Claude Code (app mobile) : style épuré
 - À la demande de l'utilisateur (capture d'une appli d'apprentissage en exemple), le « style ludique » est remplacé par un **style épuré** : plus de boutons en relief ni d'ombres, des cartes plates et une seule couleur d'accent (le vert).
